@@ -63,3 +63,8 @@ export function mountWordChallenge(root,{profile,speak,award,onExit,today}){
  box.addEventListener('click',click);intro();
  return {destroy(){alive=false;clear();box.removeEventListener('click',click);}};
 }
+
+// Mots fréquents à décoder puis à écrire (Dictée magique) : du plus court au plus long, sans trier au hasard.
+const byLength=list=>[...list].sort((a,b)=>a.length-b.length||a.localeCompare(b,'fr'));
+export const frequentListFor=older=>byLength(older?olderWords:nadonWords);
+export const FREQUENT_BATCH=5;
