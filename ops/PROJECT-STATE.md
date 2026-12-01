@@ -1,3 +1,10 @@
+# Mots fréquents : jeu et cahier à imprimer — 1 décembre 2026 (America/Toronto)
+
+Branche claude/mots-frequents. Demande du parent (captures de pedagonet.com, listes de Nadon et de Giasson) : une page PDF à imprimer ou un jeu pour apprendre à décoder facilement ces mots fréquents et à les écrire.
+Livré : (a) jeu « 🧩 Mots fréquents » (tuile du hub pour les deux filles, donc aussi dans la roue) : groupes de 5 mots, du plus court au plus long, joués dans la Dictée magique existante (le mot se lit, se découpe en syllabes, s'épelle, disparaît, puis l'enfant l'écrit). Mely-Ann : les 152 mots de Nadon; Liana : la liste plus difficile (mots de 6 lettres et plus ou à sons complexes, 217 mots). La position n'avance que si le groupe est terminé (« 5 autres mots » ou « Recommencer »); +5 étoiles par groupe terminé, 3 groupes par jour au plus (id freq:jour:n). (b) ops/printables/mots-frequents.mjs : cahier imprimable (page d'explication avec exemple « maman », 6 mots par page avec syllabes en deux couleurs, « Je lis » 3 ronds, tracer puis écrire de mémoire, page « Mon suivi » avec une case par mot, diplôme); sources citées (Nadon p. 137, Giasson p. 172). PDF produits hors dépôt : Nadon 29 pages (152 mots), Giasson 17 pages (79 mots); livrés au parent.
+Preuves : tests unitaires (ordre et intégrité des listes, 6 mots par page, tous les mots présents au suivi, sources); suite 721 réussie; 4 suites navigateur réussies; essai Chromium : tuile présente et lot de 5 mots pour chaque fille, aucune erreur JS; PDF rendus et regardés page par page. NON vérifié : un groupe terminé de bout en bout sur tablette (avance de la position, étoiles), iPad réel, impression sur papier.
+En attente : le parent dit si les listes (Nadon seule pour Mely-Ann; liste difficile pour Liana) conviennent, et si les PDF s'impriment bien.
+
 # Sons de la famille : le parent (Mac) est la référence — 23 novembre 2026 (America/Toronto)
 
 Branche claude/sons-reference-parent. Demande du parent : les sons modifiés sur sa connexion parent (Mac) doivent s'appliquer à toutes les autres tablettes, sans transfert une à une.
