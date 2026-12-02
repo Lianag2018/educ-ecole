@@ -1,0 +1,50 @@
+/* Mots fréquents : un décor joyeux, des gros boutons ronds, des couleurs douces. Les animations s'arrêtent si l'appareil demande moins de mouvement. */
+.fw{max-width:760px;margin:0 auto;padding:10px 12px 28px}
+.fw-card{position:relative;overflow:hidden;border:4px solid #3a2a6b;border-radius:34px;padding:16px 16px 20px;background:radial-gradient(circle at 12% 8%,#fff3c4 0 70px,transparent 71px),radial-gradient(circle at 92% 14%,#ffd6ea 0 56px,transparent 57px),radial-gradient(circle at 88% 92%,#d3f0ff 0 80px,transparent 81px),linear-gradient(180deg,#fffaf0,#f4ecff);box-shadow:0 8px 0 #3a2a6b}
+.fw-card::before,.fw-card::after{content:"☁️";position:absolute;font-size:34px;opacity:.55;pointer-events:none}
+.fw-card::before{top:62px;left:-6px}.fw-card::after{bottom:70px;right:-4px;content:"🌈";font-size:38px}
+.fw-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fw-owl{font-size:54px;line-height:1;animation:fwBob 2.6s ease-in-out infinite;filter:drop-shadow(0 3px 0 rgba(58,42,107,.25))}
+.fw-bubble{position:relative;margin:0;flex:1;min-height:52px;display:flex;align-items:center;padding:10px 16px;font-size:20px;font-weight:800;color:#2d1f57;background:#fff;border:3px solid #3a2a6b;border-radius:22px;box-shadow:0 4px 0 #3a2a6b}
+.fw-bubble::before{content:"";position:absolute;left:-12px;top:50%;width:18px;height:18px;margin-top:-9px;background:#fff;border-left:3px solid #3a2a6b;border-bottom:3px solid #3a2a6b;transform:rotate(45deg)}
+.fw-steps{display:flex;justify-content:space-between;gap:6px;list-style:none;margin:6px 0 12px;padding:0;position:relative}
+.fw-steps::before{content:"";position:absolute;left:12%;right:12%;top:22px;height:6px;border-radius:6px;background:repeating-linear-gradient(90deg,#c9bdf0 0 10px,transparent 10px 18px)}
+.fw-steps li{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;color:#6b5fa0;text-align:center}
+.fw-steps li span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid #c9bdf0;font-size:23px;transition:transform .25s,background .25s}
+.fw-steps li.now{color:#2d1f57}.fw-steps li.now span{background:#ffe27a;border-color:#3a2a6b;transform:scale(1.18);box-shadow:0 4px 0 #3a2a6b}
+.fw-steps li.done span{background:#bff0cd;border-color:#3b9a5f}
+.fw-stage{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:6px 0}
+.fw-big{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;font-size:clamp(44px,13vw,92px);font-weight:900;line-height:1.05}
+.fw-syl{display:inline-block;padding:2px 16px 6px;border-radius:24px;border:4px solid #3a2a6b;box-shadow:0 6px 0 #3a2a6b;transition:transform .2s;animation:fwPop .45s both}
+.fw-syl.s0{background:#cfe3ff;color:#1d4fa6}.fw-syl.s1{background:#ffd0e8;color:#b3226f}
+.fw-syl.lit{transform:translateY(-8px) scale(1.12);background:#ffe27a;color:#3a2a6b}
+.fw-balls{display:flex;gap:18px}.fw-balls i{width:58px;height:58px;border-radius:50%;border:4px solid #3a2a6b;background:#fff;box-shadow:inset 0 -6px 0 rgba(58,42,107,.12);transition:transform .3s,background .3s}
+.fw-balls i.on{background:radial-gradient(circle at 35% 30%,#fff7c2,#ffc83d 55%,#ff9a3d);transform:scale(1.15) rotate(8deg)}
+.fw-balls i.on::after{content:"⭐";display:grid;place-items:center;height:100%;font-size:28px}
+.fw-stage>[data-fw-board]{width:100%;max-width:680px}
+.fw-trace{position:relative;width:100%;max-width:680px;border:4px dashed #b8a8ee;border-radius:26px;background:#fff;overflow:hidden;touch-action:none}
+.fw-trace canvas{position:absolute;left:0;top:0;display:block}.fw-ink{touch-action:none;cursor:crosshair}
+.fw-meter{width:min(420px,80%);height:16px;border:3px solid #3a2a6b;border-radius:12px;background:#fff;overflow:hidden}
+.fw-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff6fa8,#ffb347,#5ad18f,#58a6ff,#9a6cff);transition:width .15s}
+.fw-tools{display:flex;gap:10px}
+.fw button{font:inherit;cursor:pointer}
+body .fw .fw-small{padding:8px 16px;border-radius:18px;border:3px solid #3a2a6b;background:#fff;color:#3a2a6b;font-size:16px;font-weight:800;box-shadow:0 4px 0 #3a2a6b}
+.fw-paper{width:100%;max-width:560px;display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.fw-peek{display:flex;justify-content:center;gap:8px;font-size:clamp(34px,9vw,60px);font-weight:900;animation:fwPop .3s both}
+body .fw .fw-line{font:800 clamp(34px,9vw,58px) "Trebuchet MS",Arial,sans-serif;text-align:center;color:#2d1f57;background:#fff;border:4px solid #3a2a6b;border-radius:26px;padding:12px 14px;box-shadow:inset 0 -10px 0 #efe9ff,0 6px 0 #3a2a6b;outline:0;width:100%}
+body .fw .fw-line:focus{border-color:#7a52e0;box-shadow:inset 0 -10px 0 #efe9ff,0 6px 0 #7a52e0}
+.fw-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+body .fw .fw-eye,body .fw .fw-ok,body .fw .fw-next,body .fw .fw-again,body .fw .fw-home{padding:12px 22px;border-radius:26px;border:4px solid #3a2a6b;font-size:19px;font-weight:900;color:#2d1f57;box-shadow:0 6px 0 #3a2a6b}
+body .fw .fw-eye{background:#d3f0ff}body .fw .fw-eye b{display:inline-grid;place-items:center;min-width:26px;height:26px;margin-left:6px;border-radius:50%;background:#fff;border:3px solid #3a2a6b;font-size:15px}body .fw .fw-eye:disabled{opacity:.45;box-shadow:none}
+body .fw .fw-ok{background:#bff0cd}body .fw .fw-next{background:#ffe27a}body .fw .fw-again{background:#ffd0e8}body .fw .fw-home{background:#fff}
+.fw button:active{transform:translateY(4px);box-shadow:0 2px 0 #3a2a6b}
+.fw-bravo{display:flex;align-items:center;gap:14px;font-size:clamp(30px,9vw,60px);animation:fwPop .4s both}.fw-bravo span{font-size:1.4em;animation:fwSpin 1s ease-out}
+.fw-help{font-size:clamp(40px,12vw,84px);font-weight:900;letter-spacing:2px;color:#2d1f57}.fw-l{display:inline-block;padding:0 3px}.fw-l.bad{color:#d0225b;background:#ffdce8;border-radius:12px;animation:fwShake .4s}
+.fw-end{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.fw-end>span{font-size:76px;animation:fwBob 1.6s ease-in-out infinite}.fw-end h2{font-family:inherit;font-weight:900;margin:0;font-size:40px;color:#2d1f57}.fw-end p{margin:0 0 8px;font-size:21px;font-weight:700;color:#3a2a6b}
+.fw-endbtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.fw-dots{display:flex;gap:10px;justify-content:center;margin-top:10px}.fw-dots i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:3px solid #3a2a6b;background:#fff;font-style:normal;font-size:18px}
+.fw-dots i.now{background:#ffe27a;transform:scale(1.15)}.fw-dots i.done{background:#bff0cd}.fw-dots i.review{background:#ffd0e8}
+@keyframes fwBob{50%{transform:translateY(-6px) rotate(-3deg)}}@keyframes fwPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes fwSpin{from{transform:rotate(-200deg) scale(.2)}to{transform:none}}@keyframes fwShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.fw *,.fw *::before,.fw *::after{animation:none!important;transition:none!important}}
+@media (max-width:520px){.fw-steps li b{font-size:11px}.fw-steps li span{width:40px;height:40px;font-size:20px}.fw-bubble{font-size:17px}.fw-owl{font-size:44px}}
