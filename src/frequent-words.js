@@ -6,6 +6,7 @@ import {syllabify} from './syllables.js';
 import {coachTip} from './coach.js';
 import {checkWord,normalizeWord} from './magic-dictation.js';
 import {nadonWords,giassonWords} from './word-challenge.js';
+import {wordPicture} from './word-pictures.js';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const FREQUENT_BATCH=5,MAX_TRIES=3,MAX_PEEKS=2,PEEK_MS=2600,TRACE_PASS=0.6;
 // Liana (3e année) : on enlève les mots trop faciles (petits mots, mots courts réguliers). On garde les mots de 6 lettres et plus
@@ -66,6 +67,7 @@ function traceBoard(host,word,{onProgress=()=>{},onDone=()=>{}}={}){
 }
 const STEPS=[['👀','Je regarde'],['🗣️','Je dis'],['✏️','Je trace'],['🧠','J’écris']];
 const sylsOf=w=>{const s=syllabify(w);return s.length>1&&s.join('')===w?s:[w];};
+const picHtml=w=>wordPicture(w)?`<div class="fw-pic" aria-hidden="true">${wordPicture(w)}</div>`:'';
 const chips=(w,lit=-1)=>sylsOf(w).map((s,k)=>`<span class="fw-syl s${k%2}${k===lit?' lit':''}" data-fw-syl="${k}">${esc(s)}</span>`).join('');
 const letters=(w,wrong=[])=>[...w].map((c,i)=>`<span class="fw-l${wrong.includes(i)?' bad':''}">${esc(c)}</span>`).join('');
 
@@ -85,7 +87,7 @@ export function mountFrequent(root,{words,speak,stop=()=>{},onWordDone=()=>{},on
  const killBoard=()=>{board?.destroy();board=null;};
  async function watch(target){ // étape 1 : automatique
   setStep(0);ask('Regarde bien et écoute le mot !');
-  const syls=sylsOf(target);stage.innerHTML=`<div class="fw-big" data-fw-big>${chips(target)}</div>`;
+  const syls=sylsOf(target);stage.innerHTML=`${picHtml(target)}<div class="fw-big" data-fw-big>${chips(target)}</div>`;
   const big=stage.querySelector('[data-fw-big]');
   await say(target);if(!alive)return false;
   if(syls.length>1)for(let k=0;k<syls.length;k++){big.innerHTML=chips(target,k);await say(syls[k]);if(!alive)return false;await wait(150);}
@@ -93,7 +95,7 @@ export function mountFrequent(root,{words,speak,stop=()=>{},onWordDone=()=>{},on
  }
  async function readAloud(target){ // étape 2 : automatique (trois ronds qui se remplissent)
   setStep(1);ask('À toi ! Lis le mot à voix haute, trois fois.');
-  stage.innerHTML=`<div class="fw-big">${chips(target)}</div><div class="fw-balls" data-fw-balls><i></i><i></i><i></i></div>`;
+  stage.innerHTML=`${picHtml(target)}<div class="fw-big">${chips(target)}</div><div class="fw-balls" data-fw-balls><i></i><i></i><i></i></div>`;
   const balls=[...stage.querySelectorAll('[data-fw-balls] i')],each=Math.max(1700,[...target].length*260);
   for(const b of balls){await wait(each);if(!alive)return false;b.classList.add('on');}
   await wait(350);return alive;
