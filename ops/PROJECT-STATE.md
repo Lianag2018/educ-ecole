@@ -1,3 +1,11 @@
+# Patinoire, cabane à sucre et chat de Zoé : dessin animé partie 1 — 5 décembre 2026 (America/Toronto)
+
+Branche claude/histoires-neuf. Suite de « finalise les autres » : 3 des 9 histoires ont maintenant une première vidéo Canva (15 s, 4 phrases) avec images par phrase et mots de pratique ciblés; la partie 2 (4 phrases de plus, mêmes personnages via images de référence) est lancée après publication des images.
+Phrases ajustées pour la voix : patinoire (« Un chien entre sur la glace… »), cabane (« …emmène les enfants à la cabane »), chat (« …dans la chambre » au lieu de « salon », mot mal prononcé par la voix Canva).
+Preuves : test d'unité (7 réussis); essai Chromium des 3 dessins animés, 0 erreur JS. Observation : dans la vidéo du chat, la voix ajoute « Chut ! » (non écrit) et décale la phrase 4 à 12,3 s; les repères en tiennent compte.
+En attente : parties 2 de ces 3 histoires; les 6 autres (pique-nique, anniversaire, jardin, bibliothèque, bateau, orage); essai sur l'appareil réel; accent de la voix Canva non vérifié à l'oreille.
+Prochaine action : parties 2 puis 6 autres histoires, puis le livre.
+
 # Grenouille, perroquet et cacatoès en 8 phrases et 2 vidéos — 5 décembre 2026 (America/Toronto)
 
 Branche claude/histoires-suite. Suite de la demande « histoires environ deux fois plus longues ».
