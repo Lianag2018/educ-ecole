@@ -123,7 +123,7 @@ export function mountFilm(root,{record,save=()=>{},onPractice=()=>{},speak,stop=
  const rec=()=>record();
  const menu=()=>{
   ask('Choisis une histoire. Je la lis, et toi, tu fais ton film dans ta tête !');
-  body.innerHTML=`<div class="mf-grid">${STORIES.map(s=>`<button type="button" class="mf-card${filmDone(rec(),s.id)?' done':''}" data-mf-story="${s.id}"><span class="mf-ic" aria-hidden="true">${s.emoji}</span><b>${esc(s.title)}</b>${filmDone(rec(),s.id)?'<i aria-hidden="true">✓</i>':''}</button>`).join('')}</div><div class="fq-actions"><button type="button" class="fw-home" data-mf-home>🏠 Retour</button></div>`;
+  body.innerHTML=`<div class="mf-grid">${STORIES.map(s=>`<div class="mf-cell"><button type="button" class="mf-card${filmDone(rec(),s.id)?' done':''}" data-mf-story="${s.id}"><span class="mf-ic" aria-hidden="true">${s.emoji}</span><b>${esc(s.title)}</b>${filmDone(rec(),s.id)?'<i aria-hidden="true">✓</i>':''}</button>${s.film?`<button type="button" class="mf-vid" data-mf-cartoon="${s.id}">🎞️ Dessin animé</button>`:''}</div>`).join('')}</div><div class="fq-actions"><button type="button" class="fw-home" data-mf-home>🏠 Retour</button></div>`;
  };
  let curAudio=null;
  // Voix de Canva : on joue seulement la phrase voulue (de « from » à « to » secondes) dans le fichier du dessin animé, sans montrer les images.
