@@ -1,3 +1,10 @@
+# Perroquet : « salon » remplacé par « cuisine » (voix de Canva) — 5 décembre 2026 (America/Toronto)
+
+Branche claude/perroquet-cuisine. Retour du parent : la voix disait « sason » au lieu de « salon » dans la vidéo du perroquet (la transcription locale l'avait déjà relevé, « saçon »; je l'avais attribué à la transcription à tort).
+Livré : nouvelle vidéo Canva (1,2 Mo, volume normalisé) où la cage est dans la cuisine; texte, étiquette OÙ, question et mot à pratiquer (cui·si·ne) mis à jour; 4 nouvelles images; moments des phrases remesurés (0, 3,9, 6,4, 9,4 s).
+Preuves : transcription locale de la nouvelle vidéo = 4 phrases exactes, « cuisine » bien reconnu; test d'unité (6 réussis); essai Chromium : 4 phrases jouées par la voix de Canva, 4 images chargées, 0 parole de l'app pendant la vidéo, 0 erreur JS.
+En attente : écoute du parent (la transcription ne juge pas l'accent); essai sur l'appareil réel; une vidéo de plus consommée sur le quota IA Canva.
+
 # Écoute des histoires : pause plus longue entre les phrases — 5 décembre 2026 (America/Toronto)
 
 Branche claude/film-pause-ecoute. Demande du parent (photo de l'écran « Écoute bien ») : plus d'espace entre les lectures des phrases 1 à 4.

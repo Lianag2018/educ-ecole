@@ -16,8 +16,8 @@ export const STORIES=Object.freeze([
   {t:'Soudain, une [[grenouille verte|quoi]] saute sur sa botte !',scene:'🐸 👢'},
   {t:'Léa rit et la remet doucement dans l’eau.',scene:'😄 💧'}],
   ask:{qui:'Qui se promène au bord de l’étang ?',ou:'Où se promène Léa ?',quand:'Quand se promène-t-elle ?',quoi:'Qu’est-ce qui saute sur sa botte ?'}},
- {id:'perroquet',title:'Le perroquet farceur',emoji:'🦜',film:{src:'icons/films/perroquet.mp4',cuts:[0,3.3,6.2,9.3],ends:[2.9,6.0,9.2,12.0],endAt:12.2,frames:['icons/films/perroquet-1.jpg','icons/films/perroquet-2.jpg','icons/films/perroquet-3.jpg','icons/films/perroquet-4.jpg']},practice:[['per','ro','quet'],['sa','lon'],['ai','les'],['bon','jour'],['ri','go','lote'],['grai','ne'],['ca','ge'],['ou','vre']],sentences:[
-  {t:'[[Ce matin|quand]], [[Rémi|qui]] ouvre la cage dans [[le salon|ou]].',scene:'🌞 👦 🛋️'},
+ {id:'perroquet',title:'Le perroquet farceur',emoji:'🦜',film:{src:'icons/films/perroquet.mp4',cuts:[0,3.7,6.2,9.2],ends:[2.9,6.1,9.1,11.8],endAt:12.2,frames:['icons/films/perroquet-1.jpg','icons/films/perroquet-2.jpg','icons/films/perroquet-3.jpg','icons/films/perroquet-4.jpg']},practice:[['per','ro','quet'],['cui','si','ne'],['ai','les'],['bon','jour'],['ri','go','lote'],['grai','ne'],['ca','ge'],['ou','vre']],sentences:[
+  {t:'[[Ce matin|quand]], [[Rémi|qui]] ouvre la cage dans [[la cuisine|ou]].',scene:'🌞 👦 🍳'},
   {t:'Le perroquet vert sort et bat des ailes.',scene:'🦜 🪽'},
   {t:'Il dit [[Bonjour|quoi]] d’une voix rigolote !',scene:'🗣️ 😄'},
   {t:'Rémi rit et lui donne une graine.',scene:'😆 🌱'}],
