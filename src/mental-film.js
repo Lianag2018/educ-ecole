@@ -214,12 +214,12 @@ export const STORIES=Object.freeze([
   {t:'Il le décore avec des autocollants.',scene:'🌟 ⭐'},
   {t:'Il est très fier de son bateau.',scene:'⛵ 😄'}],
   ask:{qui:'Qui fabrique un bateau ?',quand:'Quand Tom fabrique-t-il son bateau ?',quoi:'Avec quoi Tom fait-il son bateau ?'}},
- {id:'orage',title:'L’orage',emoji:'⛈️',film:{parts:[{src:'icons/films/orage.mp4',cuts:[0,2.8,6.2,10.5],ends:[3.0,5.3,9.6,13.8],endAt:14.2,frames:['icons/films/orage-1.jpg','icons/films/orage-2.jpg','icons/films/orage-3.jpg','icons/films/orage-4.jpg']}]},practice:[['o','ra','ge'],['cou','ver','tu','re'],['vil','la','ge'],['é','cla','te']],sentences:[
+ {id:'orage',title:'L’orage',emoji:'⛈️',film:{parts:[{src:'icons/films/orage.mp4',cuts:[0,2.8,6.2,10.5],ends:[3.0,5.3,9.6,13.8],endAt:14.2,frames:['icons/films/orage-1.jpg','icons/films/orage-2.jpg','icons/films/orage-3.jpg','icons/films/orage-4.jpg']}]},practice:[['o','ra','ge'],['cou','ver','tu','re'],['vil','la','ge'],['é','cla','te'],['mieux']],sentences:[
   {t:'[[Cette nuit|quand]], un gros orage éclate au-dessus du [[village|ou]].',scene:'🌙 ⛈️'},
   {t:'[[Chloé|qui]] se cache sous sa couverture.',scene:'🛏️ 👧'},
   {t:'Son chien [[Rex|quoi]] vient se coucher sur ses pieds.',scene:'🐕 🦶'},
   {t:'Elle se sent déjà mieux.',scene:'😊 🐕'}],
-  ask:{qui:'Qui se cache sous sa couverture ?',quand:'Quand éclate l’orage ?',quoi:'Comment s’appelle le chien ?'}}
+  ask:{qui:'Qui se cache sous sa couverture ?',ou:'Où éclate l’orage ?',quand:'Quand éclate l’orage ?',quoi:'Comment s’appelle le chien ?'}}
 ]);
 // Sons à surveiller (décodage) : sons complexes, doubles consonnes, syllabes inversées. Renvoie [début, fin[ dans la syllabe, ou null.
 const COMPLEXES=['ouille','euille','aille','eille','ouil','ien','ion','ain','ein'];
