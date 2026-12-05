@@ -171,10 +171,10 @@ export function mountFilm(root,{record,save=()=>{},onPractice=()=>{},speak,stop=
  function cartoon(story){
   const plan=cartoonPlan(story);if(!plan)return;stop();stopTick();
   ask('Regarde le dessin animé : la chouette te lit l’histoire.');
-  body.innerHTML=`<div class="mf-cartoon"><video class="mf-video" playsinline preload="auto" src="${esc(plan.src)}" aria-label="Dessin animé : ${esc(story.title)}"></video><div class="mf-bubble"><p class="mf-cap" data-mf-cap aria-live="polite"></p></div><div class="fq-actions" data-mf-vbtns hidden><button type="button" class="fw-next" data-mf-cartoon="${story.id}">🔁 Revoir</button><button type="button" class="fw-next" data-mf-menu>🎬 Une autre histoire</button><button type="button" class="fw-home" data-mf-home>🏠 Retour</button></div></div>`;
+  body.innerHTML=`<div class="mf-cartoon"><video class="mf-video" playsinline preload="auto" src="${esc(plan.src)}" aria-label="Dessin animé : ${esc(story.title)}"></video><div class="mf-bubble"><p class="mf-cap" data-mf-cap aria-live="polite"></p><button type="button" class="fw-small mf-ear" data-mf-ear aria-label="Écouter la phrase">🔊 Écouter</button></div><div class="mf-tools"><button type="button" class="fw-small" data-mf-music aria-pressed="false">🎵 Musique : non</button></div><div class="fq-actions" data-mf-vbtns hidden><button type="button" class="fw-next" data-mf-cartoon="${story.id}">🔁 Revoir</button><button type="button" class="fw-next" data-mf-menu>🎬 Une autre histoire</button><button type="button" class="fw-home" data-mf-home>🏠 Retour</button></div></div>`;
   const v=body.querySelector('video'),cap=body.querySelector('[data-mf-cap]'),btns=body.querySelector('[data-mf-vbtns]');
-  v.volume=0.45;let idx=-1,speaking=false,holding=false,finished=false;
-  const showEnd=()=>{if(finished)return;finished=true;stopTick();btns.hidden=false;cap.textContent='';cap.parentElement.hidden=true;ask('Voilà ! Est-ce que ça ressemblait à ton film dans ta tête ?');
+  v.muted=true;v.volume=0.35;let idx=-1,speaking=false,holding=false,finished=false;
+  const showEnd=()=>{if(finished)return;finished=true;stopTick();btns.hidden=false;cap.textContent='';cap.parentElement.hidden=true;body.querySelector('.mf-tools').hidden=true;ask('Voilà ! Est-ce que ça ressemblait à ton film dans ta tête ?');
    const pr=practiceOf(story);if(pr.length){const box2=document.createElement('div');box2.className='mf-words';box2.innerHTML=`<h3>Les mots de l’histoire</h3><p>Touche un mot pour l’entendre.</p><div class="mf-wlist">${pr.map(x=>`<button type="button" class="mf-wsyl" data-mf-say="${esc(x.word)}">${x.syl.map((y,i)=>`<b class="s${i%2}">${esc(y)}</b>`).join('')}</button>`).join('')}</div><button type="button" class="fw-next" data-mf-practice="${story.id}">✍️ Pratique ces mots</button>`;btns.before(box2);}};
   const talk=i=>{speaking=true;cap.textContent=plan.lines[i];Promise.race([Promise.resolve().then(()=>speak(plan.lines[i])).catch(()=>{}),new Promise(r=>timers.push(setTimeout(r,12000)))]).then(()=>{speaking=false;if(!alive)return;if(holding){holding=false;v.play?.()?.catch?.(()=>{});}});};
   tick=setInterval(()=>{
@@ -191,6 +191,8 @@ export function mountFilm(root,{record,save=()=>{},onPractice=()=>{},speak,stop=
  const click=e=>{const b=e.target instanceof Element?e.target.closest('button'):null;if(!b||!alive||b.disabled)return;
   if(b.hasAttribute('data-mf-skip')){skip?.();}
   else if(b.hasAttribute('data-mf-story')){stop();const s=STORIES.find(x=>x.id===b.dataset.mfStory);if(s)play(s);}
+  else if(b.hasAttribute('data-mf-ear')){const v=body.querySelector('video'),c=body.querySelector('[data-mf-cap]');const t=c?.textContent;if(t)Promise.resolve().then(()=>speak(t)).catch(()=>{});}
+  else if(b.hasAttribute('data-mf-music')){const v=body.querySelector('video');if(v){v.muted=!v.muted;b.textContent=v.muted?'🎵 Musique : non':'🎵 Musique : oui';b.setAttribute('aria-pressed',String(!v.muted));}}
   else if(b.hasAttribute('data-mf-say')){Promise.resolve().then(()=>speak(b.dataset.mfSay)).catch(()=>{});}
   else if(b.hasAttribute('data-mf-practice')){const st=STORIES.find(x=>x.id===b.dataset.mfPractice);stop();stopTick();if(st)onPractice(practiceOf(st).map(x=>x.word));}
   else if(b.hasAttribute('data-mf-cartoon')){const st=STORIES.find(x=>x.id===b.dataset.mfCartoon);if(st)cartoon(st);}
