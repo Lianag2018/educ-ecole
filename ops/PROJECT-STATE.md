@@ -1,3 +1,10 @@
+# Écoute des histoires : pause plus longue entre les phrases — 5 décembre 2026 (America/Toronto)
+
+Branche claude/film-pause-ecoute. Demande du parent (photo de l'écran « Écoute bien ») : plus d'espace entre les lectures des phrases 1 à 4.
+Livré : la pause « Ferme les yeux et imagine la scène » passe de 4,5 s à 9 s entre chaque phrase; le bouton « Suivant » permet toujours de passer avant la fin.
+Preuves : test d'unité sans échec.
+En attente : essai sur l'appareil réel; si 9 s est trop long ou trop court, dire la durée voulue. Interprétation à confirmer : « espace » = pause de temps (pas un changement de mise en page).
+
 # Bouton « Dessin animé » directement dans le menu des histoires — 5 décembre 2026 (America/Toronto)
 
 Branche claude/film-bouton-dessin-anime. Retour du parent : les vidéos ne se voient pas dans l'application.

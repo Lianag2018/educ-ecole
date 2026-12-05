@@ -89,7 +89,7 @@ export const STORIES=Object.freeze([
   {t:'Petit à petit, la pluie se calme et elle s’endort.',scene:'🌧️ 😴'}],
   ask:{qui:'Qui se cache sous sa couverture ?',quand:'Quand éclate l’orage ?',quoi:'Comment s’appelle le chien ?'}}
 ]);
-export const FILM_PASS=0.8,FILM_STAR_MAX=3,THINK_MS=4500;
+export const FILM_PASS=0.8,FILM_STAR_MAX=3,THINK_MS=9000;
 export const parseSentence=t=>{
  const parts=[],re=/\[\[([^|\]]+)\|(qui|ou|quand|quoi)\]\]/g;let last=0,m;
  while((m=re.exec(t))){if(m.index>last)parts.push({text:t.slice(last,m.index),tag:null});parts.push({text:m[1],tag:m[2]});last=re.lastIndex;}
