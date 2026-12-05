@@ -50,21 +50,21 @@ export const STORIES=Object.freeze([
   {t:'Le lapin va bien et dit merci.',scene:'🥰 🐰'},
   {t:'Emma et la licorne rentrent ensemble.',scene:'🌆 👭'}],
   ask:{qui:'Qui trouve la licorne ?',ou:'Où Emma trouve-t-elle la licorne ?',quand:'Quand Emma trouve-t-elle la licorne ?',quoi:'Qu’est-ce qui devient doré ?'}},
- {id:'patinoire',title:'Max à la patinoire',emoji:'⛸️',sentences:[
+ {id:'patinoire',title:'Max à la patinoire',emoji:'⛸️',film:{src:'icons/films/patinoire.mp4',cuts:[0,3.8,7.1,10.2],ends:[3.6,6.7,9.8,12.5],endAt:12.8,frames:['icons/films/patinoire-1.jpg','icons/films/patinoire-2.jpg','icons/films/patinoire-3.jpg','icons/films/patinoire-4.jpg']},practice:[['pa','ti','noire'],['chien'],['gla','ce'],['gros','ses'],['frè','re'],['bras'],['glis','se'],['fou','lard'],['cho','co','lat'],['sur']],sentences:[
   {t:'[[Dimanche après-midi|quand]], [[Max|qui]] va à [[la patinoire|ou]] avec son frère.',scene:'☀️ 🧒 ⛸️'},
   {t:'Il met sa tuque rouge et ses grosses mitaines.',scene:'🧢 🧤'},
-  {t:'Tout à coup, un [[chien|quoi]] entre sur la glace en courant !',scene:'🐕 🧊'},
+  {t:'Un [[chien|quoi]] entre sur la glace en courant !',scene:'🐕 🧊'},
   {t:'Tout le monde éclate de rire.',scene:'😂'}],
   ask:{qui:'Qui va patiner ?',ou:'Où va Max ?',quand:'Quand Max va-t-il patiner ?',quoi:'Qu’est-ce qui entre sur la glace en courant ?'}},
- {id:'cabane',title:'La cabane à sucre',emoji:'🍁',sentences:[
-  {t:'[[Au printemps|quand]], [[Papi|qui]] emmène ses petits-enfants à [[la cabane à sucre|ou]].',scene:'🌱 👴 🏡'},
-  {t:'Ils goûtent de la [[tire d’érable|quoi]] sur la neige.',scene:'🍁 ❄️'},
+ {id:'cabane',title:'La cabane à sucre',emoji:'🍁',film:{src:'icons/films/cabane.mp4',cuts:[0,3.6,6.5,8.9],ends:[3.4,6.3,8.9,11.7],endAt:12.2,frames:['icons/films/cabane-1.jpg','icons/films/cabane-2.jpg','icons/films/cabane-3.jpg','icons/films/cabane-4.jpg']},practice:[['prin','temps'],['é','ra','ble'],['col','lants'],['ser','viet','tes'],['crê','pes'],['bien'],['chau','dron'],['ven','tre'],['tire'],['si','rop']],sentences:[
+  {t:'[[Au printemps|quand]], [[Papi|qui]] emmène les enfants à [[la cabane|ou]].',scene:'🌱 👴 🏡'},
+  {t:'Ils goûtent la [[tire d’érable|quoi]] sur la neige.',scene:'🍁 ❄️'},
   {t:'Les enfants ont les doigts tout collants.',scene:'🖐️ 🍯'},
   {t:'Papi leur donne des serviettes en riant.',scene:'🧻 😄'}],
   ask:{qui:'Qui emmène les enfants ?',ou:'Où vont-ils ?',quand:'Quand a lieu la sortie ?',quoi:'Qu’est-ce qu’ils goûtent sur la neige ?'}},
- {id:'chat',title:'Le chat de Zoé',emoji:'🐱',sentences:[
+ {id:'chat',title:'Le chat de Zoé',emoji:'🐱',film:{src:'icons/films/chat.mp4',cuts:[0,3.4,6.4,12.3],ends:[3.3,6.1,10.2,14.7],endAt:14.9,frames:['icons/films/chat-1.jpg','icons/films/chat-2.jpg','icons/films/chat-3.jpg','icons/films/chat-4.jpg']},practice:[['par','tout'],['en','dor','mi'],['ré','veille'],['bras'],['sour','it'],['por','te'],['cui','si','ne'],['pa','nier'],['lin','ge'],['ron','ron','ne']],sentences:[
   {t:'[[Ce soir|quand]], [[Zoé|qui]] cherche son chat partout dans la maison.',scene:'🌙 👧 🔍'},
-  {t:'Elle regarde dans la cuisine et dans le salon.',scene:'🍳 🛋️'},
+  {t:'Elle regarde dans la cuisine et dans la chambre.',scene:'🍳 🛏️'},
   {t:'Enfin, elle trouve Minou endormi [[dans le panier à linge|ou]].',scene:'🧺 🐱 😴'},
   {t:'Zoé sourit et le laisse dormir.',scene:'😊 💤'}],
   ask:{qui:'Qui cherche le chat ?',ou:'Où dort le chat ?',quand:'Quand Zoé cherche-t-elle son chat ?'}},
