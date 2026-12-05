@@ -62,3 +62,15 @@ body .fw .fw-ok{background:#bff0cd}body .fw .fw-next{background:#ffe27a}body .fw
 .fq-empty{font-weight:800;color:#6b5fa0}
 .fq-ask{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:560px}.fq-show{font-size:clamp(44px,12vw,84px);font-weight:900;color:#2d1f57;letter-spacing:2px}
 .fq-missed{max-width:560px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-size:18px;color:#2d1f57}.fq-missed span{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:16px;background:#ffdce8;border:3px solid #3a2a6b;font-weight:900}.fq-missed .fq-pic{font-size:22px}
+
+.fq-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.rw-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;width:100%}
+.fw .rw-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 12px;border-radius:26px;border:4px solid #3a2a6b;background:#fff;color:#2d1f57;box-shadow:0 6px 0 #3a2a6b;text-align:center}
+.fw .rw-card:nth-child(1){background:#dff0ff}.fw .rw-card:nth-child(2){background:#fff3c9}.fw .rw-card:nth-child(3){background:#dff7e6}
+.rw-ic{font-size:46px;line-height:1}.rw-card b{font-size:20px}.rw-card small{font-size:14px;line-height:1.3;color:#5b4ea0}.rw-card em{font-style:normal;font-weight:900;font-size:15px}
+.rw-ask{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}.rw-hint{margin:0;font-weight:800;color:#5b4ea0;font-size:17px}
+.rw-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:520px}
+.fw .rw-choice{min-height:84px;padding:10px 14px;border-radius:24px;border:4px solid #3a2a6b;background:#fff;color:#2d1f57;font:900 clamp(30px,8vw,46px) "Trebuchet MS",Arial,sans-serif;box-shadow:0 6px 0 #3a2a6b;letter-spacing:1px}
+.fw .rw-choice:nth-child(4n+1){background:#e6f1ff}.fw .rw-choice:nth-child(4n+2){background:#ffe9f4}.fw .rw-choice:nth-child(4n+3){background:#fff3c9}.fw .rw-choice:nth-child(4n){background:#e2f8e8}
+.fw .rw-choice.good{background:#8fe3a8;animation:fwPop .35s both}.fw .rw-choice.bad{background:#ffb3c7;animation:fwShake .4s}.fw .rw-choice:disabled{opacity:1}
+.fq-sugg{margin-top:4px}
