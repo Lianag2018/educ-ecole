@@ -41,3 +41,14 @@ test('histoire avec dessin animé : une vraie image légère par phrase et des f
   for(const u of f.frames){const z=statSync(new URL('../../'+u,import.meta.url)).size;assert.ok(z>5000&&z<120000,u+' '+z);}
  }
 });
+
+test('mots de pratique : sons à surveiller (sons complexes, doubles consonnes, syllabes inversées) marqués',async()=>{
+ const {focusOf,practiceOf,STORIES}=await import('../../src/mental-film.js');
+ assert.deepEqual(focusOf('nouille'),[1,7]);assert.deepEqual(focusOf('dain'),[1,4]);assert.deepEqual(focusOf('vient'),[1,4]);
+ assert.deepEqual(focusOf('bril'),[0,2]);assert.deepEqual(focusOf('fleur'),[0,2]);assert.deepEqual(focusOf('ver'),[1,3]);assert.deepEqual(focusOf('bord'),[1,4]);assert.deepEqual(focusOf('sur'),[1,3]);
+ assert.equal(focusOf('te'),null);assert.equal(focusOf('ca'),null);
+ for(const id of ['grenouille','perroquet','cacatoes','licorne']){
+  const s=STORIES.find(x=>x.id===id),pr=practiceOf(s);const hit=pr.filter(x=>x.syl.some(y=>focusOf(y)));
+  assert.ok(hit.length>=6,id+' : au moins 6 mots sur 8 avec un son à surveiller ('+hit.length+')');
+ }
+});
