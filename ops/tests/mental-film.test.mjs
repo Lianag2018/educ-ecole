@@ -23,3 +23,13 @@ test('shuffledOrder ne rend jamais l’ordre de l’histoire',()=>{
  for(let n=2;n<=5;n++)for(const r of [()=>0,()=>0.99,Math.random,()=>0.5]){const a=shuffledOrder(n,r);assert.equal([...a].sort().join(),[...Array(n).keys()].join());assert.ok(a.some((v,i)=>v!==i));}
 });
 test('filmDone suit le meilleur score',()=>{const r=newFilmRecord();assert.equal(filmDone(r,'chat'),false);r.done.chat={best:FILM_PASS};assert.equal(filmDone(r,'chat'),true);});
+test('dessin animé : une scène par phrase, vidéo présente et légère, syllabes des mots recomposent le mot',async()=>{
+ const {cartoonPlan,practiceOf}=await import('../../src/mental-film.js');const {statSync}=await import('node:fs');
+ const s=STORIES.find(x=>x.film);assert.ok(s,'une histoire a un dessin animé');
+ const plan=cartoonPlan(s);assert.equal(plan.cuts.length,s.sentences.length);assert.equal(plan.lines.length,plan.cuts.length);
+ assert.ok(plan.cuts.every((t,i)=>i===0?t===0:t>plan.cuts[i-1]),'scènes en ordre');
+ const size=statSync(new URL('../../'+plan.src,import.meta.url)).size;assert.ok(size>100000&&size<3e6,'vidéo allégée : '+size);
+ const pr=practiceOf(s);assert.ok(pr.length>=5);const text=plan.lines.join(' ').toLowerCase();
+ for(const {word,syl} of pr){assert.equal(syl.join(''),word);assert.ok(text.includes(word),word+' vient de l’histoire');}
+ assert.equal(cartoonPlan(STORIES.find(x=>!x.film)),null);
+});

@@ -10,7 +10,7 @@ export const TAGS=Object.freeze({
 });
 // [[mot|étiquette]] marque la réponse à QUI / OÙ / QUAND / QUOI dans la phrase.
 export const STORIES=Object.freeze([
- {id:'grenouille',title:'La grenouille de Léa',emoji:'🐸',sentences:[
+ {id:'grenouille',title:'La grenouille de Léa',emoji:'🐸',film:{src:'icons/films/grenouille.mp4',cuts:[0,3,6,9]},practice:[['gre','nouille'],['bot','te'],['ro','seaux'],['é','tang'],['bruit'],['en','tend'],['dou','ce','ment'],['sou','dain']],sentences:[
   {t:'[[Samedi matin|quand]], [[Léa|qui]] marche au bord de [[l’étang|ou]].',scene:'🌅 👧 🏞️'},
   {t:'Elle entend un petit bruit dans les roseaux.',scene:'👂 🌾'},
   {t:'Soudain, une [[grenouille verte|quoi]] saute sur sa botte !',scene:'🐸 👢'},
@@ -87,11 +87,15 @@ export function shuffledOrder(n,rnd=Math.random){
  for(let k=0;k<5;k++){for(let i=n-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}if(a.some((v,i)=>v!==i))return a;}
  return a.reverse();
 }
+// Dessin animé muet (musique seulement) : à chaque scène, la voix de narratrice de l'app lit la phrase correspondante.
+// Mots de l'histoire à pratiquer : syllabes vérifiées à la main si elles existent, sinon aucun.
+export const practiceOf=story=>(story.practice||[]).map(p=>({word:p.join(''),syl:p}));
+export const cartoonPlan=story=>story.film?{src:story.film.src,cuts:story.film.cuts,lines:plainSentences(story)}:null;
 export const filmMarkup=()=>`<section class="fw fq mf" data-mf aria-label="Mon film dans ma tête"></section>`;
 export const filmDone=(rec,id)=>(rec?.done?.[id]?.best||0)>=FILM_PASS;
 export const newFilmRecord=()=>({done:{}});
 
-export function mountFilm(root,{record,save=()=>{},speak,stop=()=>{},today=()=>'',onFinish=()=>{},onExit=()=>{}}){
+export function mountFilm(root,{record,save=()=>{},onPractice=()=>{},speak,stop=()=>{},today=()=>'',onFinish=()=>{},onExit=()=>{}}){
  const box=root.querySelector('[data-mf]');if(!box)return {destroy(){}};
  let alive=true,timers=[],skip=null;
  const wait=ms=>new Promise(r=>{const t=setTimeout(r,ms);timers.push(t);});
@@ -158,14 +162,40 @@ export function mountFilm(root,{record,save=()=>{},speak,stop=()=>{},today=()=>'
   const good=ord.first+hl.first,total=ord.total+hl.total,acc=total?good/total:0;
   (r.done??={})[story.id]={best:Math.max(r.done[story.id]?.best||0,acc),n:(r.done[story.id]?.n||0)+1,day:today()};save();
   const passed=acc>=FILM_PASS;ask(passed?'Bravo ! Tu as fait un super film dans ta tête !':'Beau travail ! Écoute-la encore une fois pour mieux voir le film.');
-  body.innerHTML=`<div class="fw-end"><span aria-hidden="true">${passed?'🎉':'💪'}</span><h2>${passed?'Bravo !':'Bon travail !'}</h2><p>${good} sur ${total} du premier coup.</p><p class="mf-tell">🎙️ Raconte ton film à un adulte avec tes mots !</p><div class="fw-endbtns"><button type="button" class="fw-next" data-mf-menu>🎬 Une autre histoire</button><button type="button" class="fw-home" data-mf-home>🏠 Retour</button></div></div>`;
+  body.innerHTML=`<div class="fw-end"><span aria-hidden="true">${passed?'🎉':'💪'}</span><h2>${passed?'Bravo !':'Bon travail !'}</h2><p>${good} sur ${total} du premier coup.</p><p class="mf-tell">🎙️ Raconte ton film à un adulte avec tes mots !</p><div class="fw-endbtns">${story.film?`<button type="button" class="fw-next" data-mf-cartoon="${story.id}">🎞️ Regarde le dessin animé</button>`:''}<button type="button" class="fw-next" data-mf-menu>🎬 Une autre histoire</button><button type="button" class="fw-home" data-mf-home>🏠 Retour</button></div></div>`;
   onFinish({good,total,passed,id:story.id});
+ }
+
+ let tick=null;
+ const stopTick=()=>{if(tick){clearInterval(tick);tick=null;}};
+ function cartoon(story){
+  const plan=cartoonPlan(story);if(!plan)return;stop();stopTick();
+  ask('Regarde le dessin animé : la chouette te lit l’histoire.');
+  body.innerHTML=`<div class="mf-cartoon"><video class="mf-video" playsinline preload="auto" src="${esc(plan.src)}" aria-label="Dessin animé : ${esc(story.title)}"></video><div class="mf-bubble"><p class="mf-cap" data-mf-cap aria-live="polite"></p></div><div class="fq-actions" data-mf-vbtns hidden><button type="button" class="fw-next" data-mf-cartoon="${story.id}">🔁 Revoir</button><button type="button" class="fw-next" data-mf-menu>🎬 Une autre histoire</button><button type="button" class="fw-home" data-mf-home>🏠 Retour</button></div></div>`;
+  const v=body.querySelector('video'),cap=body.querySelector('[data-mf-cap]'),btns=body.querySelector('[data-mf-vbtns]');
+  v.volume=0.45;let idx=-1,speaking=false,holding=false,finished=false;
+  const showEnd=()=>{if(finished)return;finished=true;stopTick();btns.hidden=false;cap.textContent='';cap.parentElement.hidden=true;ask('Voilà ! Est-ce que ça ressemblait à ton film dans ta tête ?');
+   const pr=practiceOf(story);if(pr.length){const box2=document.createElement('div');box2.className='mf-words';box2.innerHTML=`<h3>Les mots de l’histoire</h3><p>Touche un mot pour l’entendre.</p><div class="mf-wlist">${pr.map(x=>`<button type="button" class="mf-wsyl" data-mf-say="${esc(x.word)}">${x.syl.map((y,i)=>`<b class="s${i%2}">${esc(y)}</b>`).join('')}</button>`).join('')}</div><button type="button" class="fw-next" data-mf-practice="${story.id}">✍️ Pratique ces mots</button>`;btns.before(box2);}};
+  const talk=i=>{speaking=true;cap.textContent=plan.lines[i];Promise.race([Promise.resolve().then(()=>speak(plan.lines[i])).catch(()=>{}),new Promise(r=>timers.push(setTimeout(r,12000)))]).then(()=>{speaking=false;if(!alive)return;if(holding){holding=false;v.play?.()?.catch?.(()=>{});}});};
+  tick=setInterval(()=>{
+   if(!alive){stopTick();return;}
+   const t=v.currentTime,next=idx+1;
+   if(next<plan.cuts.length&&t>=plan.cuts[next]&&!speaking){idx=next;talk(idx);}
+   const bound=idx+1<plan.cuts.length?plan.cuts[idx+1]:Infinity;
+   if(speaking&&idx>=0&&t>=bound&&!holding){holding=true;v.pause();}
+  },100);
+  v.addEventListener('ended',()=>{const wait=()=>{if(!alive)return;if(speaking){timers.push(setTimeout(wait,200));}else showEnd();};wait();});
+  v.addEventListener('error',()=>{stopTick();cap.textContent='';ask('Le dessin animé ne veut pas démarrer. Tu peux réessayer.');btns.hidden=false;});
+  const go=v.play();if(go&&go.catch)go.catch(()=>{ask('Touche l’image pour démarrer le dessin animé.');v.controls=true;});
  }
  const click=e=>{const b=e.target instanceof Element?e.target.closest('button'):null;if(!b||!alive||b.disabled)return;
   if(b.hasAttribute('data-mf-skip')){skip?.();}
   else if(b.hasAttribute('data-mf-story')){stop();const s=STORIES.find(x=>x.id===b.dataset.mfStory);if(s)play(s);}
-  else if(b.hasAttribute('data-mf-menu')){stop();menu();}
-  else if(b.hasAttribute('data-mf-home'))onExit();};
+  else if(b.hasAttribute('data-mf-say')){Promise.resolve().then(()=>speak(b.dataset.mfSay)).catch(()=>{});}
+  else if(b.hasAttribute('data-mf-practice')){const st=STORIES.find(x=>x.id===b.dataset.mfPractice);stop();stopTick();if(st)onPractice(practiceOf(st).map(x=>x.word));}
+  else if(b.hasAttribute('data-mf-cartoon')){const st=STORIES.find(x=>x.id===b.dataset.mfCartoon);if(st)cartoon(st);}
+  else if(b.hasAttribute('data-mf-menu')){stop();stopTick();menu();}
+  else if(b.hasAttribute('data-mf-home')){stopTick();onExit();}};
  box.addEventListener('click',click);menu();
- return {destroy(){alive=false;timers.forEach(clearTimeout);timers=[];box.removeEventListener('click',click);stop();box.innerHTML='';}};
+ return {destroy(){alive=false;stopTick();timers.forEach(clearTimeout);timers=[];box.removeEventListener('click',click);stop();box.innerHTML='';}};
 }

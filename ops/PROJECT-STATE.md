@@ -1,3 +1,10 @@
+# Dessin animé de la grenouille, avec la voix de l'app — 5 décembre 2026 (America/Toronto)
+
+Branche claude/dessin-anime-grenouille. Demande du parent : un dessin animé (style bande dessinée) de l'histoire, voix québécoise de l'app sans décalage, texte en bulle sous l'animation, puis pratique des mots difficiles (syllabes, quiz).
+Livré : (a) vidéo de 15 s générée dans Canva (style Cartoon, musique seulement, sans voix), allégée à 1,2 Mo : icons/films/grenouille.mp4 (personnages fictifs, aucune donnée d'enfant); (b) lecteur dans « Mon film dans ma tête » : bouton « Regarde le dessin animé » à la fin de l'histoire de la grenouille; la narratrice de l'app lit chaque phrase au début de sa scène, texte affiché dans une bulle sous la vidéo; si la voix n'a pas fini quand la scène change, la vidéo attend la fin de la phrase (jamais de voix coupée ni superposée); (c) écran de fin : 8 mots de l'histoire avec syllabes en deux couleurs (découpage vérifié à la main : gre·nouille), mot à entendre en touchant; bouton « Pratique ces mots » qui ouvre le mur puis le quiz avec ces mots (même registre de reprise des mots ratés).
+Preuves : test d'unité (scènes, vidéo présente et légère, syllabes); essai Chromium (vidéo VP9 de remplacement car ce Chromium n'a pas H.264) : voix instantanée = phrases à 0, 3,6, 6,7 et 9,7 s; voix lente (4,5 s) = pauses de 1 à 1,5 s sans voix coupée; 0 erreur JS. La première version avec voix Canva a été vérifiée par transcription (mots exacts, bonnes scènes) mais n'est pas utilisée dans l'app.
+En attente : essai sur iPad/Safari (lecture vidéo, son après un toucher, pauses); un cadrage de la vidéo coupe la tête de Léa vers 7 s; dire si la voix de l'app suit bien l'image.
+
 # Mon film dans ma tête : comprendre en imaginant — 5 décembre 2026 (America/Toronto)
 
 Branche claude/film-dans-ma-tete. Demande du parent : ajouter la stratégie « je me fais mon film dans ma tête » (compréhension de lecture).
