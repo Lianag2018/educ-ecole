@@ -1,3 +1,12 @@
+# Grenouille de Léa et perroquet farceur : 16 phrases, 4 vidéos chacun (~1 minute) — 5 décembre 2026 (America/Toronto)
+
+Branche claude/histoires-cinq. Suite de la demande « 1 minute par histoire avec les sons à travailler ».
+Livré : grenouille et perroquet passent à 16 phrases / 4 vidéos Canva, images par phrase, mots de pratique ciblés (cail|lou, pa|ra|pluie, li|bel|lule, bou|teil|le, é|pon|ge, clown, etc.). Personnages gardés par images de référence tirées des parties 1-2.
+Preuves : test d'unité (7 réussis); essai Chromium des 2 histoires, 16 sous-titres synchronisés, 0 erreur JS. Déploiement à vérifier après fusion.
+Observations : la voix Canva du perroquet (partie 4) a dit « Clown ! » trois fois à la place de « Le perroquet répète : clown, clown ! » — la phrase affichée a été alignée sur ce qui est entendu; la première phrase de cette partie est mal transcrite par la reconnaissance vocale (texte conservé tel qu'écrit, non vérifié à l'oreille).
+En attente : parties 3 et 4 de cacatoès et licorne; 4 parties pour pique-nique, anniversaire, jardin, bibliothèque, bateau, orage; livre « Emma et la licorne »; essai sur l'appareil réel.
+Prochaine action : cacatoès et licorne, puis les 6 autres histoires par rafales de 3-4 vidéos.
+
 # Patinoire, cabane à sucre et chat de Zoé : 16 phrases, 4 vidéos chacune (~1 minute) — 5 décembre 2026 (America/Toronto)
 
 Branche claude/histoires-quatre. Demande du parent : chaque histoire dure environ 1 minute avec les sons à travailler.
