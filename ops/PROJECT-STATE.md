@@ -1,3 +1,11 @@
+# Grenouille, perroquet et cacatoès en 8 phrases et 2 vidéos — 5 décembre 2026 (America/Toronto)
+
+Branche claude/histoires-suite. Suite de la demande « histoires environ deux fois plus longues ».
+Livré : parties 2 (4 phrases, ~15 s chacune) pour la grenouille, le perroquet et le cacatoès, générées avec les images de la partie 1 comme références Canva (mêmes personnages et décors); chaque histoire a maintenant 8 phrases, 2 vidéos, 8 images et 10 mots de pratique ciblés (ouille/euille/eille, ien, ain, doubles consonnes, syllabes inversées); focusOf reconnaît aussi ouil, euille.
+Preuves : test d'unité (7 réussis); transcription locale des 3 parties 2 = 4 phrases chacune, repères de coupe ajustés; essai Chromium (Liana, bouton Dessin animé du menu) : 8 phrases synchronisées sur 2 vidéos par histoire, 0 erreur JS. Le cacatoès a été relancé une fois (phrase 4 trop dense pour sa durée).
+En attente : essai sur l'appareil réel; la voix de Canva n'a pu être jugée que par transcription automatique (accent et prononciation non vérifiés à l'oreille; la transcription lit « cacatoès » en « cacato est »); quota Canva à surveiller; état en ligne à vérifier après la fusion.
+Prochaine action : les 9 histoires sans dessin animé, puis le livre « Emma et la licorne ».
+
 # Histoires plus longues : support de 2 vidéos et licorne en 8 phrases — 5 décembre 2026 (America/Toronto)
 
 Branche claude/histoires-longues. Demande du parent : finaliser les autres histoires et les rendre environ deux fois plus longues.

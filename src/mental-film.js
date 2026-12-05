@@ -10,23 +10,35 @@ export const TAGS=Object.freeze({
 });
 // [[mot|étiquette]] marque la réponse à QUI / OÙ / QUAND / QUOI dans la phrase.
 export const STORIES=Object.freeze([
- {id:'grenouille',title:'La grenouille de Léa',emoji:'🐸',film:{src:'icons/films/grenouille.mp4',cuts:[0,3.3,6.2,9.4],ends:[2.9,5.5,9.2,12.1],endAt:12.3,frames:['icons/films/grenouille-1.jpg','icons/films/grenouille-2.jpg','icons/films/grenouille-3.jpg','icons/films/grenouille-4.jpg']},practice:[['gre','nouille'],['bruit'],['sou','dain'],['verte'],['mar','che'],['bord'],['sur'],['bot','te']],sentences:[
+ {id:'grenouille',title:'La grenouille de Léa',emoji:'🐸',film:{parts:[{src:'icons/films/grenouille.mp4',cuts:[0,3.3,6.2,9.4],ends:[2.9,5.5,9.2,12.1],endAt:12.3,frames:['icons/films/grenouille-1.jpg','icons/films/grenouille-2.jpg','icons/films/grenouille-3.jpg','icons/films/grenouille-4.jpg']},{src:'icons/films/grenouille-b.mp4',cuts:[0,3.3,6.1,9.3],ends:[2.9,5.9,8.8,12.0],endAt:12.3,frames:['icons/films/grenouille-5.jpg','icons/films/grenouille-6.jpg','icons/films/grenouille-7.jpg','icons/films/grenouille-8.jpg']}]},practice:[['gre','nouille'],['sou','dain'],['mar','che'],['bot','te'],['sur'],['mouil','lée'],['a','beille'],['feuille'],['vient'],['len','de','main']],sentences:[
   {t:'[[Samedi matin|quand]], [[Léa|qui]] marche au bord de [[l’étang|ou]].',scene:'🌅 👧 🏞️'},
   {t:'Elle entend un petit bruit dans les roseaux.',scene:'👂 🌾'},
   {t:'Soudain, une [[grenouille verte|quoi]] saute sur sa botte !',scene:'🐸 👢'},
-  {t:'Léa rit et la remet doucement dans l’eau.',scene:'😄 💧'}],
+  {t:'Léa rit et la remet doucement dans l’eau.',scene:'😄 💧'},
+  {t:'Le lendemain, Léa retourne près de l’étang.',scene:'📅 👧 🏞️'},
+  {t:'La grenouille mouillée saute sur une feuille.',scene:'🐸 🍃'},
+  {t:'Une petite abeille vient dire bonjour.',scene:'🐝 👋'},
+  {t:'Léa sourit et rentre à la maison.',scene:'😊 🏠'}],
   ask:{qui:'Qui se promène au bord de l’étang ?',ou:'Où se promène Léa ?',quand:'Quand se promène-t-elle ?',quoi:'Qu’est-ce qui saute sur sa botte ?'}},
- {id:'perroquet',title:'Le perroquet farceur',emoji:'🦜',film:{src:'icons/films/perroquet.mp4',cuts:[0,3.7,6.2,9.2],ends:[2.9,6.1,9.1,11.8],endAt:12.2,frames:['icons/films/perroquet-1.jpg','icons/films/perroquet-2.jpg','icons/films/perroquet-3.jpg','icons/films/perroquet-4.jpg']},practice:[['per','ro','quet'],['ou','vre'],['vert'],['sort'],['grai','ne'],['ma','tin'],['ai','les'],['bon','jour']],sentences:[
+ {id:'perroquet',title:'Le perroquet farceur',emoji:'🦜',film:{parts:[{src:'icons/films/perroquet.mp4',cuts:[0,3.7,6.2,9.2],ends:[2.9,6.1,9.1,11.8],endAt:12.2,frames:['icons/films/perroquet-1.jpg','icons/films/perroquet-2.jpg','icons/films/perroquet-3.jpg','icons/films/perroquet-4.jpg']},{src:'icons/films/perroquet-b.mp4',cuts:[0,3.1,5.0,7.5],ends:[2.8,4.9,7.4,10.8],endAt:11.8,frames:['icons/films/perroquet-5.jpg','icons/films/perroquet-6.jpg','icons/films/perroquet-7.jpg','icons/films/perroquet-8.jpg']}]},practice:[['per','ro','quet'],['ou','vre'],['sort'],['grai','ne'],['ai','les'],['bon','jour'],['chien'],['bien'],['fort'],['jar','din']],sentences:[
   {t:'[[Ce matin|quand]], [[Rémi|qui]] ouvre la cage dans [[la cuisine|ou]].',scene:'🌞 👦 🍳'},
   {t:'Le perroquet vert sort et bat des ailes.',scene:'🦜 🪽'},
   {t:'Il dit [[Bonjour|quoi]] d’une voix rigolote !',scene:'🗣️ 😄'},
-  {t:'Rémi rit et lui donne une graine.',scene:'😆 🌱'}],
+  {t:'Rémi rit et lui donne une graine.',scene:'😆 🌱'},
+  {t:'Le perroquet vole jusqu’à la fenêtre.',scene:'🦜 🪟'},
+  {t:'Il voit un chien dans le jardin.',scene:'👀 🐶'},
+  {t:'Il crie bien fort : bonjour !',scene:'📣 🦜'},
+  {t:'Le chien aboie et Rémi rit encore.',scene:'🐶 😆'}],
   ask:{qui:'Qui ouvre la cage ?',ou:'Où est la cage ?',quand:'Quand Rémi ouvre-t-il la cage ?',quoi:'Qu’est-ce que le perroquet dit ?'}},
- {id:'cacatoes',title:'Le cacatoès blanc',emoji:'🦜',film:{src:'icons/films/cacatoes.mp4',cuts:[0,3.2,6.1,8.9],ends:[2.9,6.0,8.7,12.0],endAt:12.2,frames:['icons/films/cacatoes-1.jpg','icons/films/cacatoes-2.jpg','icons/films/cacatoes-3.jpg','icons/films/cacatoes-4.jpg']},practice:[['crê','te'],['dres','se'],['bran','che'],['ap','plau','dit'],['jar','din'],['bel','le'],['sur'],['ca','ca','toès']],sentences:[
+ {id:'cacatoes',title:'Le cacatoès blanc',emoji:'🦜',film:{parts:[{src:'icons/films/cacatoes.mp4',cuts:[0,3.2,6.1,8.9],ends:[2.9,6.0,8.7,12.0],endAt:12.2,frames:['icons/films/cacatoes-1.jpg','icons/films/cacatoes-2.jpg','icons/films/cacatoes-3.jpg','icons/films/cacatoes-4.jpg']},{src:'icons/films/cacatoes-b.mp4',cuts:[0,3.1,6.0,9.3],ends:[2.9,6.0,9.4,11.7],endAt:12.2,frames:['icons/films/cacatoes-5.jpg','icons/films/cacatoes-6.jpg','icons/films/cacatoes-7.jpg','icons/films/cacatoes-8.jpg']}]},practice:[['crê','te'],['dres','se'],['bran','che'],['ap','plau','dit'],['jar','din'],['bel','le'],['sur'],['ca','ca','toès'],['chien'],['vient']],sentences:[
   {t:'[[Samedi|quand]], [[Nina|qui]] voit un cacatoès dans [[le jardin|ou]].',scene:'📅 👧 🌳'},
   {t:'Sa belle crête jaune se dresse comme une couronne.',scene:'🟡 👑'},
   {t:'L’oiseau danse sur une [[branche|quoi]] en chantant.',scene:'💃 🌿'},
-  {t:'Nina applaudit et lui lance une noix.',scene:'👏 🥜'}],
+  {t:'Nina applaudit et lui lance une noix.',scene:'👏 🥜'},
+  {t:'Un petit chien entre dans le jardin.',scene:'🐶 🌳'},
+  {t:'Le cacatoès s’envole sur le toit.',scene:'🦜 🏠'},
+  {t:'Nina l’appelle : viens, mon beau cacatoès !',scene:'👧 🖐️'},
+  {t:'Il revient se poser sur sa main.',scene:'🦜 ✋'}],
   ask:{qui:'Qui voit le cacatoès ?',ou:'Où est le cacatoès ?',quand:'Quand Nina voit-elle le cacatoès ?',quoi:'Sur quoi l’oiseau danse-t-il ?'}},
  {id:'licorne',title:'La licorne magique',emoji:'🦄',film:{parts:[{src:'icons/films/licorne.mp4',cuts:[0,3.5,6.3,9.5],ends:[3.3,6.0,8.8,11.9],endAt:12.3,frames:['icons/films/licorne-1.jpg','icons/films/licorne-2.jpg','icons/films/licorne-3.jpg','icons/films/licorne-4.jpg']},{src:'icons/films/licorne-b.mp4',cuts:[0,3.1,6.0,9.2],ends:[2.9,5.9,8.7,11.7],endAt:12.2,frames:['icons/films/licorne-5.jpg','icons/films/licorne-6.jpg','icons/films/licorne-7.jpg','icons/films/licorne-8.jpg']}]},practice:[['de','vient'],['bien'],['sa','pin'],['pleu','re'],['bril','le'],['fleur'],['trou','ve'],['grand'],['cor','ne'],['blan','che']],sentences:[
   {t:'[[Ce soir|quand]], [[Emma|qui]] trouve une licorne blanche dans [[la forêt|ou]].',scene:'🌙 👧 🌲'},
@@ -94,7 +106,7 @@ export const STORIES=Object.freeze([
   ask:{qui:'Qui se cache sous sa couverture ?',quand:'Quand éclate l’orage ?',quoi:'Comment s’appelle le chien ?'}}
 ]);
 // Sons à surveiller (décodage) : sons complexes, doubles consonnes, syllabes inversées. Renvoie [début, fin[ dans la syllabe, ou null.
-const COMPLEXES=['ouille','aille','eille','ien','ion','ain','ein'];
+const COMPLEXES=['ouille','euille','aille','eille','ouil','ien','ion','ain','ein'];
 export function focusOf(syl){
  for(const c of COMPLEXES){const i=syl.indexOf(c);if(i>=0)return [i,i+c.length];}
  const d=/^(br|cr|dr|fl|fr|gr|pl|pr|tr|bl|cl|gl|vr)/.exec(syl);if(d)return [0,2];
