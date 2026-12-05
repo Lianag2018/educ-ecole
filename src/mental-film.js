@@ -16,6 +16,18 @@ export const STORIES=Object.freeze([
   {t:'Soudain, une [[grenouille verte|quoi]] saute sur sa botte !',scene:'🐸 👢'},
   {t:'Léa rit et la remet doucement dans l’eau.',scene:'😄 💧'}],
   ask:{qui:'Qui se promène au bord de l’étang ?',ou:'Où se promène Léa ?',quand:'Quand se promène-t-elle ?',quoi:'Qu’est-ce qui saute sur sa botte ?'}},
+ {id:'perroquet',title:'Le perroquet farceur',emoji:'🦜',film:{src:'icons/films/perroquet.mp4',cuts:[0,3.3,6.2,9.3],ends:[2.9,6.0,9.2,12.0],endAt:12.2,frames:['icons/films/perroquet-1.jpg','icons/films/perroquet-2.jpg','icons/films/perroquet-3.jpg','icons/films/perroquet-4.jpg']},practice:[['per','ro','quet'],['sa','lon'],['ai','les'],['bon','jour'],['ri','go','lote'],['grai','ne'],['ca','ge'],['ou','vre']],sentences:[
+  {t:'[[Ce matin|quand]], [[Rémi|qui]] ouvre la cage dans [[le salon|ou]].',scene:'🌞 👦 🛋️'},
+  {t:'Le perroquet vert sort et bat des ailes.',scene:'🦜 🪽'},
+  {t:'Il dit [[Bonjour|quoi]] d’une voix rigolote !',scene:'🗣️ 😄'},
+  {t:'Rémi rit et lui donne une graine.',scene:'😆 🌱'}],
+  ask:{qui:'Qui ouvre la cage ?',ou:'Où est la cage ?',quand:'Quand Rémi ouvre-t-il la cage ?',quoi:'Qu’est-ce que le perroquet dit ?'}},
+ {id:'cacatoes',title:'Le cacatoès blanc',emoji:'🦜',film:{src:'icons/films/cacatoes.mp4',cuts:[0,3.2,6.1,8.9],ends:[2.9,6.0,8.7,12.0],endAt:12.2,frames:['icons/films/cacatoes-1.jpg','icons/films/cacatoes-2.jpg','icons/films/cacatoes-3.jpg','icons/films/cacatoes-4.jpg']},practice:[['ca','ca','toès'],['jar','din'],['crê','te'],['jau','ne'],['cou','ron','ne'],['bran','che'],['chan','tant'],['ap','plau','dit']],sentences:[
+  {t:'[[Samedi|quand]], [[Nina|qui]] voit un cacatoès dans [[le jardin|ou]].',scene:'📅 👧 🌳'},
+  {t:'Sa belle crête jaune se dresse comme une couronne.',scene:'🟡 👑'},
+  {t:'L’oiseau danse sur une [[branche|quoi]] en chantant.',scene:'💃 🌿'},
+  {t:'Nina applaudit et lui lance une noix.',scene:'👏 🥜'}],
+  ask:{qui:'Qui voit le cacatoès ?',ou:'Où est le cacatoès ?',quand:'Quand Nina voit-elle le cacatoès ?',quoi:'Sur quoi l’oiseau danse-t-il ?'}},
  {id:'patinoire',title:'Max à la patinoire',emoji:'⛸️',sentences:[
   {t:'[[Dimanche après-midi|quand]], [[Max|qui]] va à [[la patinoire|ou]] avec son frère.',scene:'☀️ 🧒 ⛸️'},
   {t:'Il met sa tuque rouge et ses grosses mitaines.',scene:'🧢 🧤'},

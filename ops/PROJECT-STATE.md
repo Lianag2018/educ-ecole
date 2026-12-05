@@ -1,3 +1,11 @@
+# Histoires d'animaux : le perroquet et le cacatoès — 5 décembre 2026 (America/Toronto)
+
+Branche claude/histoires-animaux. Demande du parent : ajouter des histoires d'animaux (perroquet, cacatoès) avec dessin animé.
+Livré : 2 histoires (« Le perroquet farceur », « Le cacatoès blanc ») avec chacune une vidéo Canva voix incluse (environ 1,2 Mo, volume normalisé), 4 images tirées de la vidéo, 4 phrases à étiquettes QUI/OÙ/QUAND/QUOI, 8 mots à syllabes pour la pratique. Total : 12 histoires, 3 avec dessin animé.
+Preuves : test d'unité (6 réussis); essai Chromium pour chaque histoire : 4 phrases jouées par le son de Canva à l'écoute, 4 images chargées, texte synchronisé avec la voix, 0 parole de l'app pendant la vidéo, mots de fin et quiz de pratique ouverts, 0 erreur JS.
+En attente : accent de la voix de Canva non vérifié (la transcription locale fait des fautes comme « saçon », ce qui ne prouve pas une mauvaise prononciation); essai sur l'appareil réel (iPad/Safari non testé); les 7 anciennes histoires gardent emojis et voix de l'appareil. Chaque nouvelle vidéo consomme le quota IA Canva du parent.
+Prochaine action : demander au parent quelles histoires animer ensuite.
+
 # Histoire de la grenouille : vraies images et voix de Canva à l'écoute — 5 décembre 2026 (America/Toronto)
 
 Branche claude/film-images-voix. Retour du parent : les images (emojis) du jeu d'ordre ne sont pas représentatives ni belles; le narrateur de l'étape « Écoute bien » n'est pas bon.
