@@ -1,3 +1,11 @@
+# Bouton « Dessin animé » directement dans le menu des histoires — 5 décembre 2026 (America/Toronto)
+
+Branche claude/film-bouton-dessin-anime. Retour du parent : les vidéos ne se voient pas dans l'application.
+Constat : le dessin animé n'était offert qu'à la toute fin de l'histoire (après l'écoute, le jeu d'ordre et les questions), et la tuile « Mon film dans ma tête » n'existe que sur l'accueil du profil de 3e année (Liana), pas sur celui de 1re année.
+Livré : un bouton « 🎞️ Dessin animé » sous chaque carte d'histoire qui en a un (4 histoires).
+Preuves : essai Chromium (profil de 3e année) : 4 boutons dans le menu, la vidéo s'ouvre et avance, 0 erreur JS; test d'unité sans échec.
+En attente : décision du parent sur la tuile pour le profil de 1re année; essai sur l'appareil réel; le déploiement précédent (licorne) était encore en attente chez Vercel au moment de la rédaction.
+
 # Histoire de la licorne magique — 5 décembre 2026 (America/Toronto)
 
 Branche claude/histoire-licorne. Demande du parent : « Licorne magique ».
