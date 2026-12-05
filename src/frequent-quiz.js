@@ -4,14 +4,17 @@
 import {checkWord,normalizeWord} from './magic-dictation.js';
 import {coachTip} from './coach.js';
 import {wordPicture} from './word-pictures.js';
+import {suggestionsFor} from './lookalikes.js';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const QUIZ_SIZE=10,PASS=8,MAX_STAR_QUIZ=3,MAX_COPY_TRIES=3;
 export const frequentQuizMarkup=()=>`<section class="fw fq" data-fq aria-label="Quiz des mots fréquents"></section>`;
 export const newRecord=()=>({words:{},rounds:0});
 export const needsReview=r=>!!r&&r.miss>0&&(r.streak||0)<2;
-export function recordAnswer(rec,word,ok,day=''){
+// Avec les suggestions (aide) : une bonne réponse est notée à part; elle ne compte pas comme réussie (le mot reste à travailler).
+export function recordAnswer(rec,word,ok,day='',{helped=false}={}){
  const w=rec.words[word]??={ok:0,miss:0,streak:0,last:'',day:''};
- if(ok){w.ok++;w.streak=(w.streak||0)+1;w.last='ok';}else{w.miss++;w.streak=0;w.last='miss';}
+ if(ok&&helped){w.helped=(w.helped||0)+1;}
+ else if(ok){w.ok++;w.streak=(w.streak||0)+1;w.last='ok';}else{w.miss++;w.streak=0;w.last='miss';}
  w.day=day;return w;
 }
 export function wallSummary(words,rec){
@@ -50,9 +53,11 @@ export function mountFrequentQuiz(root,{words,record,save=()=>{},speak,stop=()=>
   <div class="fq-grid">${shown.length?shown.map(w=>{const r=rw[w],st=needsReview(r)?'review':r&&r.ok>0?'known':'';return `<button type="button" class="fq-tile ${st}" data-fq-word="${esc(w)}" aria-label="Écouter ${esc(w)}">${pic(w)}<b>${esc(w)}</b>${st==='known'?'<i aria-hidden="true">✓</i>':st==='review'?'<i aria-hidden="true">🔁</i>':''}</button>`;}).join(''):'<p class="fq-empty">Rien ici pour l’instant.</p>'}</div>`;
  };
  const hearInput=(target,{copy=false,hint=[]}={})=>new Promise(resolve=>{
-  body.innerHTML=`<div class="fq-ask">${copy?`<div class="fq-show">${letters(target,hint)}</div>`:pic(target)}<button type="button" class="fw-eye" data-fq-hear>🔊 Écouter encore</button><input class="fw-line" data-fq-input type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Écris le mot" placeholder="✏️"><button type="button" class="fw-ok" data-fq-ok>✔ J’ai fini</button></div>`;
-  const input=body.querySelector('[data-fq-input]');let done=false,idle=null;
-  const submit=()=>{if(done||!alive||!normalizeWord(input.value))return;done=true;clearTimeout(idle);resolve(input.value);};
+  body.innerHTML=`<div class="fq-ask">${copy?`<div class="fq-show">${letters(target,hint)}</div>`:pic(target)}<div class="fq-row"><button type="button" class="fw-eye" data-fq-hear>🔊 Écouter encore</button>${copy?'':'<button type="button" class="fw-eye" data-fq-suggest>💡 Suggestions</button>'}</div><input class="fw-line" data-fq-input type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Écris le mot" placeholder="✏️"><button type="button" class="fw-ok" data-fq-ok>✔ J’ai fini</button><div class="rw-choices fq-sugg" data-fq-sugg hidden role="group" aria-label="Suggestions"></div></div>`;
+  const input=body.querySelector('[data-fq-input]');let done=false,idle=null,helped=false;
+  const submit=()=>{if(done||!alive||!normalizeWord(input.value))return;done=true;clearTimeout(idle);resolve({text:input.value,helped});};
+  body.querySelector('[data-fq-suggest]')?.addEventListener('click',()=>{const box=body.querySelector('[data-fq-sugg]');if(!box.hidden)return;helped=true;box.innerHTML=suggestionsFor(target,words,4).map(c=>`<button type="button" class="rw-choice" data-fq-pick="${esc(c)}">${esc(c)}</button>`).join('');box.hidden=false;ask('Touche le bon mot, ou écris-le toi-même.');});
+  body.querySelector('[data-fq-sugg]').addEventListener('click',e=>{const b=e.target instanceof Element?e.target.closest('[data-fq-pick]'):null;if(!b||done)return;input.value=b.dataset.fqPick;submit();});
   body.querySelector('[data-fq-hear]').addEventListener('click',()=>{speak(target);});
   body.querySelector('[data-fq-ok]').addEventListener('click',submit);
   input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit();}});
@@ -60,30 +65,30 @@ export function mountFrequentQuiz(root,{words,record,save=()=>{},speak,stop=()=>
   timers.push(setTimeout(()=>{try{input.focus();}catch{}},150));
  });
  async function oneWord(target,label){
-  ask(label);const heard=say(target);const attempt=await hearInput(target);if(!alive)return null;await heard;
-  const res=checkWord(target,attempt);
-  if(res.ok){body.innerHTML=`<div class="fw-bravo" aria-live="polite"><span aria-hidden="true">🌟</span><b>${esc(target)}</b></div>`;ask('Bravo ! Sans faute !');await say('Bravo!');await wait(350);return {ok:true};}
+  ask(label);const heard=say(target);const got=await hearInput(target);if(!alive)return null;await heard;
+  const attempt=got.text,res=checkWord(target,attempt);
+  if(res.ok){body.innerHTML=`<div class="fw-bravo" aria-live="polite"><span aria-hidden="true">${got.helped?'👍':'🌟'}</span><b>${esc(target)}</b></div>`;ask(got.helped?'Bien choisi ! On le reverra pour l’écrire sans aide.':'Bravo ! Sans faute !');await say('Bravo!');await wait(350);return {ok:true,helped:got.helped};}
   // On lui montre le mot, puis elle le recopie : on retient ce mot pour qu'elle se reprenne.
   body.innerHTML=`<div class="fw-help"><b>${letters(target,res.wrong)}</b></div>${pic(target)}`;ask('Presque ! '+coachTip(target,attempt,res.wrong));
   await say(target);if(!alive)return null;await wait(1200);
   for(let t=1;alive&&t<=MAX_COPY_TRIES;t++){
-   ask('Regarde bien le mot, puis recopie-le.');const again=await hearInput(target,{copy:true,hint:res.wrong});if(!alive)return null;
+   ask('Regarde bien le mot, puis recopie-le.');const again=(await hearInput(target,{copy:true,hint:res.wrong}))?.text;if(!alive)return null;
    if(checkWord(target,again).ok){body.innerHTML=`<div class="fw-bravo" aria-live="polite"><span aria-hidden="true">✍️</span><b>${esc(target)}</b></div>`;ask('Bien recopié ! On le retient.');await wait(800);break;}
    ask('Presque… regarde bien les lettres.');await wait(900);
   }
-  return {ok:false};
+  return {ok:false,helped:got.helped};
  }
  async function runQuiz(list,{retryRound=true}={}){
   const results=[],missed=[];
   for(let i=0;alive&&i<list.length;i++){
    const r=await oneWord(list[i],`Mot ${i+1} sur ${list.length} : écoute et écris.`);if(!r||!alive)return;
-   recordAnswer(rec(),list[i],r.ok,today());save();results.push([list[i],r.ok]);if(!r.ok)missed.push(list[i]);
+   recordAnswer(rec(),list[i],r.ok,today(),{helped:!!r.helped});save();results.push([list[i],r.ok&&!r.helped]);if(!r.ok)missed.push(list[i]);
   }
   if(retryRound&&missed.length&&alive){
    ask(`Je me reprends ! ${missed.length} mot${missed.length>1?'s':''} à réessayer.`);body.innerHTML=`<div class="fw-end fq-retry"><span aria-hidden="true">🔁</span><h2>Je me reprends !</h2><p>On réessaie ${missed.length>1?'les '+missed.length+' mots':'le mot'} que tu as ratés.</p></div>`;await say('On réessaie les mots difficiles!');await wait(700);
    for(let i=0;alive&&i<missed.length;i++){
     const r=await oneWord(missed[i],`Je me reprends : mot ${i+1} sur ${missed.length}.`);if(!r||!alive)return;
-    recordAnswer(rec(),missed[i],r.ok,today());save();
+    recordAnswer(rec(),missed[i],r.ok,today(),{helped:!!r.helped});save();
    }
   }
   if(!alive)return;
