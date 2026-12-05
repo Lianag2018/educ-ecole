@@ -1,3 +1,19 @@
+# Toutes les histoires à 16 phrases / 4 vidéos (~1 minute) — 5 décembre 2026, 21 h 35 UTC (America/Toronto)
+
+Branche claude/histoires-huit. Suite de la demande « 1 minute par histoire avec les sons à travailler ».
+Livré : pique-nique, anniversaire, jardin, bibliothèque, bateau et orage passent à 16 phrases / 4 vidéos Canva (bibliothèque : partie 2 refaite pour suivre l'histoire; bateau : partie 1 refaite, le dernier plan était muet). 10 mots de pratique par histoire (sons complexes, doubles consonnes, syllabes inversées). Images par phrase, sous-titres alignés sur la voix. Le test d'unité accepte maintenant qu'aucune histoire ne soit sans film.
+Preuves : tests d'unité (7 réussis, suite complète sans échec); essai Chromium de l'orage, 16 sous-titres synchronisés, 0 erreur JS (les 5 autres histoires de la série ont le même format, vérifiées par test d'unité seulement). Déploiement à vérifier après fusion.
+Blocage exact : Vercel « Deployment rate limited — retry in 24 hours » (limite de builds du plan) depuis la fusion de la PR #189; la PR #189 et celle-ci ne sont pas en ligne tant que la limite n'est pas levée.
+Observations : voix Canva non vérifiée à l'oreille (accent québécois non confirmé); « fait un vœu » transcrit « fête un vœu » par la reconnaissance vocale, texte conservé; essai Safari/iPad jamais fait sur appareil réel.
+En attente : livre « Emma et la licorne »; nouvelles histoires bâties autour des sons ciblés; essai sur l'appareil réel; décision du parent sur le plan Vercel.
+Prochaine action : fusionner la PR, vérifier le déploiement (statut Vercel puis fichiers en ligne) une fois la limite levée.
+
+# Blocage déploiement Vercel et avancement des histoires — 5 décembre 2026 (America/Toronto)
+
+BLOCAGE EXACT : Vercel refuse les déploiements du projet educ-ecole (« Deployment rate limited — retry in 24 hours », limite de builds du plan). La PR #189 (pique-nique, anniversaire, jardin, bibliothèque partie 1) est fusionnée sur main mais NON déployée : le site en ligne montre l'état de la PR #188 (patinoire, cabane, chat, grenouille, perroquet, cacatoès, licorne à ~1 minute). Les images de référence Canva sont téléversées depuis raw.githubusercontent.com (dépôt public), ce qui ne dépend pas de Vercel.
+En cours sur la branche claude/histoires-huit : parties 2 du pique-nique, de l'anniversaire et du jardin intégrées (8 phrases); partie 2 de la bibliothèque écartée (l'histoire repartait en arrière après « Lila emprunte trois livres »), à regénérer.
+Prochaine action : générer les parties 3-4 (pique-nique, anniversaire, jardin), refaire la bibliothèque, bateau, orage; regrouper en une seule PR pour limiter les déploiements; décider avec le parent s'il faut passer à un plan Vercel supérieur ou attendre 24 h.
+
 # Pique-nique, anniversaire, jardin et bibliothèque : dessin animé partie 1 — 5 décembre 2026 (America/Toronto)
 
 Branche claude/histoires-sept. Début de la dernière série (histoires encore sans film) : première vidéo Canva de 15 s (4 phrases) pour 4 des 6 histoires restantes, images par phrase et mots de pratique pour les mots déjà présents. Phrases raccourcies pour la voix; le jardin dit « En mai… chez Mamie ».

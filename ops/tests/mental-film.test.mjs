@@ -35,7 +35,8 @@ test('dessin animé : une scène par phrase, vidéos présentes et légères, sy
   const pr=practiceOf(st);assert.ok(pr.length>=5);const text=plan.lines.join(' ').toLowerCase();
   for(const {word,syl} of pr){assert.equal(syl.join(''),word);assert.ok(text.includes(word),word+' vient de l’histoire');}
  }
- assert.equal(cartoonPlan(STORIES.find(x=>!x.film)),null);
+ const sans=STORIES.find(x=>!x.film);if(sans)assert.equal(cartoonPlan(sans),null);
+ assert.equal(cartoonPlan({sentences:[{t:'Bonjour.'}]}),null);
 });
 test('histoire avec dessin animé : une vraie image légère par phrase et des fins de phrases cohérentes pour la voix',async()=>{
  const {statSync}=await import('node:fs');const {filmParts}=await import('../../src/mental-film.js');
