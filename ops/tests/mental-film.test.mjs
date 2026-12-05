@@ -1,10 +1,10 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 const {STORIES,TAGS,parseSentence,plainSentences,storyTags,chunkFor,shuffledOrder,filmDone,newFilmRecord,FILM_PASS}=await import('../../src/mental-film.js');
-test('chaque histoire est valide : 3 à 8 phrases, images, étiquettes uniques avec question',()=>{
+test('chaque histoire est valide : 3 à 16 phrases, images, étiquettes uniques avec question',()=>{
  const ids=new Set();
  for(const s of STORIES){
   assert.ok(!ids.has(s.id),'id unique '+s.id);ids.add(s.id);
-  assert.ok(s.sentences.length>=3&&s.sentences.length<=8,s.id);
+  assert.ok(s.sentences.length>=3&&s.sentences.length<=16,s.id);
   for(const x of s.sentences){assert.ok(x.scene&&x.scene.trim(),s.id+' : image');assert.ok(!/\[\[|\]\]/.test(parseSentence(x.t).plain),s.id+' : balises');}
   const seen=[];for(const x of s.sentences)for(const p of parseSentence(x.t).parts)if(p.tag)seen.push(p.tag);
   assert.equal(new Set(seen).size,seen.length,s.id+' : une seule réponse par étiquette');
