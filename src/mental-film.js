@@ -86,7 +86,7 @@ export const STORIES=Object.freeze([
   {t:'Les enfants rient et courent après lui.',scene:'🏃 😄'},
   {t:'Papi dit : quelle belle journée, mes amis !',scene:'👴 ☀️'}],
   ask:{qui:'Qui emmène les enfants ?',ou:'Où vont-ils ?',quand:'Quand a lieu la sortie ?',quoi:'Qu’est-ce qu’ils goûtent sur la neige ?'}},
- {id:'chat',title:'Le chat de Zoé',emoji:'🐱',film:{parts:[{src:'icons/films/chat.mp4',cuts:[0,3.4,6.6,12.3],ends:[3.3,6.1,10.1,14.7],endAt:14.9,frames:['icons/films/chat-1.jpg','icons/films/chat-2.jpg','icons/films/chat-3.jpg','icons/films/chat-4.jpg']},{src:'icons/films/chat-b.mp4',cuts:[0,3.4,6.0,9.0],ends:[2.7,5.6,8.2,11.4],endAt:12.0,frames:['icons/films/chat-5.jpg','icons/films/chat-6.jpg','icons/films/chat-7.jpg','icons/films/chat-8.jpg']}]},practice:[['par','tout'],['en','dor','mi'],['ré','veille'],['bras'],['sou','rit'],['por','te'],['cui','si','ne'],['pa','nier'],['lin','ge'],['ron','ron','ne']],sentences:[
+ {id:'chat',title:'Le chat de Zoé',emoji:'🐱',film:{parts:[{src:'icons/films/chat.mp4',cuts:[0,3.4,6.6,12.3],ends:[3.3,6.1,10.1,14.7],endAt:14.9,frames:['icons/films/chat-1.jpg','icons/films/chat-2.jpg','icons/films/chat-3.jpg','icons/films/chat-4.jpg']},{src:'icons/films/chat-b.mp4',cuts:[0,3.4,6.0,9.0],ends:[2.7,5.6,8.2,11.4],endAt:12.0,frames:['icons/films/chat-5.jpg','icons/films/chat-6.jpg','icons/films/chat-7.jpg','icons/films/chat-8.jpg']},{src:'icons/films/chat-c.mp4',cuts:[0,3.0,6.2,9.6],ends:[2.8,5.8,8.8,12.0],endAt:12.4,frames:['icons/films/chat-9.jpg','icons/films/chat-10.jpg','icons/films/chat-11.jpg','icons/films/chat-12.jpg']},{src:'icons/films/chat-d.mp4',cuts:[0,3.1,6.2,9.6],ends:[3.0,6.0,9.3,11.5],endAt:11.9,frames:['icons/films/chat-13.jpg','icons/films/chat-14.jpg','icons/films/chat-15.jpg','icons/films/chat-16.jpg']}]},practice:[['par','tout'],['en','dor','mi'],['ré','veille'],['bras'],['sou','rit'],['por','te'],['cui','si','ne'],['pa','nier'],['lin','ge'],['ron','ron','ne']],sentences:[
   {t:'[[Ce soir|quand]], [[Zoé|qui]] cherche son chat partout dans la maison.',scene:'🌙 👧 🔍'},
   {t:'Elle regarde dans la cuisine et dans la chambre.',scene:'🍳 🛏️'},
   {t:'Enfin, elle trouve Minou endormi [[dans le panier à linge|ou]].',scene:'🧺 🐱 😴'},
@@ -94,7 +94,15 @@ export const STORIES=Object.freeze([
   {t:'Minou se réveille et s’étire doucement.',scene:'🐱 🥱'},
   {t:'Il saute dans les bras de Zoé.',scene:'🐱 🤗'},
   {t:'Zoé le porte jusqu’à la cuisine.',scene:'👧 🍳'},
-  {t:'Il boit son lait puis ronronne.',scene:'🥛 😸'}],
+  {t:'Il boit son lait puis ronronne.',scene:'🥛 😸'},
+  {t:'Le lendemain, Zoé joue avec une balle de laine.',scene:'🧶 👧'},
+  {t:'Minou saute et attrape la balle en l’air.',scene:'🐱 🧶'},
+  {t:'La balle roule sous le grand fauteuil.',scene:'🧶 🛋️'},
+  {t:'Minou se glisse dessous pour la chercher.',scene:'🐱 🛋️'},
+  {t:'Il sort avec la balle et un petit bouton.',scene:'🐱 🔘'},
+  {t:'Zoé rit et lui donne un biscuit au poisson.',scene:'😄 🐟'},
+  {t:'Le soir, Minou ronronne sur son lit.',scene:'🌙 😸'},
+  {t:'Zoé lui dit : bonne nuit, mon beau chat !',scene:'👧 🌙'}],
   ask:{qui:'Qui cherche le chat ?',ou:'Où dort le chat ?',quand:'Quand Zoé cherche-t-elle son chat ?'}},
  {id:'pique-nique',title:'Le pique-nique',emoji:'🧺',sentences:[
   {t:'[[Mercredi|quand]], [[Noah|qui]] fait un pique-nique [[au parc|ou]].',scene:'📅 🧒 🌳'},
