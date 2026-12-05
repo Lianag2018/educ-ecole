@@ -172,7 +172,7 @@ export const STORIES=Object.freeze([
   {t:'Chacun mange sa part avec une fourchette.',scene:'🍴 🍰'},
   {t:'Mia dit : merci, quelle belle journée !',scene:'😊 ☀️'}],
   ask:{qui:'Qui fête son anniversaire ?',ou:'Où a lieu la fête ?',quand:'Quand a lieu la fête ?',quoi:'Quel gâteau maman apporte-t-elle ?'}},
- {id:'jardin',title:'Le jardin d’Alex',emoji:'🥕',film:{parts:[{src:'icons/films/jardin.mp4',cuts:[0,3.0,5.9,9.2],ends:[2.8,5.5,8.4,12.1],endAt:12.5,frames:['icons/films/jardin-1.jpg','icons/films/jardin-2.jpg','icons/films/jardin-3.jpg','icons/films/jardin-4.jpg']},{src:'icons/films/jardin-b.mp4',cuts:[0,2.6,5.8,9.2],ends:[2.4,5.4,8.7,11.7],endAt:12.1,frames:['icons/films/jardin-5.jpg','icons/films/jardin-6.jpg','icons/films/jardin-7.jpg','icons/films/jardin-8.jpg']}]},practice:[['ca','rot','tes'],['pel','le'],['grai','nes'],['trous'],['ar','ro','se'],['prê','tes'],['la','pin'],['gri','gno','te']],sentences:[
+ {id:'jardin',title:'Le jardin d’Alex',emoji:'🥕',film:{parts:[{src:'icons/films/jardin.mp4',cuts:[0,3.0,5.9,9.2],ends:[2.8,5.5,8.4,12.1],endAt:12.5,frames:['icons/films/jardin-1.jpg','icons/films/jardin-2.jpg','icons/films/jardin-3.jpg','icons/films/jardin-4.jpg']},{src:'icons/films/jardin-b.mp4',cuts:[0,2.6,5.8,9.2],ends:[2.4,5.4,8.7,11.7],endAt:12.1,frames:['icons/films/jardin-5.jpg','icons/films/jardin-6.jpg','icons/films/jardin-7.jpg','icons/films/jardin-8.jpg']},{src:'icons/films/jardin-c.mp4',cuts:[0,2.9,5.7,9.2],ends:[2.5,5.1,8.9,12.0],endAt:12.4,frames:['icons/films/jardin-9.jpg','icons/films/jardin-10.jpg','icons/films/jardin-11.jpg','icons/films/jardin-12.jpg']},{src:'icons/films/jardin-d.mp4',cuts:[0,3.2,5.9,9.5],ends:[2.7,5.4,8.5,12.8],endAt:13.2,frames:['icons/films/jardin-13.jpg','icons/films/jardin-14.jpg','icons/films/jardin-15.jpg','icons/films/jardin-16.jpg']}]},practice:[['ca','rot','tes'],['pel','le'],['grai','nes'],['ar','ro','se'],['la','pin'],['gri','gno','te'],['gour','mand'],['cou','teau'],['lé','gu','mes'],['sou','pe']],sentences:[
   {t:'[[En mai|quand]], [[Alex|qui]] plante des [[carottes|quoi]] [[chez Mamie|ou]].',scene:'🌸 🧒 🥕 🏡'},
   {t:'Il creuse de petits trous avec une pelle.',scene:'⛏️ 🕳️'},
   {t:'Il arrose ses graines tous les jours.',scene:'🚿 💧'},
@@ -180,7 +180,15 @@ export const STORIES=Object.freeze([
   {t:'Mamie arrive avec un grand panier.',scene:'👵 🧺'},
   {t:'Alex tire les carottes une par une.',scene:'🥕 🧒'},
   {t:'Un petit lapin gris sort des buissons.',scene:'🐰 🌿'},
-  {t:'Il grignote une carotte en cachette.',scene:'🐰 🥕'}],
+  {t:'Il grignote une carotte en cachette.',scene:'🐰 🥕'},
+  {t:'Alex tend une carotte au petit lapin.',scene:'🥕 🐰'},
+  {t:'Le lapin la prend avec ses dents.',scene:'🐰 😋'},
+  {t:'Mamie rit : il est vraiment gourmand !',scene:'👵 😂'},
+  {t:'Ils rentrent avec le panier plein de légumes.',scene:'🧺 🥦'},
+  {t:'Dans la cuisine, Mamie prépare une soupe.',scene:'🍲 👵'},
+  {t:'Alex lave les carottes sous l’eau.',scene:'🚰 🥕'},
+  {t:'Mamie coupe les légumes avec un couteau.',scene:'🔪 🥬'},
+  {t:'Le soir, ils mangent une bonne soupe chaude.',scene:'🍲 🌙'}],
   ask:{qui:'Qui plante des carottes ?',ou:'Où Alex plante-t-il ?',quand:'Quand plante-t-il ?',quoi:'Qu’est-ce qu’Alex plante ?'}},
  {id:'bibliotheque',title:'À la bibliothèque',emoji:'📚',film:{parts:[{src:'icons/films/bibliotheque.mp4',cuts:[0,3.6,6.8,10.3],ends:[3.4,6.0,9.5,12.3],endAt:12.7,frames:['icons/films/bibliotheque-1.jpg','icons/films/bibliotheque-2.jpg','icons/films/bibliotheque-3.jpg','icons/films/bibliotheque-4.jpg']}]},practice:[['bi','blio','thè','que'],['di','no','sau','res'],['é','ta','gè','re'],['em','prun','te'],['li','vres'],['trois']],sentences:[
   {t:'[[Jeudi après l’école|quand]], [[Lila|qui]] va à [[la bibliothèque|ou]].',scene:'📅 🏫 👧 📚'},
