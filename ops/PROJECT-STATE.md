@@ -1,3 +1,11 @@
+# Histoire de la licorne magique — 5 décembre 2026 (America/Toronto)
+
+Branche claude/histoire-licorne. Demande du parent : « Licorne magique ».
+Livré : histoire « La licorne magique » (4 phrases QUI/OÙ/QUAND/QUOI, 8 mots à syllabes) avec dessin animé Canva voix incluse (1,1 Mo, volume normalisé) et 4 images tirées de la vidéo. Total : 13 histoires, 4 avec dessin animé.
+Preuves : transcription locale de la vidéo = les 4 phrases exactes, moments mesurés (0, 3,7, 6,5, 9,7 s); test d'unité (6 réussis); essai Chromium : 4 phrases jouées par le son de Canva, 4 images chargées, texte synchronisé, 0 parole de l'app pendant la vidéo, quiz de pratique ouvert, 0 erreur JS.
+En attente : accent de la voix de Canva non vérifié; essai sur l'appareil réel (iPad/Safari non testé); consomme le quota IA Canva du parent; les 7 anciennes histoires gardent emojis et voix de l'appareil.
+Prochaine action : demander au parent quelles histoires animer ensuite.
+
 # Histoires d'animaux : le perroquet et le cacatoès — 5 décembre 2026 (America/Toronto)
 
 Branche claude/histoires-animaux. Demande du parent : ajouter des histoires d'animaux (perroquet, cacatoès) avec dessin animé.
