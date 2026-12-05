@@ -1,3 +1,11 @@
+# Mots de pratique ciblés sur les sons à décoder (4 histoires animées) — 5 décembre 2026 (America/Toronto)
+
+Branche claude/mots-sons-cibles. Demande du parent : adapter les difficultés de décodage de la communication d'orthopédagogie (reçue en séance, non copiée dans le dépôt) : sons complexes, doubles consonnes, syllabes inversées.
+Livré : 8 mots de pratique rechoisis pour la grenouille, le perroquet, le cacatoès et la licorne (au moins 6 sur 8 portent un son ciblé); le son à regarder est souligné en jaune dans le mot découpé en syllabes (sons complexes : ouille, aille, eille, ien, ion, ain, ein; doubles consonnes : br, cr, dr, fl, fr, gr, pl, pr, tr, bl, cl, gl, vr; syllabes inversées : ex. ver, bor, sur). Phrase d'aide ajoutée sous « Les mots de l'histoire ».
+Preuves : test d'unité (7 réussis, dont focusOf et au moins 6 mots sur 8 par histoire); essai Chromium (licorne) : mots soulignés, 0 erreur JS; capture vérifiée.
+En attente : essai sur l'appareil réel. Les textes des histoires n'ont pas changé : seules les phrases qui contiennent déjà ces sons sont couvertes. Suite : nouvelles histoires bâties autour d'un son (ouille/aille/eille, ien/ion, ain/ein, doubles consonnes avec inversions, syllabes inversées), une vidéo Canva chacune; les 9 anciennes histoires sans dessin animé gardent leurs mots actuels.
+Rappel : aucun nom d'enfant ni contenu du rapport ne doit être écrit dans le dépôt public.
+
 # Perroquet : « salon » remplacé par « cuisine » (voix de Canva) — 5 décembre 2026 (America/Toronto)
 
 Branche claude/perroquet-cuisine. Retour du parent : la voix disait « sason » au lieu de « salon » dans la vidéo du perroquet (la transcription locale l'avait déjà relevé, « saçon »; je l'avais attribué à la transcription à tort).
