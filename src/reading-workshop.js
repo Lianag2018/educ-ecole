@@ -5,7 +5,7 @@ import {suggestionsFor} from './lookalikes.js';
 import {recordAnswer,needsReview,pickQuiz,newRecord} from './frequent-quiz.js';
 import {syllabify} from './syllables.js';
 import {wordPicture} from './word-pictures.js';
-import {SYLLABLE_FAMILIES,wordsOf,wordChoices,markSyllable} from './syllable-words.js';
+import {SYLLABLE_FAMILIES,wordsOf,wordChoices,markSyllable,byPosition,positionOf,POSITIONS,POSITION_LABEL} from './syllable-words.js';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const L=s=>s.split(/\s+/).filter(Boolean);
 export const FAMILIES=Object.freeze([
@@ -30,11 +30,18 @@ export function buildParts(word,syl){
  return parts.length>=2&&parts.join('')===word?parts:null;
 }
 export const lessonPlan=(syl,rnd=Math.random)=>{
- const bank=wordsOf(syl),sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
- const hear=sh(bank).slice(0,Math.min(6,bank.length)).map(w=>({target:w,choices:wordChoices(w,syl,rnd)}));
- const build=sh(bank.map(w=>({word:w,parts:buildParts(w,syl)})).filter(x=>x.parts)).slice(0,2);
+ const bank=wordsOf(syl),groups=byPosition(syl),sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+ // Découverte : la syllabe au début, au MILIEU et à la fin des mots (2 mots par endroit quand il y en a).
+ const demo=POSITIONS.flatMap(pos=>groups[pos].slice(0,2).map(word=>({word,pos})));
+ // Mots à entendre : on pioche à tour de rôle dans chaque endroit, pour ne pas toujours tomber sur un mot qui commence par la syllabe.
+ const pools=POSITIONS.map(p=>sh(groups[p])).filter(a=>a.length),picked=[];
+ for(let r=0;picked.length<Math.min(6,bank.length)&&pools.some(a=>a.length>r);r++)for(const a of pools)if(a[r]&&picked.length<Math.min(6,bank.length))picked.push(a[r]);
+ const hear=sh(picked).map(w=>({target:w,pos:positionOf(w,syl),choices:wordChoices(w,syl,rnd)}));
+ // Mots à former : de préférence ceux où la syllabe n'est PAS au début.
+ const buildable=bank.map(w=>({word:w,pos:positionOf(w,syl),parts:buildParts(w,syl)})).filter(x=>x.parts);
+ const build=[...sh(buildable.filter(x=>x.pos!=='debut')),...sh(buildable.filter(x=>x.pos==='debut'))].slice(0,2);
  const pics=sh(bank.filter(w=>wordPicture(w))).slice(0,3).map(w=>({target:w,pic:wordPicture(w),choices:wordChoices(w,syl,rnd)}));
- return {demo:bank.slice(0,Math.min(4,bank.length)),hear,build,pics};
+ return {demo,hear,build,pics};
 };
 export const workshopMarkup=()=>`<section class="fw fq rw" data-rw aria-label="Atelier de lecture"></section>`;
 export const familyItems=id=>FAMILIES.find(f=>f.id===id)?.items||[];
@@ -56,7 +63,7 @@ export function mountWorkshop(root,{record,save=()=>{},speak,stop=()=>{},today=(
  box.innerHTML=`<div class="fw-card"><div class="fw-top"><span class="fw-owl" aria-hidden="true">🦉</span><p class="fw-bubble" role="status" data-rw-msg></p></div><div class="fq-body" data-rw-body></div></div>`;
  const body=box.querySelector('[data-rw-body]'),msg=box.querySelector('[data-rw-msg]'),ask=t=>{msg.textContent=t;};
  const rec=()=>record();
- const picHtml=w=>wordPicture(w)?`<span class="fq-pic sl-pic" aria-hidden="true">${wordPicture(w)}</span>`:'';
+ const picHtml=w=>wordPicture(w)?`<span class="fq-pic ly-pic" aria-hidden="true">${wordPicture(w)}</span>`:'';
  const menu=()=>{
   famNow='';const sum=FAMILIES.map(f=>familySummary(rec(),f.id)),review=sum.reduce((a,x)=>a+x.review,0);
   ask('Choisis un atelier ! On apprend une syllabe à la fois, dans plusieurs mots.');
@@ -72,7 +79,7 @@ export function mountWorkshop(root,{record,save=()=>{},speak,stop=()=>{},today=(
  // Un test : on entend le mot (ou on voit une image), DESSOUS une liste de vrais mots, on touche le bon.
  const choose=(item,label,{speakFirst=true}={})=>new Promise(resolve=>{
   ask(label);
-  body.innerHTML=`<div class="rw-ask">${item.pic?`<span class="fq-pic sl-pic" aria-hidden="true">${item.pic}</span>`:''}${speakFirst?'<button type="button" class="fw-eye" data-rw-hear>🔊 Écouter</button>':''}<p class="rw-hint">${item.pic&&!speakFirst?'Quel mot va avec l’image ?':'Touche le bon mot :'}</p><div class="rw-choices" role="group" aria-label="Liste de mots">${item.choices.map(c=>`<button type="button" class="rw-choice" data-rw-choice="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>`;
+  body.innerHTML=`<div class="rw-ask">${item.pic?`<span class="fq-pic ly-pic" aria-hidden="true">${item.pic}</span>`:''}${speakFirst?'<button type="button" class="fw-eye" data-rw-hear>🔊 Écouter</button>':''}<p class="rw-hint">${item.pic&&!speakFirst?'Quel mot va avec l’image ?':'Touche le bon mot :'}</p><div class="rw-choices" role="group" aria-label="Liste de mots">${item.choices.map(c=>`<button type="button" class="rw-choice" data-rw-choice="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>`;
   body.querySelector('[data-rw-hear]')?.addEventListener('click',()=>speak(item.target));
   let done=false;
   body.querySelectorAll('[data-rw-choice]').forEach(b=>b.addEventListener('click',async()=>{
@@ -88,9 +95,9 @@ export function mountWorkshop(root,{record,save=()=>{},speak,stop=()=>{},today=(
  const build=({word,parts})=>new Promise(resolve=>{
   const order=[...parts.keys()].reverse();let next=0,miss=0;
   ask('Forme le mot : touche les syllabes dans le bon ordre.');
-  body.innerHTML=`<div class="rw-ask">${picHtml(word)}<button type="button" class="fw-eye" data-rw-hear>🔊 Écouter le mot</button><div class="sl-slots" data-sl-slots>${parts.map(()=>'<span class="sl-slot"></span>').join('')}</div><div class="sl-chips" data-sl-chips>${order.map(k=>`<button type="button" class="sl-chip" data-sl-chip="${k}">${esc(parts[k])}</button>`).join('')}</div></div>`;
+  body.innerHTML=`<div class="rw-ask">${picHtml(word)}<button type="button" class="fw-eye" data-rw-hear>🔊 Écouter le mot</button><div class="ly-slots" data-sl-slots>${parts.map(()=>'<span class="ly-slot"></span>').join('')}</div><div class="ly-chips" data-sl-chips>${order.map(k=>`<button type="button" class="ly-chip" data-sl-chip="${k}">${esc(parts[k])}</button>`).join('')}</div></div>`;
   body.querySelector('[data-rw-hear]').addEventListener('click',()=>speak(word));
-  const slots=[...body.querySelectorAll('.sl-slot')];
+  const slots=[...body.querySelectorAll('.ly-slot')];
   body.querySelectorAll('[data-sl-chip]').forEach(b=>b.addEventListener('click',async()=>{
    if(!alive||b.disabled)return;
    if(b.textContent===parts[next]){b.disabled=true;b.classList.add('used');slots[next].textContent=parts[next];slots[next].classList.add('on');next++;
@@ -103,9 +110,11 @@ export function mountWorkshop(root,{record,save=()=>{},speak,stop=()=>{},today=(
  async function lesson(syl){
   skipIntro=false;const plan=lessonPlan(syl);if(!plan.hear.length)return;
   ask(`Voici la syllabe « ${syl} ». Regarde-la dans des mots !`);
-  body.innerHTML=`<div class="sl-hero"><span class="sl-syl">${esc(syl)}</span></div><div class="sl-words" data-sl-words></div><div class="fq-actions"><button type="button" class="fw-small" data-rw-skip>Passer ➡</button></div>`;
-  await say(syl);const list=body.querySelector('[data-sl-words]');
-  for(const w of plan.demo){if(!alive||skipIntro)break;const m=markSyllable(w,syl);list.insertAdjacentHTML('beforeend',`<span class="sl-word">${esc(m.before)}<b>${esc(m.mark)}</b>${esc(m.after)}</span>`);await say(w);await wait(250);}
+  body.innerHTML=`<div class="ly-hero"><span class="ly-syl">${esc(syl)}</span></div><div class="ly-words" data-sl-words></div><div class="fq-actions"><button type="button" class="fw-small" data-rw-skip>Passer ➡</button></div>`;
+  await say(syl);const list=body.querySelector('[data-sl-words]');let lastPos='';
+  for(const d of plan.demo){if(!alive||skipIntro)break;
+   if(d.pos!==lastPos){lastPos=d.pos;list.insertAdjacentHTML('beforeend',`<p class="ly-pos ly-pos-${d.pos}">${POSITION_LABEL[d.pos]}</p><div class="ly-row" data-sl-row="${d.pos}"></div>`);await say(POSITION_LABEL[d.pos]);}
+   const m=markSyllable(d.word,syl);list.querySelector(`[data-sl-row="${d.pos}"]`).insertAdjacentHTML('beforeend',`<span class="ly-word">${esc(m.before)}<b>${esc(m.mark)}</b>${esc(m.after)}</span>`);await say(d.word);await wait(200);}
   if(!alive)return;
   const first=[],missed=[];
   const run=async(items,labelFor,opts)=>{const queue=[...items];let k=0;
