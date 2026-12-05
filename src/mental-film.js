@@ -1,0 +1,171 @@
+// « Je me fais mon film dans ma tête » : une petite histoire LUE par la voix (le décodage ne bloque pas la compréhension), phrase par phrase,
+// avec une pause pour imaginer la scène. Puis : je remets mon film en ordre (images), et je surligne dans le texte QUI, OÙ, QUAND, QUOI.
+// Peu à retenir à la fois (une phrase, puis 4 images, puis le texte reste visible). Aucun chrono, aucune note, aucun diagnostic.
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export const TAGS=Object.freeze({
+ qui:{label:'QUI ?',hint:'Cherche un nom de personne ou d’animal.'},
+ ou:{label:'OÙ ?',hint:'Cherche un endroit.'},
+ quand:{label:'QUAND ?',hint:'Cherche un moment.'},
+ quoi:{label:'QUOI ?',hint:'Cherche la chose dont on parle.'}
+});
+// [[mot|étiquette]] marque la réponse à QUI / OÙ / QUAND / QUOI dans la phrase.
+export const STORIES=Object.freeze([
+ {id:'grenouille',title:'La grenouille de Léa',emoji:'🐸',sentences:[
+  {t:'[[Samedi matin|quand]], [[Léa|qui]] marche au bord de [[l’étang|ou]].',scene:'🌅 👧 🏞️'},
+  {t:'Elle entend un petit bruit dans les roseaux.',scene:'👂 🌾'},
+  {t:'Soudain, une [[grenouille verte|quoi]] saute sur sa botte !',scene:'🐸 👢'},
+  {t:'Léa rit et la remet doucement dans l’eau.',scene:'😄 💧'}],
+  ask:{qui:'Qui se promène au bord de l’étang ?',ou:'Où se promène Léa ?',quand:'Quand se promène-t-elle ?',quoi:'Qu’est-ce qui saute sur sa botte ?'}},
+ {id:'patinoire',title:'Max à la patinoire',emoji:'⛸️',sentences:[
+  {t:'[[Dimanche après-midi|quand]], [[Max|qui]] va à [[la patinoire|ou]] avec son frère.',scene:'☀️ 🧒 ⛸️'},
+  {t:'Il met sa tuque rouge et ses grosses mitaines.',scene:'🧢 🧤'},
+  {t:'Tout à coup, un [[chien|quoi]] entre sur la glace en courant !',scene:'🐕 🧊'},
+  {t:'Tout le monde éclate de rire.',scene:'😂'}],
+  ask:{qui:'Qui va patiner ?',ou:'Où va Max ?',quand:'Quand Max va-t-il patiner ?',quoi:'Qu’est-ce qui entre sur la glace en courant ?'}},
+ {id:'cabane',title:'La cabane à sucre',emoji:'🍁',sentences:[
+  {t:'[[Au printemps|quand]], [[Papi|qui]] emmène ses petits-enfants à [[la cabane à sucre|ou]].',scene:'🌱 👴 🏡'},
+  {t:'Ils goûtent de la [[tire d’érable|quoi]] sur la neige.',scene:'🍁 ❄️'},
+  {t:'Les enfants ont les doigts tout collants.',scene:'🖐️ 🍯'},
+  {t:'Papi leur donne des serviettes en riant.',scene:'🧻 😄'}],
+  ask:{qui:'Qui emmène les enfants ?',ou:'Où vont-ils ?',quand:'Quand a lieu la sortie ?',quoi:'Qu’est-ce qu’ils goûtent sur la neige ?'}},
+ {id:'chat',title:'Le chat de Zoé',emoji:'🐱',sentences:[
+  {t:'[[Ce soir|quand]], [[Zoé|qui]] cherche son chat partout dans la maison.',scene:'🌙 👧 🔍'},
+  {t:'Elle regarde dans la cuisine et dans le salon.',scene:'🍳 🛋️'},
+  {t:'Enfin, elle trouve Minou endormi [[dans le panier à linge|ou]].',scene:'🧺 🐱 😴'},
+  {t:'Zoé sourit et le laisse dormir.',scene:'😊 💤'}],
+  ask:{qui:'Qui cherche le chat ?',ou:'Où dort le chat ?',quand:'Quand Zoé cherche-t-elle son chat ?'}},
+ {id:'pique-nique',title:'Le pique-nique',emoji:'🧺',sentences:[
+  {t:'[[Mercredi|quand]], [[Noah|qui]] fait un pique-nique [[au parc|ou]].',scene:'📅 🧒 🌳'},
+  {t:'Il étend sa couverture sur l’herbe.',scene:'🌿 🧺'},
+  {t:'Un [[écureuil|quoi]] vole son sandwich et grimpe dans l’arbre !',scene:'🐿️ 🥪 🌳'},
+  {t:'Noah mange ses fruits en rigolant.',scene:'🍎 😄'}],
+  ask:{qui:'Qui fait le pique-nique ?',ou:'Où est Noah ?',quand:'Quand a lieu le pique-nique ?',quoi:'Quel animal vole le sandwich ?'}},
+ {id:'anniversaire',title:'L’anniversaire de Mia',emoji:'🎂',sentences:[
+  {t:'[[Aujourd’hui|quand]], c’est l’anniversaire de [[Mia|qui]].',scene:'🎈 👧'},
+  {t:'La fête a lieu [[à la maison|ou]], avec tous ses amis.',scene:'🏠 👫'},
+  {t:'Maman apporte un gros gâteau au [[chocolat|quoi]].',scene:'🎂 🍫'},
+  {t:'Mia souffle ses huit chandelles et fait un vœu.',scene:'🕯️ 💨 ✨'}],
+  ask:{qui:'Qui fête son anniversaire ?',ou:'Où a lieu la fête ?',quand:'Quand a lieu la fête ?',quoi:'Quel gâteau maman apporte-t-elle ?'}},
+ {id:'jardin',title:'Le jardin d’Alex',emoji:'🥕',sentences:[
+  {t:'[[Au mois de mai|quand]], [[Alex|qui]] plante des [[carottes|quoi]] dans [[le jardin de sa grand-mère|ou]].',scene:'🌸 🧒 🥕 🏡'},
+  {t:'Il creuse de petits trous avec une pelle.',scene:'⛏️ 🕳️'},
+  {t:'Il arrose ses graines tous les jours.',scene:'🚿 💧'},
+  {t:'Deux mois plus tard, les carottes sont prêtes !',scene:'🥕 🎉'}],
+  ask:{qui:'Qui plante des carottes ?',ou:'Où Alex plante-t-il ?',quand:'Quand plante-t-il ?',quoi:'Qu’est-ce qu’Alex plante ?'}},
+ {id:'bibliotheque',title:'À la bibliothèque',emoji:'📚',sentences:[
+  {t:'[[Jeudi après l’école|quand]], [[Lila|qui]] va à [[la bibliothèque|ou]].',scene:'📅 🏫 👧 📚'},
+  {t:'Elle cherche un livre sur les dinosaures.',scene:'🔍 📖 🦖'},
+  {t:'La bibliothécaire lui montre une étagère tout en haut.',scene:'👩 ⬆️ 📚'},
+  {t:'Lila emprunte [[trois livres|quoi]] et repart contente.',scene:'📚 😊'}],
+  ask:{qui:'Qui va à la bibliothèque ?',ou:'Où va Lila ?',quand:'Quand Lila y va-t-elle ?',quoi:'Combien de livres Lila emprunte-t-elle ?'}},
+ {id:'bateau',title:'Le petit bateau de Tom',emoji:'⛵',sentences:[
+  {t:'[[Un matin d’été|quand]], [[Tom|qui]] fabrique un bateau avec une boîte de carton.',scene:'☀️ 🧒 📦'},
+  {t:'Il le décore avec des autocollants.',scene:'🌟 ⭐'},
+  {t:'Il le pose sur [[la rivière|ou]] et le regarde flotter.',scene:'🌊 ⛵'},
+  {t:'Le courant l’emporte doucement très loin.',scene:'💨 ⛵'}],
+  ask:{qui:'Qui fabrique un bateau ?',ou:'Où Tom pose-t-il son bateau ?',quand:'Quand Tom fabrique-t-il son bateau ?'}},
+ {id:'orage',title:'L’orage',emoji:'⛈️',sentences:[
+  {t:'[[Cette nuit|quand]], un gros orage éclate au-dessus du village.',scene:'🌙 ⛈️'},
+  {t:'[[Chloé|qui]] se cache sous sa couverture.',scene:'🛏️ 👧'},
+  {t:'Son chien [[Rex|quoi]] vient se coucher sur ses pieds.',scene:'🐕 🦶'},
+  {t:'Petit à petit, la pluie se calme et elle s’endort.',scene:'🌧️ 😴'}],
+  ask:{qui:'Qui se cache sous sa couverture ?',quand:'Quand éclate l’orage ?',quoi:'Comment s’appelle le chien ?'}}
+]);
+export const FILM_PASS=0.8,FILM_STAR_MAX=3,THINK_MS=4500;
+export const parseSentence=t=>{
+ const parts=[],re=/\[\[([^|\]]+)\|(qui|ou|quand|quoi)\]\]/g;let last=0,m;
+ while((m=re.exec(t))){if(m.index>last)parts.push({text:t.slice(last,m.index),tag:null});parts.push({text:m[1],tag:m[2]});last=re.lastIndex;}
+ if(last<t.length)parts.push({text:t.slice(last),tag:null});
+ return {plain:parts.map(p=>p.text).join(''),parts};
+};
+export const plainSentences=s=>s.sentences.map(x=>parseSentence(x.t).plain);
+export const storyTags=s=>['qui','ou','quand','quoi'].filter(t=>s.sentences.some(x=>parseSentence(x.t).parts.some(p=>p.tag===t)));
+export const chunkFor=(s,tag)=>{for(const x of s.sentences){const p=parseSentence(x.t).parts.find(q=>q.tag===tag);if(p)return p.text;}return '';};
+// Ordre mélangé des images, jamais l'ordre de l'histoire.
+export function shuffledOrder(n,rnd=Math.random){
+ const a=[...Array(n).keys()];if(n<2)return a;
+ for(let k=0;k<5;k++){for(let i=n-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}if(a.some((v,i)=>v!==i))return a;}
+ return a.reverse();
+}
+export const filmMarkup=()=>`<section class="fw fq mf" data-mf aria-label="Mon film dans ma tête"></section>`;
+export const filmDone=(rec,id)=>(rec?.done?.[id]?.best||0)>=FILM_PASS;
+export const newFilmRecord=()=>({done:{}});
+
+export function mountFilm(root,{record,save=()=>{},speak,stop=()=>{},today=()=>'',onFinish=()=>{},onExit=()=>{}}){
+ const box=root.querySelector('[data-mf]');if(!box)return {destroy(){}};
+ let alive=true,timers=[],skip=null;
+ const wait=ms=>new Promise(r=>{const t=setTimeout(r,ms);timers.push(t);});
+ const say=text=>Promise.race([Promise.resolve().then(()=>speak(text)).catch(()=>{}),wait(Math.max(2200,String(text).length*150))]);
+ box.innerHTML=`<div class="fw-card"><div class="fw-top"><span class="fw-owl" aria-hidden="true">🦉</span><p class="fw-bubble" role="status" data-mf-msg></p></div><div class="fq-body" data-mf-body></div></div>`;
+ const body=box.querySelector('[data-mf-body]'),msg=box.querySelector('[data-mf-msg]'),ask=t=>{msg.textContent=t;};
+ const rec=()=>record();
+ const menu=()=>{
+  ask('Choisis une histoire. Je la lis, et toi, tu fais ton film dans ta tête !');
+  body.innerHTML=`<div class="mf-grid">${STORIES.map(s=>`<button type="button" class="mf-card${filmDone(rec(),s.id)?' done':''}" data-mf-story="${s.id}"><span class="mf-ic" aria-hidden="true">${s.emoji}</span><b>${esc(s.title)}</b>${filmDone(rec(),s.id)?'<i aria-hidden="true">✓</i>':''}</button>`).join('')}</div><div class="fq-actions"><button type="button" class="fw-home" data-mf-home>🏠 Retour</button></div>`;
+ };
+ async function listen(story){
+  const sents=plainSentences(story);
+  for(let i=0;i<sents.length;i++){
+   if(!alive)return false;
+   ask(`Écoute bien (${i+1} sur ${sents.length}).`);
+   body.innerHTML=`<div class="mf-listen"><span class="mf-clap" aria-hidden="true">🎬</span><p class="mf-sentence">${esc(sents[i])}</p><div class="mf-think" data-mf-think hidden><i></i><span>Ferme les yeux et imagine la scène…</span></div><button type="button" class="fw-small" data-mf-skip hidden>Suivant ➡</button></div>`;
+   await say(sents[i]);if(!alive)return false;
+   const think=body.querySelector('[data-mf-think]'),sk=body.querySelector('[data-mf-skip]');think.hidden=false;sk.hidden=false;ask('Imagine : qui ? où ? que fait-il ?');
+   await new Promise(res=>{skip=res;timers.push(setTimeout(res,THINK_MS));});skip=null;
+  }
+  return alive;
+ }
+ const orderGame=story=>new Promise(resolve=>{
+  const n=story.sentences.length,order=shuffledOrder(n),sents=plainSentences(story);let next=0,first=0,miss=0,missedThis=false;
+  ask('Remets ton film en ordre : touche les images dans l’ordre de l’histoire.');
+  body.innerHTML=`<div class="mf-strip" data-mf-strip>${story.sentences.map(()=>'<span class="mf-slot"></span>').join('')}</div><div class="mf-scenes">${order.map(k=>`<button type="button" class="mf-scene" data-mf-scene="${k}" aria-label="Scène ${k+1}">${esc(story.sentences[k].scene)}</button>`).join('')}</div>`;
+  const slots=[...body.querySelectorAll('.mf-slot')];
+  body.querySelectorAll('[data-mf-scene]').forEach(b=>b.addEventListener('click',async()=>{
+   if(!alive||b.disabled)return;const k=Number(b.dataset.mfScene);
+   if(k===next){b.disabled=true;b.classList.add('used');slots[next].textContent=story.sentences[k].scene;slots[next].classList.add('on');if(!missedThis)first++;missedThis=false;
+    const text=sents[k];next++;
+    if(next>=n){ask('Ton film est en ordre !');await say(text);await wait(400);resolve({first,total:n});}else{ask('Bravo ! Et après ?');say(text);}}
+   else{miss++;missedThis=true;b.classList.add('bad');timers.push(setTimeout(()=>b.classList.remove('bad'),450));
+    if(miss>=2){const good=[...body.querySelectorAll('[data-mf-scene]')].find(x=>!x.disabled&&Number(x.dataset.mfScene)===next);good?.classList.add('hint');}}
+  }));
+ });
+ async function highlight(story){
+  const tags=storyTags(story),parsed=story.sentences.map(x=>parseSentence(x.t));let first=0;
+  for(const tag of tags){
+   if(!alive)return null;
+   ask(story.ask[tag]);
+   let id=0;
+   const text=parsed.map(p=>p.parts.map(part=>{const cid=part.tag?`c${id++}`:'';return part.text.split(/(\s+)/).map(w=>/^\s+$/.test(w)||!w?esc(w):`<button type="button" class="mf-word" data-mf-tag="${part.tag||''}" data-mf-chunk="${cid||''}">${esc(w)}</button>`).join('');}).join('')).join(' ');
+   body.innerHTML=`<div class="mf-q"><span class="mf-qw mf-qw-${tag}">${TAGS[tag].label}</span><p class="mf-qtext">${esc(story.ask[tag])}</p></div><p class="mf-text" data-mf-text>${text}</p><p class="mf-hint" data-mf-hint></p>`;
+   say(story.ask[tag]);
+   const ok=await new Promise(resolve=>{
+    let missed=false;const hint=body.querySelector('[data-mf-hint]');
+    body.querySelectorAll('.mf-word').forEach(w=>w.addEventListener('click',async()=>{
+     if(!alive||body.dataset.done)return;
+     if(w.dataset.mfTag===tag){body.dataset.done='1';const cid=w.dataset.mfChunk;body.querySelectorAll(`[data-mf-chunk="${cid}"]`).forEach(x=>x.classList.add('good'));ask('Bien surligné !');await say('Bravo!');await wait(500);delete body.dataset.done;resolve(!missed);}
+     else{missed=true;w.classList.add('bad');timers.push(setTimeout(()=>w.classList.remove('bad'),450));hint.textContent='Pas tout à fait. '+TAGS[tag].hint;}
+    }));
+   });
+   if(!alive)return null;if(ok)first++;
+  }
+  return {first,total:tags.length};
+ }
+ async function play(story){
+  const r=rec();
+  if(!await listen(story))return;
+  const ord=await orderGame(story);if(!alive||!ord)return;
+  const hl=await highlight(story);if(!alive||!hl)return;
+  const good=ord.first+hl.first,total=ord.total+hl.total,acc=total?good/total:0;
+  (r.done??={})[story.id]={best:Math.max(r.done[story.id]?.best||0,acc),n:(r.done[story.id]?.n||0)+1,day:today()};save();
+  const passed=acc>=FILM_PASS;ask(passed?'Bravo ! Tu as fait un super film dans ta tête !':'Beau travail ! Écoute-la encore une fois pour mieux voir le film.');
+  body.innerHTML=`<div class="fw-end"><span aria-hidden="true">${passed?'🎉':'💪'}</span><h2>${passed?'Bravo !':'Bon travail !'}</h2><p>${good} sur ${total} du premier coup.</p><p class="mf-tell">🎙️ Raconte ton film à un adulte avec tes mots !</p><div class="fw-endbtns"><button type="button" class="fw-next" data-mf-menu>🎬 Une autre histoire</button><button type="button" class="fw-home" data-mf-home>🏠 Retour</button></div></div>`;
+  onFinish({good,total,passed,id:story.id});
+ }
+ const click=e=>{const b=e.target instanceof Element?e.target.closest('button'):null;if(!b||!alive||b.disabled)return;
+  if(b.hasAttribute('data-mf-skip')){skip?.();}
+  else if(b.hasAttribute('data-mf-story')){stop();const s=STORIES.find(x=>x.id===b.dataset.mfStory);if(s)play(s);}
+  else if(b.hasAttribute('data-mf-menu')){stop();menu();}
+  else if(b.hasAttribute('data-mf-home'))onExit();};
+ box.addEventListener('click',click);menu();
+ return {destroy(){alive=false;timers.forEach(clearTimeout);timers=[];box.removeEventListener('click',click);stop();box.innerHTML='';}};
+}
