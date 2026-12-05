@@ -48,3 +48,27 @@ test('former un mot : la syllabe travaillée reste entière (ion, ien…), jamai
  for(const [syl,ws] of Object.entries(SYLLABLE_WORDS))for(const w of ws){const p=buildParts(w,syl);if(p){assert.equal(p.join(''),w);assert.ok(p.length>=2);assert.ok(p.some(x=>x.includes(syl)),w+' garde '+syl);}}
  for(const s of SYLLABLE_FAMILIES.complex){const n=wordsOf(s).filter(w=>buildParts(w,s)).length;assert.ok(n>=2,s+' : au moins 2 mots à former');}
 });
+
+test('la syllabe est aussi au MILIEU et à la FIN des mots, pas seulement au début',async()=>{
+ const {byPosition,positionOf,POSITIONS,POSITION_LABEL}=await import('../../src/syllable-words.js');
+ assert.equal(positionOf('flaque','fla'),'debut');assert.equal(positionOf('inflation','fla'),'milieu');assert.equal(positionOf('cobra','bra'),'fin');assert.equal(positionOf('chien','ien'),'fin');assert.equal(positionOf('chien','zzz'),null);
+ assert.deepEqual(POSITIONS,['debut','milieu','fin']);for(const p of POSITIONS)assert.ok(POSITION_LABEL[p]);
+ let deux=0;const seulementDebut=[];
+ for(const syl of Object.keys(SYLLABLE_WORDS)){const g=byPosition(syl),n=POSITIONS.filter(p=>g[p].length).length;if(n>=2)deux++;if(!g.milieu.length&&!g.fin.length)seulementDebut.push(syl);}
+ assert.ok(deux>=Object.keys(SYLLABLE_WORDS).length-2,'presque toutes les syllabes ont des mots à au moins 2 endroits : '+deux);
+ assert.ok(seulementDebut.length<=1,'seule « flo » peut rester au début : '+seulementDebut);
+ for(const syl of [...SYLLABLE_FAMILIES.inverse,...SYLLABLE_FAMILIES.complex]){const g=byPosition(syl);assert.ok(g.milieu.length>=1&&g.fin.length>=1||g.debut.length>=1&&g.milieu.length+g.fin.length>=2,syl+' : plusieurs endroits');}
+ for(const syl of ['ar','or','al','as','us','is'])assert.ok(byPosition(syl).debut.length&&byPosition(syl).milieu.length&&byPosition(syl).fin.length,syl+' : début, milieu et fin');
+});
+test('leçon : découverte début / milieu / fin, mots à entendre variés, mots à former de préférence pas au début',async()=>{
+ const {positionOf}=await import('../../src/syllable-words.js');
+ for(const syl of ['ar','cra','tra','ion','ouille','ol']){
+  const p=lessonPlan(syl,()=>0.3),poss=new Set(p.demo.map(d=>d.pos));
+  assert.ok(poss.size>=2,syl+' : la découverte montre au moins 2 endroits : '+[...poss]);
+  for(const d of p.demo)assert.equal(positionOf(d.word,syl),d.pos);
+  const heard=new Set(p.hear.map(h=>h.pos));assert.ok(heard.size>=2,syl+' : mots entendus à plusieurs endroits');
+  assert.ok(p.hear.some(h=>h.pos!=='debut'),syl+' : pas seulement des mots qui commencent par la syllabe');
+  assert.ok(p.hear.length===6);for(const b of p.build)assert.ok(b.parts.some(x=>x.includes(syl)));
+  if(p.build.length&&Object.values(SYLLABLE_WORDS[syl]).some(w=>positionOf(w,syl)!=='debut'&&buildParts(w,syl)))assert.ok(p.build.some(b=>b.pos!=='debut'),syl+' : un mot à former où la syllabe n’est pas au début');
+ }
+});

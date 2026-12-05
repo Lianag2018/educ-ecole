@@ -79,10 +79,15 @@ body .fw .fw-ok{background:#bff0cd}body .fw .fw-next{background:#ffe27a}body .fw
 .rw-syls{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:10px;width:100%;max-height:50vh;overflow:auto;padding:4px}
 .fw .rw-syl{position:relative;min-height:70px;border-radius:20px;border:3px solid #3a2a6b;background:#fff;color:#2d1f57;box-shadow:0 4px 0 #3a2a6b;font:900 28px "Trebuchet MS",Arial,sans-serif}.fw .rw-syl b{font-weight:900}
 .fw .rw-syl.done{background:#d6f5df}.fw .rw-syl i{position:absolute;top:3px;right:7px;font-style:normal;font-size:14px}
-.sl-hero{display:flex;justify-content:center;margin:2px 0 6px}.sl-syl{display:inline-block;padding:4px 34px 12px;border-radius:34px;border:5px solid #3a2a6b;background:#ffe27a;color:#3a2a6b;font:900 clamp(64px,18vw,120px) "Trebuchet MS",Arial,sans-serif;box-shadow:0 8px 0 #3a2a6b;animation:fwPop .5s both}
-.sl-words{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:560px;min-height:60px}
-.sl-word{padding:8px 18px;border-radius:20px;border:3px solid #3a2a6b;background:#fff;color:#2d1f57;font:800 clamp(24px,7vw,38px) "Trebuchet MS",Arial,sans-serif;animation:fwPop .35s both}.sl-word b{color:#d0225b;background:#ffe27a;border-radius:10px;padding:0 3px}
-.sl-pic{font-size:78px}
-.sl-slots{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.sl-slot{min-width:84px;min-height:64px;padding:6px 14px;border-radius:20px;border:4px dashed #b8a8ee;background:#fff;text-align:center;font:900 clamp(28px,8vw,42px) "Trebuchet MS",Arial,sans-serif;color:#2d1f57}.sl-slot.on{border-style:solid;border-color:#3b9a5f;background:#d6f5df;animation:fwPop .3s both}
-.sl-chips{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.fw .sl-chip{min-width:84px;min-height:68px;padding:8px 18px;border-radius:22px;border:4px solid #3a2a6b;background:#cfe3ff;color:#1d4fa6;box-shadow:0 6px 0 #3a2a6b;font:900 clamp(28px,8vw,42px) "Trebuchet MS",Arial,sans-serif}
-.fw .sl-chip:nth-child(even){background:#ffd0e8;color:#b3226f}.fw .sl-chip.used{opacity:.3;box-shadow:none}.fw .sl-chip.bad{animation:fwShake .4s;background:#ffb3c7}.fw .sl-chip.hint{outline:5px solid #ffc83d}
+.ly-hero{display:flex;justify-content:center;margin:2px 0 6px}.ly-syl{display:inline-block;padding:4px 34px 12px;border-radius:34px;border:5px solid #3a2a6b;background:#ffe27a;color:#3a2a6b;font:900 clamp(64px,18vw,120px) "Trebuchet MS",Arial,sans-serif;box-shadow:0 8px 0 #3a2a6b;animation:fwPop .5s both}
+.ly-words{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:560px;min-height:60px}
+.ly-word{padding:8px 18px;border-radius:20px;border:3px solid #3a2a6b;background:#fff;color:#2d1f57;font:800 clamp(24px,7vw,38px) "Trebuchet MS",Arial,sans-serif;animation:fwPop .35s both}.ly-word b{color:#d0225b;background:#ffe27a;border-radius:10px;padding:0 3px}
+.ly-pic{font-size:78px}
+.ly-slots{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.ly-slot{min-width:84px;min-height:64px;padding:6px 14px;border-radius:20px;border:4px dashed #b8a8ee;background:#fff;text-align:center;font:900 clamp(28px,8vw,42px) "Trebuchet MS",Arial,sans-serif;color:#2d1f57}.ly-slot.on{border-style:solid;border-color:#3b9a5f;background:#d6f5df;animation:fwPop .3s both}
+.ly-chips{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.fw .ly-chip{min-width:84px;min-height:68px;padding:8px 18px;border-radius:22px;border:4px solid #3a2a6b;background:#cfe3ff;color:#1d4fa6;box-shadow:0 6px 0 #3a2a6b;font:900 clamp(28px,8vw,42px) "Trebuchet MS",Arial,sans-serif}
+.fw .ly-chip:nth-child(even){background:#ffd0e8;color:#b3226f}.fw .ly-chip.used{opacity:.3;box-shadow:none}.fw .ly-chip.bad{animation:fwShake .4s;background:#ffb3c7}.fw .ly-chip.hint{outline:5px solid #ffc83d}
+
+.ly-words{flex-direction:column;align-items:center;gap:4px}
+.ly-pos{margin:6px 0 0;font-weight:900;font-size:15px;letter-spacing:.3px;color:#5b4ea0;text-transform:uppercase;animation:fwPop .3s both}
+.ly-pos-milieu{color:#b3226f}.ly-pos-fin{color:#1d7a3f}
+.ly-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
