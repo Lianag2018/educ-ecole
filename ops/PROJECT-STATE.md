@@ -1,3 +1,11 @@
+# Dessin animé : son de la vidéo remonté — 5 décembre 2026 (America/Toronto)
+
+Branche claude/dessin-anime-son. Constat du parent : la voix ne s'entend pas dans les vidéos.
+Constat technique : le fichier contenait bien la voix (transcription exacte) mais à un niveau très bas (−28 dB en moyenne, crête −10,5 dB).
+Livré : normalisation du volume de icons/films/grenouille.mp4 (−18 dB en moyenne, crête −1,5 dB, sans saturation); mêmes images, mêmes moments (transcription : phrases à 0, 3,4, 6,3 et 9,5 s); 1,2 Mo.
+Preuves : mesure du volume avant/après; transcription locale de la version corrigée (4 phrases exactes); test d'unité (taille et scènes) sans échec.
+En attente : écoute par le parent sur l'appareil réel (si toujours muet : vérifier le bouton sourdine/volume de l'appareil, le mode silencieux de l'iPad, et dire l'appareil utilisé).
+
 # Dessin animé : on garde la voix de Canva dans la vidéo — 5 décembre 2026 (America/Toronto)
 
 Branche claude/dessin-anime-voix-canva. Décision du parent : garder la voix de Canva dans la vidéo (le son est garanti, indépendant de l'appareil).
