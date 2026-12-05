@@ -136,29 +136,29 @@ export const STORIES=Object.freeze([
   {t:'Le soir, Minou ronronne sur son lit.',scene:'🌙 😸'},
   {t:'Zoé lui dit : bonne nuit, mon beau chat !',scene:'👧 🌙'}],
   ask:{qui:'Qui cherche le chat ?',ou:'Où dort le chat ?',quand:'Quand Zoé cherche-t-elle son chat ?'}},
- {id:'pique-nique',title:'Le pique-nique',emoji:'🧺',sentences:[
+ {id:'pique-nique',title:'Le pique-nique',emoji:'🧺',film:{parts:[{src:'icons/films/pique-nique.mp4',cuts:[0,3.1,6.2,9.3],ends:[2.8,5.3,9.0,11.7],endAt:12.1,frames:['icons/films/pique-nique-1.jpg','icons/films/pique-nique-2.jpg','icons/films/pique-nique-3.jpg','icons/films/pique-nique-4.jpg']}]},practice:[['é','cu','reuil'],['grim','pe'],['fruits'],['cou','ver','tu','re'],['mer','cre','di'],['sand','wich']],sentences:[
   {t:'[[Mercredi|quand]], [[Noah|qui]] fait un pique-nique [[au parc|ou]].',scene:'📅 🧒 🌳'},
   {t:'Il étend sa couverture sur l’herbe.',scene:'🌿 🧺'},
-  {t:'Un [[écureuil|quoi]] vole son sandwich et grimpe dans l’arbre !',scene:'🐿️ 🥪 🌳'},
+  {t:'Un [[écureuil|quoi]] vole son sandwich et grimpe !',scene:'🐿️ 🥪 🌳'},
   {t:'Noah mange ses fruits en rigolant.',scene:'🍎 😄'}],
   ask:{qui:'Qui fait le pique-nique ?',ou:'Où est Noah ?',quand:'Quand a lieu le pique-nique ?',quoi:'Quel animal vole le sandwich ?'}},
- {id:'anniversaire',title:'L’anniversaire de Mia',emoji:'🎂',sentences:[
+ {id:'anniversaire',title:'L’anniversaire de Mia',emoji:'🎂',film:{parts:[{src:'icons/films/anniversaire.mp4',cuts:[0,2.8,5.6,9.0],ends:[2.4,4.5,8.5,12.0],endAt:12.4,frames:['icons/films/anniversaire-1.jpg','icons/films/anniversaire-2.jpg','icons/films/anniversaire-3.jpg','icons/films/anniversaire-4.jpg']}]},practice:[['chan','del','les'],['gâ','teau'],['an','ni','ver','sai','re'],['cho','co','lat'],['vœu']],sentences:[
   {t:'[[Aujourd’hui|quand]], c’est l’anniversaire de [[Mia|qui]].',scene:'🎈 👧'},
-  {t:'La fête a lieu [[à la maison|ou]], avec tous ses amis.',scene:'🏠 👫'},
+  {t:'La fête a lieu [[à la maison|ou]].',scene:'🏠 🎈'},
   {t:'Maman apporte un gros gâteau au [[chocolat|quoi]].',scene:'🎂 🍫'},
-  {t:'Mia souffle ses huit chandelles et fait un vœu.',scene:'🕯️ 💨 ✨'}],
+  {t:'Mia souffle ses chandelles et fait un vœu.',scene:'🕯️ 💨 ✨'}],
   ask:{qui:'Qui fête son anniversaire ?',ou:'Où a lieu la fête ?',quand:'Quand a lieu la fête ?',quoi:'Quel gâteau maman apporte-t-elle ?'}},
- {id:'jardin',title:'Le jardin d’Alex',emoji:'🥕',sentences:[
-  {t:'[[Au mois de mai|quand]], [[Alex|qui]] plante des [[carottes|quoi]] dans [[le jardin de sa grand-mère|ou]].',scene:'🌸 🧒 🥕 🏡'},
+ {id:'jardin',title:'Le jardin d’Alex',emoji:'🥕',film:{parts:[{src:'icons/films/jardin.mp4',cuts:[0,3.0,5.9,9.2],ends:[2.8,5.5,8.4,12.1],endAt:12.5,frames:['icons/films/jardin-1.jpg','icons/films/jardin-2.jpg','icons/films/jardin-3.jpg','icons/films/jardin-4.jpg']}]},practice:[['ca','rot','tes'],['pel','le'],['grai','nes'],['trous'],['ar','ro','se'],['prê','tes']],sentences:[
+  {t:'[[En mai|quand]], [[Alex|qui]] plante des [[carottes|quoi]] [[chez Mamie|ou]].',scene:'🌸 🧒 🥕 🏡'},
   {t:'Il creuse de petits trous avec une pelle.',scene:'⛏️ 🕳️'},
   {t:'Il arrose ses graines tous les jours.',scene:'🚿 💧'},
   {t:'Deux mois plus tard, les carottes sont prêtes !',scene:'🥕 🎉'}],
   ask:{qui:'Qui plante des carottes ?',ou:'Où Alex plante-t-il ?',quand:'Quand plante-t-il ?',quoi:'Qu’est-ce qu’Alex plante ?'}},
- {id:'bibliotheque',title:'À la bibliothèque',emoji:'📚',sentences:[
+ {id:'bibliotheque',title:'À la bibliothèque',emoji:'📚',film:{parts:[{src:'icons/films/bibliotheque.mp4',cuts:[0,3.6,6.8,10.3],ends:[3.4,6.0,9.5,12.3],endAt:12.7,frames:['icons/films/bibliotheque-1.jpg','icons/films/bibliotheque-2.jpg','icons/films/bibliotheque-3.jpg','icons/films/bibliotheque-4.jpg']}]},practice:[['bi','blio','thè','que'],['di','no','sau','res'],['é','ta','gè','re'],['em','prun','te'],['li','vres'],['trois']],sentences:[
   {t:'[[Jeudi après l’école|quand]], [[Lila|qui]] va à [[la bibliothèque|ou]].',scene:'📅 🏫 👧 📚'},
   {t:'Elle cherche un livre sur les dinosaures.',scene:'🔍 📖 🦖'},
-  {t:'La bibliothécaire lui montre une étagère tout en haut.',scene:'👩 ⬆️ 📚'},
-  {t:'Lila emprunte [[trois livres|quoi]] et repart contente.',scene:'📚 😊'}],
+  {t:'La bibliothécaire lui montre une étagère.',scene:'👩 ⬆️ 📚'},
+  {t:'Lila emprunte [[trois livres|quoi]].',scene:'📚 😊'}],
   ask:{qui:'Qui va à la bibliothèque ?',ou:'Où va Lila ?',quand:'Quand Lila y va-t-elle ?',quoi:'Combien de livres Lila emprunte-t-elle ?'}},
  {id:'bateau',title:'Le petit bateau de Tom',emoji:'⛵',sentences:[
   {t:'[[Un matin d’été|quand]], [[Tom|qui]] fabrique un bateau avec une boîte de carton.',scene:'☀️ 🧒 📦'},

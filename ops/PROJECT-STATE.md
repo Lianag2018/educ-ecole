@@ -1,3 +1,11 @@
+# Pique-nique, anniversaire, jardin et bibliothèque : dessin animé partie 1 — 5 décembre 2026 (America/Toronto)
+
+Branche claude/histoires-sept. Début de la dernière série (histoires encore sans film) : première vidéo Canva de 15 s (4 phrases) pour 4 des 6 histoires restantes, images par phrase et mots de pratique pour les mots déjà présents. Phrases raccourcies pour la voix; le jardin dit « En mai… chez Mamie ».
+Preuves : test d'unité (7 réussis); essai Chromium des 4 histoires, sous-titres synchronisés, 0 erreur JS. Déploiement à vérifier après fusion.
+Observation : la reconnaissance vocale a transcrit « fait un vœu » (anniversaire) en « fête un vœu »; texte conservé tel qu'écrit, non vérifié à l'oreille.
+En attente : parties 2 à 4 de ces 4 histoires (16 phrases chacune, à écrire avec les sons visés), bateau et orage en entier; livre « Emma et la licorne »; essai sur l'appareil réel.
+Prochaine action : après fusion et déploiement, téléverser les images comme références Canva et lancer les parties 2.
+
 # Cacatoès blanc et licorne magique : 16 phrases, 4 vidéos chacun (~1 minute) — 5 décembre 2026 (America/Toronto)
 
 Branche claude/histoires-six. Suite de la demande « 1 minute par histoire avec les sons à travailler ».
