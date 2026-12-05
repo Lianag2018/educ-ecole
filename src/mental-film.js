@@ -50,7 +50,7 @@ export const STORIES=Object.freeze([
   {t:'Le lapin va bien et dit merci.',scene:'🥰 🐰'},
   {t:'Emma et la licorne rentrent ensemble.',scene:'🌆 👭'}],
   ask:{qui:'Qui trouve la licorne ?',ou:'Où Emma trouve-t-elle la licorne ?',quand:'Quand Emma trouve-t-elle la licorne ?',quoi:'Qu’est-ce qui devient doré ?'}},
- {id:'patinoire',title:'Max à la patinoire',emoji:'⛸️',film:{parts:[{src:'icons/films/patinoire.mp4',cuts:[0,3.8,7.1,10.2],ends:[3.6,6.7,9.8,12.5],endAt:12.8,frames:['icons/films/patinoire-1.jpg','icons/films/patinoire-2.jpg','icons/films/patinoire-3.jpg','icons/films/patinoire-4.jpg']},{src:'icons/films/patinoire-b.mp4',cuts:[0,3.0,5.6,8.7],ends:[2.2,5.4,8.5,11.2],endAt:11.8,frames:['icons/films/patinoire-5.jpg','icons/films/patinoire-6.jpg','icons/films/patinoire-7.jpg','icons/films/patinoire-8.jpg']},{src:'icons/films/patinoire-c.mp4',cuts:[0,3.1,6.3,9.1],ends:[3.0,5.5,8.6,12.0],endAt:12.4,frames:['icons/films/patinoire-9.jpg','icons/films/patinoire-10.jpg','icons/films/patinoire-11.jpg','icons/films/patinoire-12.jpg']}]},practice:[['pa','ti','noire'],['chien'],['gla','ce'],['frè','re'],['bras'],['glis','se'],['fou','lard'],['frei','ner'],['re','cu','lant'],['cho','co','lat']],sentences:[
+ {id:'patinoire',title:'Max à la patinoire',emoji:'⛸️',film:{parts:[{src:'icons/films/patinoire.mp4',cuts:[0,3.8,7.1,10.2],ends:[3.6,6.7,9.8,12.5],endAt:12.8,frames:['icons/films/patinoire-1.jpg','icons/films/patinoire-2.jpg','icons/films/patinoire-3.jpg','icons/films/patinoire-4.jpg']},{src:'icons/films/patinoire-b.mp4',cuts:[0,3.0,5.6,8.7],ends:[2.2,5.4,8.5,11.2],endAt:11.8,frames:['icons/films/patinoire-5.jpg','icons/films/patinoire-6.jpg','icons/films/patinoire-7.jpg','icons/films/patinoire-8.jpg']},{src:'icons/films/patinoire-c.mp4',cuts:[0,3.1,6.3,9.1],ends:[3.0,5.5,8.6,12.0],endAt:12.4,frames:['icons/films/patinoire-9.jpg','icons/films/patinoire-10.jpg','icons/films/patinoire-11.jpg','icons/films/patinoire-12.jpg']},{src:'icons/films/patinoire-d.mp4',cuts:[0,3.2,6.0,9.0],ends:[2.8,5.6,8.6,12.0],endAt:12.4,frames:['icons/films/patinoire-13.jpg','icons/films/patinoire-14.jpg','icons/films/patinoire-15.jpg','icons/films/patinoire-16.jpg']}]},practice:[['pa','ti','noire'],['chien'],['frè','re'],['glis','se'],['fou','lard'],['frei','ner'],['re','cu','lant'],['ron','del','le'],['bra','vo'],['dor','mir']],sentences:[
   {t:'[[Dimanche après-midi|quand]], [[Max|qui]] va à [[la patinoire|ou]] avec son frère.',scene:'☀️ 🧒 ⛸️'},
   {t:'Il met sa tuque rouge et ses grosses mitaines.',scene:'🧢 🧤'},
   {t:'Un [[chien|quoi]] entre sur la glace en courant !',scene:'🐕 🧊'},
@@ -62,7 +62,11 @@ export const STORIES=Object.freeze([
   {t:'Le lendemain, Max retourne à la patinoire.',scene:'📅 ⛸️'},
   {t:'Il apprend à patiner en reculant.',scene:'⛸️ ↩️'},
   {t:'Son frère lui montre comment freiner.',scene:'🧑 🛑'},
-  {t:'Max tombe, mais il se relève vite.',scene:'😅 ⬆️'}],
+  {t:'Max tombe, mais il se relève vite.',scene:'😅 ⬆️'},
+  {t:'Le chien aboie et court après la rondelle.',scene:'🐶 🏒'},
+  {t:'Max lance la rondelle dans le filet.',scene:'🏒 🥅'},
+  {t:'Tout le monde crie : bravo, Max !',scene:'🎉 👏'},
+  {t:'Fatigué, il rentre dormir dans son lit.',scene:'😴 🛏️'}],
   ask:{qui:'Qui va patiner ?',ou:'Où va Max ?',quand:'Quand Max va-t-il patiner ?',quoi:'Qu’est-ce qui entre sur la glace en courant ?'}},
  {id:'cabane',title:'La cabane à sucre',emoji:'🍁',film:{parts:[{src:'icons/films/cabane.mp4',cuts:[0,3.6,6.5,8.9],ends:[3.4,6.3,8.7,11.7],endAt:12.2,frames:['icons/films/cabane-1.jpg','icons/films/cabane-2.jpg','icons/films/cabane-3.jpg','icons/films/cabane-4.jpg']},{src:'icons/films/cabane-b.mp4',cuts:[0,3.4,6.7,9.7],ends:[3.2,6.5,9.3,11.9],endAt:12.4,frames:['icons/films/cabane-5.jpg','icons/films/cabane-6.jpg','icons/films/cabane-7.jpg','icons/films/cabane-8.jpg']}]},practice:[['prin','temps'],['é','ra','ble'],['col','lants'],['ser','viet','tes'],['crê','pes'],['bien'],['chau','dron'],['ven','tre'],['tire'],['si','rop']],sentences:[
   {t:'[[Au printemps|quand]], [[Papi|qui]] emmène les enfants à [[la cabane|ou]].',scene:'🌱 👴 🏡'},
