@@ -1,3 +1,10 @@
+# Dessin animé : la voix de l'app passe en priorité — 5 décembre 2026 (America/Toronto)
+
+Branche claude/dessin-anime-voix. Demande du parent : la voix orale doit s'entendre, pas seulement le texte.
+Livré : musique de la vidéo coupée par défaut (Safari/iPad ne permet pas de baisser le volume d'une vidéo : la musique pouvait couvrir ou perturber la voix de synthèse); bouton « 🎵 Musique : non/oui »; bouton « 🔊 Écouter » dans la bulle pour réentendre la phrase d'un toucher (le toucher garantit l'autorisation de son du navigateur).
+Preuves : essai Chromium (muet par défaut, 🔊 relit la phrase affichée, bouton musique bascule, 0 erreur JS); la voix réelle n'est pas entendue ici (voix simulée).
+En attente : essai sur iPad/Safari et sur le Mac pour confirmer que la voix s'entend pendant la vidéo; si ce n'est pas le cas, noter l'appareil et le message d'aide de voix affiché.
+
 # Dessin animé de la grenouille, avec la voix de l'app — 5 décembre 2026 (America/Toronto)
 
 Branche claude/dessin-anime-grenouille. Demande du parent : un dessin animé (style bande dessinée) de l'histoire, voix québécoise de l'app sans décalage, texte en bulle sous l'animation, puis pratique des mots difficiles (syllabes, quiz).
