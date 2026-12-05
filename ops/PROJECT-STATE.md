@@ -1,3 +1,11 @@
+# Histoires plus longues : support de 2 vidéos et licorne en 8 phrases — 5 décembre 2026 (America/Toronto)
+
+Branche claude/histoires-longues. Demande du parent : finaliser les autres histoires et les rendre environ deux fois plus longues.
+Livré : (a) le moteur gère maintenant un dessin animé en plusieurs parties (film.parts) : voix de Canva à l'écoute, images du jeu d'ordre et lecteur vidéo qui enchaîne les parties; (b) « La licorne magique » passe à 8 phrases en 2 vidéos (la partie 2 garde les mêmes personnages et la même clairière en réutilisant des images de la partie 1 comme références Canva); mots de pratique : 10, avec les sons ciblés soulignés.
+Preuves : test d'unité (7 réussis); transcription locale de la partie 2 = 4 phrases exactes (0, 3,3, 6,2, 9,4 s); essai Chromium : 8 phrases jouées par le son de Canva, 8 images, 2 vidéos enchaînées, texte synchronisé, 0 parole de l'app pendant la vidéo, 0 erreur JS.
+En attente : essai sur l'appareil réel; chaque vidéo consomme le quota IA Canva du parent; il reste à allonger la grenouille, le perroquet et le cacatoès (partie 2 chacun) et à animer les 9 autres histoires; un livre de 10 pages (Emma et la licorne) a été choisi par le parent, à construire ensuite.
+Prochaine action : parties 2 des 3 autres histoires animées, puis les 9 autres, puis le livre.
+
 # Mots de pratique ciblés sur les sons à décoder (4 histoires animées) — 5 décembre 2026 (America/Toronto)
 
 Branche claude/mots-sons-cibles. Demande du parent : adapter les difficultés de décodage de la communication d'orthopédagogie (reçue en séance, non copiée dans le dépôt) : sons complexes, doubles consonnes, syllabes inversées.

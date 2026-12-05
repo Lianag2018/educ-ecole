@@ -28,11 +28,15 @@ export const STORIES=Object.freeze([
   {t:'L’oiseau danse sur une [[branche|quoi]] en chantant.',scene:'💃 🌿'},
   {t:'Nina applaudit et lui lance une noix.',scene:'👏 🥜'}],
   ask:{qui:'Qui voit le cacatoès ?',ou:'Où est le cacatoès ?',quand:'Quand Nina voit-elle le cacatoès ?',quoi:'Sur quoi l’oiseau danse-t-il ?'}},
- {id:'licorne',title:'La licorne magique',emoji:'🦄',film:{src:'icons/films/licorne.mp4',cuts:[0,3.5,6.3,9.5],ends:[3.3,6.0,8.8,11.9],endAt:12.3,frames:['icons/films/licorne-1.jpg','icons/films/licorne-2.jpg','icons/films/licorne-3.jpg','icons/films/licorne-4.jpg']},practice:[['de','vient'],['bril','le'],['fleur'],['trou','ve'],['blan','che'],['cor','ne'],['fo','rêt'],['câ','lin']],sentences:[
+ {id:'licorne',title:'La licorne magique',emoji:'🦄',film:{parts:[{src:'icons/films/licorne.mp4',cuts:[0,3.5,6.3,9.5],ends:[3.3,6.0,8.8,11.9],endAt:12.3,frames:['icons/films/licorne-1.jpg','icons/films/licorne-2.jpg','icons/films/licorne-3.jpg','icons/films/licorne-4.jpg']},{src:'icons/films/licorne-b.mp4',cuts:[0,3.1,6.0,9.2],ends:[2.9,5.9,8.7,11.7],endAt:12.2,frames:['icons/films/licorne-5.jpg','icons/films/licorne-6.jpg','icons/films/licorne-7.jpg','icons/films/licorne-8.jpg']}]},practice:[['de','vient'],['bien'],['sa','pin'],['pleu','re'],['bril','le'],['fleur'],['trou','ve'],['grand'],['cor','ne'],['blan','che']],sentences:[
   {t:'[[Ce soir|quand]], [[Emma|qui]] trouve une licorne blanche dans [[la forêt|ou]].',scene:'🌙 👧 🌲'},
   {t:'Sa corne brille comme une étoile magique.',scene:'🦄 ⭐'},
   {t:'Elle touche une [[fleur|quoi]] qui devient dorée !',scene:'🌸 ✨'},
-  {t:'Emma sourit et lui fait un câlin.',scene:'😊 🤗'}],
+  {t:'Emma sourit et lui fait un câlin.',scene:'😊 🤗'},
+  {t:'Un petit lapin pleure sous un grand sapin.',scene:'🐰 💧'},
+  {t:'La corne brille et le soigne doucement.',scene:'✨ 🩹'},
+  {t:'Le lapin va bien et dit merci.',scene:'🥰 🐰'},
+  {t:'Emma et la licorne rentrent ensemble.',scene:'🌆 👭'}],
   ask:{qui:'Qui trouve la licorne ?',ou:'Où Emma trouve-t-elle la licorne ?',quand:'Quand Emma trouve-t-elle la licorne ?',quoi:'Qu’est-ce qui devient doré ?'}},
  {id:'patinoire',title:'Max à la patinoire',emoji:'⛸️',sentences:[
   {t:'[[Dimanche après-midi|quand]], [[Max|qui]] va à [[la patinoire|ou]] avec son frère.',scene:'☀️ 🧒 ⛸️'},
@@ -117,7 +121,15 @@ export function shuffledOrder(n,rnd=Math.random){
 // Dessin animé muet (musique seulement) : à chaque scène, la voix de narratrice de l'app lit la phrase correspondante.
 // Mots de l'histoire à pratiquer : syllabes vérifiées à la main si elles existent, sinon aucun.
 export const practiceOf=story=>(story.practice||[]).map(p=>({word:p.join(''),syl:p}));
-export const cartoonPlan=story=>story.film?{src:story.film.src,cuts:story.film.cuts,endAt:story.film.endAt,lines:plainSentences(story)}:null;
+// Un dessin animé tient en une ou plusieurs parties (une vidéo Canva = environ 4 phrases) : film.parts, ou film seul.
+export const filmParts=story=>story.film?(story.film.parts||[story.film]):[];
+// Pour chaque phrase : la vidéo (partie), son début, sa fin et son image.
+export function sentenceFilm(story){const out=[];for(const part of filmParts(story))part.cuts.forEach((c,i)=>out.push({src:part.src,cut:c,end:part.ends?.[i],frame:part.frames?.[i]}));return out;}
+export const cartoonPlan=story=>{
+ const parts=filmParts(story);if(!parts.length)return null;const lines=plainSentences(story);let at=0;
+ const plan=parts.map(pt=>{const l=lines.slice(at,at+pt.cuts.length);at+=pt.cuts.length;return {src:pt.src,cuts:pt.cuts,endAt:pt.endAt,lines:l};});
+ return {parts:plan,src:plan[0].src,cuts:plan[0].cuts,endAt:plan[0].endAt,lines};
+};
 export const filmMarkup=()=>`<section class="fw fq mf" data-mf aria-label="Mon film dans ma tête"></section>`;
 export const filmDone=(rec,id)=>(rec?.done?.[id]?.best||0)>=FILM_PASS;
 export const newFilmRecord=()=>({done:{}});
@@ -140,13 +152,13 @@ export function mountFilm(root,{record,save=()=>{},onPractice=()=>{},speak,stop=
   iv=setInterval(()=>{if(!alive)fin(true);else if(a.currentTime>=to)fin(true);},40);timers.push(setTimeout(()=>fin(true),(to-from)*1000+2500));
   try{a.currentTime=from;}catch{}const p=a.play();if(p&&p.catch)p.catch(()=>fin(false));});
  async function listen(story){
-  const sents=plainSentences(story);const film=story.film;let aud=null;
-  if(film&&film.ends){try{aud=new Audio(film.src);aud.preload='auto';aud.volume=1;curAudio=aud;}catch{aud=null;}}
+  const sents=plainSentences(story);const sf=sentenceFilm(story);const auds={};
+  const audOf=src=>{if(!(src in auds)){try{const a=new Audio(src);a.preload='auto';a.volume=1;auds[src]=a;}catch{auds[src]=null;}}return auds[src];};
   for(let i=0;i<sents.length;i++){
    if(!alive)return false;
    ask(`Écoute bien (${i+1} sur ${sents.length}).`);
    body.innerHTML=`<div class="mf-listen"><span class="mf-clap" aria-hidden="true">🎬</span><p class="mf-sentence">${esc(sents[i])}</p><div class="mf-think" data-mf-think hidden><i></i><span>Ferme les yeux et imagine la scène…</span></div><button type="button" class="fw-small" data-mf-skip hidden>Suivant ➡</button></div>`;
-   let played=false;if(aud)played=await segment(aud,film.cuts[i],film.ends[i]);if(!played)await say(sents[i]);if(!alive)return false;
+   let played=false;const f=sf[i];const aud=f&&f.end?audOf(f.src):null;curAudio=aud;if(aud)played=await segment(aud,f.cut,f.end);if(!played)await say(sents[i]);if(!alive)return false;
    const think=body.querySelector('[data-mf-think]'),sk=body.querySelector('[data-mf-skip]');think.hidden=false;sk.hidden=false;ask('Imagine : qui ? où ? que fait-il ?');
    await new Promise(res=>{skip=res;timers.push(setTimeout(res,THINK_MS));});skip=null;
   }
@@ -155,12 +167,12 @@ export function mountFilm(root,{record,save=()=>{},onPractice=()=>{},speak,stop=
  const orderGame=story=>new Promise(resolve=>{
   const n=story.sentences.length,order=shuffledOrder(n),sents=plainSentences(story);let next=0,first=0,miss=0,missedThis=false;
   ask('Remets ton film en ordre : touche les images dans l’ordre de l’histoire.');
-  const fr=story.film?.frames,pic=k=>fr?`<img src="${esc(fr[k])}" alt="" draggable="false">`:esc(story.sentences[k].scene);
-  body.innerHTML=`<div class="mf-strip" data-mf-strip>${story.sentences.map(()=>'<span class="mf-slot"></span>').join('')}</div><div class="mf-scenes${fr?' mf-photos':''}">${order.map(k=>`<button type="button" class="mf-scene" data-mf-scene="${k}" aria-label="Scène ${k+1}">${pic(k)}</button>`).join('')}</div>`;
+  const fr=sentenceFilm(story).map(x=>x.frame),pic=k=>fr.length&&fr[0]?`<img src="${esc(fr[k])}" alt="" draggable="false">`:esc(story.sentences[k].scene);
+  body.innerHTML=`<div class="mf-strip" data-mf-strip>${story.sentences.map(()=>'<span class="mf-slot"></span>').join('')}</div><div class="mf-scenes${fr.length&&fr[0]?' mf-photos':''}">${order.map(k=>`<button type="button" class="mf-scene" data-mf-scene="${k}" aria-label="Scène ${k+1}">${pic(k)}</button>`).join('')}</div>`;
   const slots=[...body.querySelectorAll('.mf-slot')];
   body.querySelectorAll('[data-mf-scene]').forEach(b=>b.addEventListener('click',async()=>{
    if(!alive||b.disabled)return;const k=Number(b.dataset.mfScene);
-   if(k===next){b.disabled=true;b.classList.add('used');if(fr)slots[next].innerHTML=`<img src="${esc(fr[k])}" alt="">`;else slots[next].textContent=story.sentences[k].scene;slots[next].classList.add('on');if(!missedThis)first++;missedThis=false;
+   if(k===next){b.disabled=true;b.classList.add('used');if(fr.length&&fr[0])slots[next].innerHTML=`<img src="${esc(fr[k])}" alt="">`;else slots[next].textContent=story.sentences[k].scene;slots[next].classList.add('on');if(!missedThis)first++;missedThis=false;
     const text=sents[k];next++;
     if(next>=n){ask('Ton film est en ordre !');await say(text);await wait(400);resolve({first,total:n});}else{ask('Bravo ! Et après ?');say(text);}}
    else{miss++;missedThis=true;b.classList.add('bad');timers.push(setTimeout(()=>b.classList.remove('bad'),450));
@@ -206,14 +218,14 @@ export function mountFilm(root,{record,save=()=>{},onPractice=()=>{},speak,stop=
  function cartoon(story){
   const plan=cartoonPlan(story);if(!plan)return;stop();stopTick();
   ask('Regarde le dessin animé et écoute l’histoire.');
-  body.innerHTML=`<div class="mf-cartoon"><video class="mf-video" playsinline preload="auto" src="${esc(plan.src)}" aria-label="Dessin animé : ${esc(story.title)}"></video><div class="mf-bubble"><p class="mf-cap" data-mf-cap aria-live="polite"></p></div><div class="fq-actions" data-mf-vbtns hidden><button type="button" class="fw-next" data-mf-cartoon="${story.id}">🔁 Revoir</button><button type="button" class="fw-next" data-mf-menu>🎬 Une autre histoire</button><button type="button" class="fw-home" data-mf-home>🏠 Retour</button></div></div>`;
+  body.innerHTML=`<div class="mf-cartoon"><video class="mf-video" playsinline preload="auto" src="${esc(plan.parts[0].src)}" aria-label="Dessin animé : ${esc(story.title)}"></video><div class="mf-bubble"><p class="mf-cap" data-mf-cap aria-live="polite"></p></div><div class="fq-actions" data-mf-vbtns hidden><button type="button" class="fw-next" data-mf-cartoon="${story.id}">🔁 Revoir</button><button type="button" class="fw-next" data-mf-menu>🎬 Une autre histoire</button><button type="button" class="fw-home" data-mf-home>🏠 Retour</button></div></div>`;
   const v=body.querySelector('video'),cap=body.querySelector('[data-mf-cap]'),btns=body.querySelector('[data-mf-vbtns]');
-  let finished=false;
+  let finished=false,pi=0;
   const showEnd=()=>{if(finished)return;finished=true;stopTick();btns.hidden=false;cap.parentElement.hidden=true;ask('Voilà ! Est-ce que ça ressemblait à ton film dans ta tête ?');
    const pr=practiceOf(story);if(pr.length){const box2=document.createElement('div');box2.className='mf-words';box2.innerHTML=`<h3>Les mots de l’histoire</h3><p>Touche un mot pour l’entendre. Le son souligné est celui à bien regarder.</p><div class="mf-wlist">${pr.map(x=>`<button type="button" class="mf-wsyl" data-mf-say="${esc(x.word)}">${x.syl.map((y,i)=>`<b class="s${i%2}">${sylHtml(y)}</b>`).join('')}</button>`).join('')}</div><button type="button" class="fw-next" data-mf-practice="${story.id}">✍️ Pratique ces mots</button>`;btns.before(box2);}};
-  const show=()=>{const t=v.currentTime;let k=-1;for(let i=0;i<plan.cuts.length;i++)if(t>=plan.cuts[i])k=i;const txt=k>=0&&t<plan.endAt?plan.lines[k]:'';if(cap.textContent!==txt)cap.textContent=txt;};
+  const show=()=>{const pt=plan.parts[pi],t=v.currentTime;let k=-1;for(let i=0;i<pt.cuts.length;i++)if(t>=pt.cuts[i])k=i;const txt=k>=0&&t<pt.endAt?pt.lines[k]:'';if(cap.textContent!==txt)cap.textContent=txt;};
   tick=setInterval(()=>{if(!alive){stopTick();return;}show();},100);
-  v.addEventListener('ended',showEnd);
+  v.addEventListener('ended',()=>{if(pi<plan.parts.length-1){pi++;v.src=plan.parts[pi].src;const nx=v.play();if(nx&&nx.catch)nx.catch(()=>{ask('Touche l’image pour continuer l’histoire.');v.controls=true;});}else showEnd();});
   v.addEventListener('error',()=>{stopTick();cap.textContent='';ask('Le dessin animé ne veut pas démarrer. Tu peux réessayer.');btns.hidden=false;});
   const go=v.play();if(go&&go.catch)go.catch(()=>{ask('Touche l’image pour démarrer le dessin animé.');v.controls=true;});
  }
