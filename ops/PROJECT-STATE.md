@@ -1,3 +1,12 @@
+# Cacatoès blanc et licorne magique : 16 phrases, 4 vidéos chacun (~1 minute) — 5 décembre 2026 (America/Toronto)
+
+Branche claude/histoires-six. Suite de la demande « 1 minute par histoire avec les sons à travailler ».
+Livré : cacatoès et licorne passent à 16 phrases / 4 vidéos Canva, images par phrase, mots de pratique ciblés (grai|ne, a|beille, bour|don|ne, ruis|seau, gre|nouille, trem|pe, bril|lan|te, cof|fre, etc.). Personnages gardés par images de référence tirées des parties 1-2.
+Preuves : test d'unité (7 réussis); essai Chromium des 2 histoires, sous-titres synchronisés, 0 erreur JS. Déploiement à vérifier après fusion.
+Les 4 histoires d'animaux (grenouille, perroquet, cacatoès, licorne) ont maintenant ~1 minute; patinoire, cabane et chat aussi.
+En attente : 4 parties pour pique-nique, anniversaire, jardin, bibliothèque, bateau, orage; livre « Emma et la licorne »; essai sur l'appareil réel; voix Canva non vérifiée à l'oreille.
+Prochaine action : les 6 autres histoires par rafales de 3-4 vidéos.
+
 # Grenouille de Léa et perroquet farceur : 16 phrases, 4 vidéos chacun (~1 minute) — 5 décembre 2026 (America/Toronto)
 
 Branche claude/histoires-cinq. Suite de la demande « 1 minute par histoire avec les sons à travailler ».
