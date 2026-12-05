@@ -1,3 +1,11 @@
+# Patinoire, cabane à sucre et chat de Zoé : 16 phrases, 4 vidéos chacune (~1 minute) — 5 décembre 2026 (America/Toronto)
+
+Branche claude/histoires-quatre. Demande du parent : chaque histoire dure environ 1 minute avec les sons à travailler.
+Livré : patinoire, cabane à sucre et chat de Zoé ont maintenant 16 phrases / 4 vidéos Canva (~1 min), images par phrase, mots de pratique ciblés (frei|ner, re|cu|lant, ba|ril, ron|ron|ne, etc.).
+Preuves : tests d'unité et npm test réussis; essai Chromium des 3 histoires, parties enchaînées, texte synchronisé, 0 erreur JS. Déploiement à vérifier après fusion.
+En attente : parties 3 et 4 de grenouille, perroquet, cacatoès, licorne; 4 parties pour pique-nique, anniversaire, jardin, bibliothèque, bateau, orage (quota Canva par rafales de 3-4 vidéos); essai sur l'appareil réel; voix Canva non vérifiée à l'oreille.
+Prochaine action : lancer les parties restantes par petites rafales, puis le livre « Emma et la licorne ».
+
 # Patinoire (12 phrases), cabane à sucre et chat de Zoé (8 phrases) — 5 décembre 2026 (America/Toronto)
 
 Branche claude/histoires-suite2. Demande du parent : chaque histoire doit durer environ 1 minute (4 vidéos de 15 s) avec les sons à travailler.
