@@ -68,7 +68,7 @@ export const STORIES=Object.freeze([
   {t:'Tout le monde crie : bravo, Max !',scene:'🎉 👏'},
   {t:'Fatigué, il rentre dormir dans son lit.',scene:'😴 🛏️'}],
   ask:{qui:'Qui va patiner ?',ou:'Où va Max ?',quand:'Quand Max va-t-il patiner ?',quoi:'Qu’est-ce qui entre sur la glace en courant ?'}},
- {id:'cabane',title:'La cabane à sucre',emoji:'🍁',film:{parts:[{src:'icons/films/cabane.mp4',cuts:[0,3.6,6.5,8.9],ends:[3.4,6.3,8.7,11.7],endAt:12.2,frames:['icons/films/cabane-1.jpg','icons/films/cabane-2.jpg','icons/films/cabane-3.jpg','icons/films/cabane-4.jpg']},{src:'icons/films/cabane-b.mp4',cuts:[0,3.4,6.7,9.7],ends:[3.2,6.5,9.3,11.9],endAt:12.4,frames:['icons/films/cabane-5.jpg','icons/films/cabane-6.jpg','icons/films/cabane-7.jpg','icons/films/cabane-8.jpg']}]},practice:[['prin','temps'],['é','ra','ble'],['col','lants'],['ser','viet','tes'],['crê','pes'],['bien'],['chau','dron'],['ven','tre'],['tire'],['si','rop']],sentences:[
+ {id:'cabane',title:'La cabane à sucre',emoji:'🍁',film:{parts:[{src:'icons/films/cabane.mp4',cuts:[0,3.6,6.5,8.9],ends:[3.4,6.3,8.7,11.7],endAt:12.2,frames:['icons/films/cabane-1.jpg','icons/films/cabane-2.jpg','icons/films/cabane-3.jpg','icons/films/cabane-4.jpg']},{src:'icons/films/cabane-b.mp4',cuts:[0,3.4,6.7,9.7],ends:[3.2,6.5,9.3,11.9],endAt:12.4,frames:['icons/films/cabane-5.jpg','icons/films/cabane-6.jpg','icons/films/cabane-7.jpg','icons/films/cabane-8.jpg']},{src:'icons/films/cabane-c.mp4',cuts:[0,2.9,6.0,9.5],ends:[2.8,5.6,8.9,12.2],endAt:12.6,frames:['icons/films/cabane-9.jpg','icons/films/cabane-10.jpg','icons/films/cabane-11.jpg','icons/films/cabane-12.jpg']},{src:'icons/films/cabane-d.mp4',cuts:[0,3.0,5.6,8.7],ends:[3.0,5.1,8.3,11.9],endAt:12.3,frames:['icons/films/cabane-13.jpg','icons/films/cabane-14.jpg','icons/films/cabane-15.jpg','icons/films/cabane-16.jpg']}]},practice:[['prin','temps'],['é','ra','ble'],['col','lants'],['ser','viet','tes'],['crê','pes'],['chau','dron'],['si','rop'],['ba','ril'],['grim','pe'],['jour','née']],sentences:[
   {t:'[[Au printemps|quand]], [[Papi|qui]] emmène les enfants à [[la cabane|ou]].',scene:'🌱 👴 🏡'},
   {t:'Ils goûtent la [[tire d’érable|quoi]] sur la neige.',scene:'🍁 ❄️'},
   {t:'Les enfants ont les doigts tout collants.',scene:'🖐️ 🍯'},
@@ -76,7 +76,15 @@ export const STORIES=Object.freeze([
   {t:'Dans la cabane, un gros chaudron de sirop bout.',scene:'🍯 🔥'},
   {t:'Papi goûte une cuillère et dit : miam !',scene:'🥄 😋'},
   {t:'Les enfants mangent des crêpes bien chaudes.',scene:'🥞 😋'},
-  {t:'Ils rentrent chez eux le ventre plein.',scene:'🏠 😊'}],
+  {t:'Ils rentrent chez eux le ventre plein.',scene:'🏠 😊'},
+  {t:'Le lendemain, ils aident Papi avec les seaux.',scene:'🪣 🌳'},
+  {t:'Ils versent l’eau d’érable dans un grand baril.',scene:'💧 🛢️'},
+  {t:'Papi leur explique comment on fait le sirop.',scene:'👴 🍯'},
+  {t:'Les enfants écoutent bien, la bouche ouverte.',scene:'👂 😮'},
+  {t:'Un petit écureuil grimpe sur le toit.',scene:'🐿️ 🏠'},
+  {t:'Il vole une noix sur la table.',scene:'🥜 🐿️'},
+  {t:'Les enfants rient et courent après lui.',scene:'🏃 😄'},
+  {t:'Papi dit : quelle belle journée, mes amis !',scene:'👴 ☀️'}],
   ask:{qui:'Qui emmène les enfants ?',ou:'Où vont-ils ?',quand:'Quand a lieu la sortie ?',quoi:'Qu’est-ce qu’ils goûtent sur la neige ?'}},
  {id:'chat',title:'Le chat de Zoé',emoji:'🐱',film:{parts:[{src:'icons/films/chat.mp4',cuts:[0,3.4,6.6,12.3],ends:[3.3,6.1,10.1,14.7],endAt:14.9,frames:['icons/films/chat-1.jpg','icons/films/chat-2.jpg','icons/films/chat-3.jpg','icons/films/chat-4.jpg']},{src:'icons/films/chat-b.mp4',cuts:[0,3.4,6.0,9.0],ends:[2.7,5.6,8.2,11.4],endAt:12.0,frames:['icons/films/chat-5.jpg','icons/films/chat-6.jpg','icons/films/chat-7.jpg','icons/films/chat-8.jpg']}]},practice:[['par','tout'],['en','dor','mi'],['ré','veille'],['bras'],['sou','rit'],['por','te'],['cui','si','ne'],['pa','nier'],['lin','ge'],['ron','ron','ne']],sentences:[
   {t:'[[Ce soir|quand]], [[Zoé|qui]] cherche son chat partout dans la maison.',scene:'🌙 👧 🔍'},
