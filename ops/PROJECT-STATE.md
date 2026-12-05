@@ -1,3 +1,11 @@
+# Dessin animé : on garde la voix de Canva dans la vidéo — 5 décembre 2026 (America/Toronto)
+
+Branche claude/dessin-anime-voix-canva. Décision du parent : garder la voix de Canva dans la vidéo (le son est garanti, indépendant de l'appareil).
+Livré : icons/films/grenouille.mp4 remplacée par la version avec voix et musique (1,1 Mo); la narratrice de l'app ne lit plus pendant la vidéo; le texte de la bulle suit la voix (changements à 3,3 s, 6,2 s, 9,4 s, mesurés par transcription locale de la voix); boutons musique/écouter retirés; l'écran de fin (mots, syllabes, pratique) est inchangé et garde la voix de l'app pour les mots.
+Preuves : transcription de la voix (mots exacts des 4 phrases, bonnes scènes); essai Chromium (vidéo VP9 de remplacement) : son actif, texte aux bons moments, l'app ne parle pas pendant la vidéo, 0 erreur JS; test d'unité mis à jour.
+Limites : la voix de Canva est une voix générée dont l'accent québécois n'est pas garanti et qu'on ne peut pas ajuster; la voix des autres écrans reste celle de l'app; iPad/Safari non testés (son de la vidéo après un toucher).
+En attente : écoute par le parent (accent, ton); essai sur iPad.
+
 # Dessin animé : la voix de l'app passe en priorité — 5 décembre 2026 (America/Toronto)
 
 Branche claude/dessin-anime-voix. Demande du parent : la voix orale doit s'entendre, pas seulement le texte.

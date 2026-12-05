@@ -27,7 +27,7 @@ test('dessin animé : une scène par phrase, vidéo présente et légère, sylla
  const {cartoonPlan,practiceOf}=await import('../../src/mental-film.js');const {statSync}=await import('node:fs');
  const s=STORIES.find(x=>x.film);assert.ok(s,'une histoire a un dessin animé');
  const plan=cartoonPlan(s);assert.equal(plan.cuts.length,s.sentences.length);assert.equal(plan.lines.length,plan.cuts.length);
- assert.ok(plan.cuts.every((t,i)=>i===0?t===0:t>plan.cuts[i-1]),'scènes en ordre');
+ assert.ok(plan.cuts.every((t,i)=>i===0?t===0:t>plan.cuts[i-1]),'scènes en ordre');assert.ok(plan.endAt>plan.cuts.at(-1)&&plan.endAt<=15);
  const size=statSync(new URL('../../'+plan.src,import.meta.url)).size;assert.ok(size>100000&&size<3e6,'vidéo allégée : '+size);
  const pr=practiceOf(s);assert.ok(pr.length>=5);const text=plan.lines.join(' ').toLowerCase();
  for(const {word,syl} of pr){assert.equal(syl.join(''),word);assert.ok(text.includes(word),word+' vient de l’histoire');}
