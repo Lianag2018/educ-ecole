@@ -208,7 +208,7 @@ export const STORIES=Object.freeze([
   {t:'Maman est fière de sa grande lectrice.',scene:'👏 😊'},
   {t:'Bonne nuit, petite Lila.',scene:'🌙 😴'}],
   ask:{qui:'Qui va à la bibliothèque ?',ou:'Où va Lila ?',quand:'Quand Lila y va-t-elle ?',quoi:'Combien de livres Lila emprunte-t-elle ?'}},
- {id:'bateau',title:'Le petit bateau de Tom',emoji:'⛵',film:{parts:[{src:'icons/films/bateau.mp4',cuts:[0,3.0,5.9,11.5],ends:[3.1,5.6,8.4,14.7],endAt:15.0,frames:['icons/films/bateau-1.jpg','icons/films/bateau-2.jpg','icons/films/bateau-3.jpg','icons/films/bateau-4.jpg']},{src:'icons/films/bateau-b.mp4',cuts:[0,2.9,6.2,9.6],ends:[2.7,4.8,8.9,12.0],endAt:12.4,frames:['icons/films/bateau-5.jpg','icons/films/bateau-6.jpg','icons/films/bateau-7.jpg','icons/films/bateau-8.jpg']}]},practice:[['au','to','col','lants'],['car','ton'],['fa','bri','que'],['boî','te'],['fier']],sentences:[
+ {id:'bateau',title:'Le petit bateau de Tom',emoji:'⛵',film:{parts:[{src:'icons/films/bateau.mp4',cuts:[0,3.0,5.9,11.5],ends:[3.1,5.6,8.4,14.7],endAt:15.0,frames:['icons/films/bateau-1.jpg','icons/films/bateau-2.jpg','icons/films/bateau-3.jpg','icons/films/bateau-4.jpg']},{src:'icons/films/bateau-b.mp4',cuts:[0,2.9,6.2,9.6],ends:[2.7,4.8,8.9,12.0],endAt:12.4,frames:['icons/films/bateau-5.jpg','icons/films/bateau-6.jpg','icons/films/bateau-7.jpg','icons/films/bateau-8.jpg']},{src:'icons/films/bateau-c.mp4',cuts:[0,2.9,6.2,10.0],ends:[2.4,5.5,8.4,13.2],endAt:13.6,frames:['icons/films/bateau-9.jpg','icons/films/bateau-10.jpg','icons/films/bateau-11.jpg','icons/films/bateau-12.jpg']}]},practice:[['au','to','col','lants'],['car','ton'],['fa','bri','que'],['boî','te'],['fier']],sentences:[
   {t:'[[Un matin d’été|quand]], [[Tom|qui]] fabrique un bateau.',scene:'☀️ 🧒 📦'},
   {t:'Il le fait avec une [[boîte de carton|quoi]].',scene:'📦 ✂️'},
   {t:'Il le décore avec des autocollants.',scene:'🌟 ⭐'},
@@ -216,13 +216,21 @@ export const STORIES=Object.freeze([
   {t:'Tom court jusqu’à la [[rivière|ou]] avec son bateau.',scene:'🏃 🌊'},
   {t:'Il le pose doucement sur l’eau.',scene:'💧 ⛵'},
   {t:'Le petit bateau flotte et se balance.',scene:'⛵ 🌊'},
-  {t:'Le courant l’emporte tout doucement.',scene:'💨 ⛵'}],
+  {t:'Le courant l’emporte tout doucement.',scene:'💨 ⛵'},
+  {t:'Tom suit son bateau le long de la rive.',scene:'🚶 ⛵'},
+  {t:'Un canard nage à côté du bateau.',scene:'🦆 ⛵'},
+  {t:'Une libellule se pose sur la voile.',scene:'🪰 ⛵'},
+  {t:'Le bateau passe sous un petit pont.',scene:'🌉 ⛵'}],
   ask:{qui:'Qui fabrique un bateau ?',ou:'Où Tom pose-t-il son bateau ?',quand:'Quand Tom fabrique-t-il son bateau ?',quoi:'Avec quoi Tom fait-il son bateau ?'}},
- {id:'orage',title:'L’orage',emoji:'⛈️',film:{parts:[{src:'icons/films/orage.mp4',cuts:[0,2.8,6.2,10.5],ends:[3.0,5.3,9.6,13.8],endAt:14.2,frames:['icons/films/orage-1.jpg','icons/films/orage-2.jpg','icons/films/orage-3.jpg','icons/films/orage-4.jpg']}]},practice:[['o','ra','ge'],['cou','ver','tu','re'],['vil','la','ge'],['é','cla','te'],['mieux']],sentences:[
+ {id:'orage',title:'L’orage',emoji:'⛈️',film:{parts:[{src:'icons/films/orage.mp4',cuts:[0,2.8,6.2,10.5],ends:[3.0,5.3,9.6,13.8],endAt:14.2,frames:['icons/films/orage-1.jpg','icons/films/orage-2.jpg','icons/films/orage-3.jpg','icons/films/orage-4.jpg']},{src:'icons/films/orage-b.mp4',cuts:[0,2.8,6.0,11.0],ends:[2.5,5.9,9.1,14.4],endAt:14.8,frames:['icons/films/orage-5.jpg','icons/films/orage-6.jpg','icons/films/orage-7.jpg','icons/films/orage-8.jpg']}]},practice:[['o','ra','ge'],['cou','ver','tu','re'],['vil','la','ge'],['é','cla','te'],['mieux']],sentences:[
   {t:'[[Cette nuit|quand]], un gros orage éclate au-dessus du [[village|ou]].',scene:'🌙 ⛈️'},
   {t:'[[Chloé|qui]] se cache sous sa couverture.',scene:'🛏️ 👧'},
   {t:'Son chien [[Rex|quoi]] vient se coucher sur ses pieds.',scene:'🐕 🦶'},
-  {t:'Elle se sent déjà mieux.',scene:'😊 🐕'}],
+  {t:'Elle se sent déjà mieux.',scene:'😊 🐕'},
+  {t:'Un éclair illumine la chambre.',scene:'⚡ 🛏️'},
+  {t:'Chloé compte lentement : un, deux, trois.',scene:'🔢 👧'},
+  {t:'Le tonnerre gronde au loin.',scene:'🌩️ 🏔️'},
+  {t:'Rex lui lèche la main.',scene:'🐕 🤚'}],
   ask:{qui:'Qui se cache sous sa couverture ?',ou:'Où éclate l’orage ?',quand:'Quand éclate l’orage ?',quoi:'Comment s’appelle le chien ?'}}
 ]);
 // Sons à surveiller (décodage) : sons complexes, doubles consonnes, syllabes inversées. Renvoie [début, fin[ dans la syllabe, ou null.
