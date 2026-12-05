@@ -30,11 +30,15 @@ export const STORIES=Object.freeze([
   {t:'Il crie bien fort : bonjour !',scene:'📣 🦜'},
   {t:'Le chien aboie et Rémi rit encore.',scene:'🐶 😆'}],
   ask:{qui:'Qui ouvre la cage ?',ou:'Où est la cage ?',quand:'Quand Rémi ouvre-t-il la cage ?',quoi:'Qu’est-ce que le perroquet dit ?'}},
- {id:'cacatoes',title:'Le cacatoès blanc',emoji:'🦜',film:{src:'icons/films/cacatoes.mp4',cuts:[0,3.2,6.1,8.9],ends:[2.9,6.0,8.7,12.0],endAt:12.2,frames:['icons/films/cacatoes-1.jpg','icons/films/cacatoes-2.jpg','icons/films/cacatoes-3.jpg','icons/films/cacatoes-4.jpg']},practice:[['crê','te'],['dres','se'],['bran','che'],['ap','plau','dit'],['jar','din'],['bel','le'],['sur'],['ca','ca','toès']],sentences:[
+ {id:'cacatoes',title:'Le cacatoès blanc',emoji:'🦜',film:{parts:[{src:'icons/films/cacatoes.mp4',cuts:[0,3.2,6.1,8.9],ends:[2.9,6.0,8.7,12.0],endAt:12.2,frames:['icons/films/cacatoes-1.jpg','icons/films/cacatoes-2.jpg','icons/films/cacatoes-3.jpg','icons/films/cacatoes-4.jpg']},{src:'icons/films/cacatoes-b.mp4',cuts:[0,3.1,6.0,9.3],ends:[2.9,6.0,9.4,11.7],endAt:12.2,frames:['icons/films/cacatoes-5.jpg','icons/films/cacatoes-6.jpg','icons/films/cacatoes-7.jpg','icons/films/cacatoes-8.jpg']}]},practice:[['crê','te'],['dres','se'],['bran','che'],['ap','plau','dit'],['jar','din'],['bel','le'],['sur'],['ca','ca','toès'],['chien'],['vient']],sentences:[
   {t:'[[Samedi|quand]], [[Nina|qui]] voit un cacatoès dans [[le jardin|ou]].',scene:'📅 👧 🌳'},
   {t:'Sa belle crête jaune se dresse comme une couronne.',scene:'🟡 👑'},
   {t:'L’oiseau danse sur une [[branche|quoi]] en chantant.',scene:'💃 🌿'},
-  {t:'Nina applaudit et lui lance une noix.',scene:'👏 🥜'}],
+  {t:'Nina applaudit et lui lance une noix.',scene:'👏 🥜'},
+  {t:'Un petit chien entre dans le jardin.',scene:'🐶 🌳'},
+  {t:'Le cacatoès s’envole sur le toit.',scene:'🦜 🏠'},
+  {t:'Nina l’appelle : viens, mon beau cacatoès !',scene:'👧 🖐️'},
+  {t:'Il revient se poser sur sa main.',scene:'🦜 ✋'}],
   ask:{qui:'Qui voit le cacatoès ?',ou:'Où est le cacatoès ?',quand:'Quand Nina voit-elle le cacatoès ?',quoi:'Sur quoi l’oiseau danse-t-il ?'}},
  {id:'licorne',title:'La licorne magique',emoji:'🦄',film:{parts:[{src:'icons/films/licorne.mp4',cuts:[0,3.5,6.3,9.5],ends:[3.3,6.0,8.8,11.9],endAt:12.3,frames:['icons/films/licorne-1.jpg','icons/films/licorne-2.jpg','icons/films/licorne-3.jpg','icons/films/licorne-4.jpg']},{src:'icons/films/licorne-b.mp4',cuts:[0,3.1,6.0,9.2],ends:[2.9,5.9,8.7,11.7],endAt:12.2,frames:['icons/films/licorne-5.jpg','icons/films/licorne-6.jpg','icons/films/licorne-7.jpg','icons/films/licorne-8.jpg']}]},practice:[['de','vient'],['bien'],['sa','pin'],['pleu','re'],['bril','le'],['fleur'],['trou','ve'],['grand'],['cor','ne'],['blan','che']],sentences:[
   {t:'[[Ce soir|quand]], [[Emma|qui]] trouve une licorne blanche dans [[la forêt|ou]].',scene:'🌙 👧 🌲'},
