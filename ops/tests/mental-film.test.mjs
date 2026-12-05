@@ -33,3 +33,11 @@ test('dessin animé : une scène par phrase, vidéo présente et légère, sylla
  for(const {word,syl} of pr){assert.equal(syl.join(''),word);assert.ok(text.includes(word),word+' vient de l’histoire');}
  assert.equal(cartoonPlan(STORIES.find(x=>!x.film)),null);
 });
+test('histoire avec dessin animé : une vraie image légère par phrase et des fins de phrases cohérentes pour la voix',async()=>{
+ const {statSync}=await import('node:fs');
+ for(const s of STORIES.filter(x=>x.film)){
+  const f=s.film;assert.equal(f.frames.length,s.sentences.length,s.id);assert.equal(f.ends.length,s.sentences.length);
+  f.ends.forEach((e,i)=>{assert.ok(e>f.cuts[i],'fin après début');if(i)assert.ok(e<=f.cuts[i]+3.5&&f.cuts[i]>=f.ends[i-1]-0.5,'phrases sans chevauchement');});
+  for(const u of f.frames){const z=statSync(new URL('../../'+u,import.meta.url)).size;assert.ok(z>5000&&z<120000,u+' '+z);}
+ }
+});

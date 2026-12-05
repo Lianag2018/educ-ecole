@@ -1,3 +1,10 @@
+# Histoire de la grenouille : vraies images et voix de Canva à l'écoute — 5 décembre 2026 (America/Toronto)
+
+Branche claude/film-images-voix. Retour du parent : les images (emojis) du jeu d'ordre ne sont pas représentatives ni belles; le narrateur de l'étape « Écoute bien » n'est pas bon.
+Livré : (a) jeu « remets ton film en ordre » de la grenouille avec 4 vraies images du dessin animé (icons/films/grenouille-1..4.jpg, environ 30 Ko chacune) au lieu des emojis; les autres histoires gardent les emojis tant qu'elles n'ont pas leurs images; (b) étape « Écoute bien » de la grenouille : la voix de Canva (extraite du fichier du dessin animé, phrase par phrase, sans montrer les images) remplace la voix de l'appareil; repli automatique sur la voix de l'app si le son est bloqué.
+Preuves : test d'unité (images, fins de phrases); essai Chromium : 4 phrases jouées par le son de Canva, 0 phrase lue par la voix de l'app pendant l'écoute, 4 images chargées, 0 erreur JS.
+En attente : essai sur l'appareil réel. « On n'est pas à jour » (message du parent) : non vérifié — si l'écran ne montre pas les images, c'est probablement une copie en cache de l'app; recharger la page. Les autres étapes (questions, bravo) gardent la voix de l'appareil.
+
 # Dessin animé : son de la vidéo remonté — 5 décembre 2026 (America/Toronto)
 
 Branche claude/dessin-anime-son. Constat du parent : la voix ne s'entend pas dans les vidéos.
