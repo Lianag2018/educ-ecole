@@ -226,7 +226,7 @@ export const STORIES=Object.freeze([
   {t:'Tom le récupère avec une branche.',scene:'🧒 🌿'},
   {t:'Il rentre chez lui : quelle belle aventure !',scene:'🏠 ⭐'}],
   ask:{qui:'Qui fabrique un bateau ?',ou:'Où Tom pose-t-il son bateau ?',quand:'Quand Tom fabrique-t-il son bateau ?',quoi:'Avec quoi Tom fait-il son bateau ?'}},
- {id:'orage',title:'L’orage',emoji:'⛈️',film:{parts:[{src:'icons/films/orage.mp4',cuts:[0,2.8,6.2,10.5],ends:[3.0,5.3,9.6,13.8],endAt:14.2,frames:['icons/films/orage-1.jpg','icons/films/orage-2.jpg','icons/films/orage-3.jpg','icons/films/orage-4.jpg']},{src:'icons/films/orage-b.mp4',cuts:[0,2.8,6.0,11.0],ends:[2.5,5.9,9.1,14.4],endAt:14.8,frames:['icons/films/orage-5.jpg','icons/films/orage-6.jpg','icons/films/orage-7.jpg','icons/films/orage-8.jpg']},{src:'icons/films/orage-c.mp4',cuts:[0,3.0,5.8,11.2],ends:[2.6,5.7,8.8,14.6],endAt:14.9,frames:['icons/films/orage-9.jpg','icons/films/orage-10.jpg','icons/films/orage-11.jpg','icons/films/orage-12.jpg']}]},practice:[['o','ra','ge'],['cou','ver','tu','re'],['vil','la','ge'],['é','cla','te'],['veil','leu','se'],['fe','nê','tre'],['ton','ner','re'],['ber','ceu','se'],['é','clair'],['mieux']],sentences:[
+ {id:'orage',title:'L’orage',emoji:'⛈️',film:{parts:[{src:'icons/films/orage.mp4',cuts:[0,2.8,6.2,10.5],ends:[3.0,5.3,9.6,13.8],endAt:14.2,frames:['icons/films/orage-1.jpg','icons/films/orage-2.jpg','icons/films/orage-3.jpg','icons/films/orage-4.jpg']},{src:'icons/films/orage-b.mp4',cuts:[0,2.8,6.0,11.0],ends:[2.5,5.9,9.1,14.4],endAt:14.8,frames:['icons/films/orage-5.jpg','icons/films/orage-6.jpg','icons/films/orage-7.jpg','icons/films/orage-8.jpg']},{src:'icons/films/orage-c.mp4',cuts:[0,3.0,5.8,11.2],ends:[2.6,5.7,8.8,14.6],endAt:14.9,frames:['icons/films/orage-9.jpg','icons/films/orage-10.jpg','icons/films/orage-11.jpg','icons/films/orage-12.jpg']},{src:'icons/films/orage-d.mp4',cuts:[0,3.0,5.9,10.0],ends:[2.6,5.5,9.0,12.8],endAt:13.2,frames:['icons/films/orage-13.jpg','icons/films/orage-14.jpg','icons/films/orage-15.jpg','icons/films/orage-16.jpg']}]},practice:[['o','ra','ge'],['cou','ver','tu','re'],['vil','la','ge'],['é','cla','te'],['veil','leu','se'],['fe','nê','tre'],['ton','ner','re'],['ber','ceu','se'],['é','clair'],['mieux']],sentences:[
   {t:'[[Cette nuit|quand]], un gros orage éclate au-dessus du [[village|ou]].',scene:'🌙 ⛈️'},
   {t:'[[Chloé|qui]] se cache sous sa couverture.',scene:'🛏️ 👧'},
   {t:'Son chien [[Rex|quoi]] vient se coucher sur ses pieds.',scene:'🐕 🦶'},
@@ -238,7 +238,11 @@ export const STORIES=Object.freeze([
   {t:'Chloé allume sa veilleuse.',scene:'🌙 💡'},
   {t:'Elle écoute la pluie sur la fenêtre.',scene:'🌧️ 🪟'},
   {t:'Rex ronfle tout doucement.',scene:'🐕 💤'},
-  {t:'Chloé sourit : la pluie est une berceuse.',scene:'😊 🎶'}],
+  {t:'Chloé sourit : la pluie est une berceuse.',scene:'😊 🎶'},
+  {t:'Petit à petit, la pluie se calme.',scene:'🌧️ 🌤️'},
+  {t:'Le tonnerre s’éloigne vers la montagne.',scene:'⛰️ ⛈️'},
+  {t:'Chloé ferme les yeux, bien au chaud.',scene:'😌 🛏️'},
+  {t:'Elle s’endort avec Rex à ses pieds.',scene:'😴 🐕'}],
   ask:{qui:'Qui se cache sous sa couverture ?',ou:'Où éclate l’orage ?',quand:'Quand éclate l’orage ?',quoi:'Comment s’appelle le chien ?'}}
 ]);
 // Sons à surveiller (décodage) : sons complexes, doubles consonnes, syllabes inversées. Renvoie [début, fin[ dans la syllabe, ou null.
