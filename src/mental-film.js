@@ -28,6 +28,12 @@ export const STORIES=Object.freeze([
   {t:'L’oiseau danse sur une [[branche|quoi]] en chantant.',scene:'💃 🌿'},
   {t:'Nina applaudit et lui lance une noix.',scene:'👏 🥜'}],
   ask:{qui:'Qui voit le cacatoès ?',ou:'Où est le cacatoès ?',quand:'Quand Nina voit-elle le cacatoès ?',quoi:'Sur quoi l’oiseau danse-t-il ?'}},
+ {id:'licorne',title:'La licorne magique',emoji:'🦄',film:{src:'icons/films/licorne.mp4',cuts:[0,3.5,6.3,9.5],ends:[3.3,6.0,8.8,11.9],endAt:12.3,frames:['icons/films/licorne-1.jpg','icons/films/licorne-2.jpg','icons/films/licorne-3.jpg','icons/films/licorne-4.jpg']},practice:[['li','cor','ne'],['fo','rêt'],['blan','che'],['cor','ne'],['bril','le'],['é','toi','le'],['ma','gi','que'],['do','rée']],sentences:[
+  {t:'[[Ce soir|quand]], [[Emma|qui]] trouve une licorne blanche dans [[la forêt|ou]].',scene:'🌙 👧 🌲'},
+  {t:'Sa corne brille comme une étoile magique.',scene:'🦄 ⭐'},
+  {t:'Elle touche une [[fleur|quoi]] qui devient dorée !',scene:'🌸 ✨'},
+  {t:'Emma sourit et lui fait un câlin.',scene:'😊 🤗'}],
+  ask:{qui:'Qui trouve la licorne ?',ou:'Où Emma trouve-t-elle la licorne ?',quand:'Quand Emma trouve-t-elle la licorne ?',quoi:'Qu’est-ce qui devient doré ?'}},
  {id:'patinoire',title:'Max à la patinoire',emoji:'⛸️',sentences:[
   {t:'[[Dimanche après-midi|quand]], [[Max|qui]] va à [[la patinoire|ou]] avec son frère.',scene:'☀️ 🧒 ⛸️'},
   {t:'Il met sa tuque rouge et ses grosses mitaines.',scene:'🧢 🧤'},
