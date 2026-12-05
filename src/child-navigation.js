@@ -58,7 +58,7 @@ const hubTile=(label,art,attrs)=>`<button class="hub-tile" ${attrs}><span class=
 export function childHome(p,day){
  const route=p.dailyAdventure,progress=route?.day===day&&route.profileId===p.id&&route.grade===gradeFor(p)?Math.min(3,route.index):0,s=weeklyTravel(p),older=advanced(p),who=p.id==='p1'?0:1;
  const read=older?[
-  hubTile('Mes mots','🦋','data-action="words"'),hubTile('Les histoires','🦄','data-scene="reading"'),hubTile('Sons et syllabes','📖','data-scene="syllables"'),hubTile('Dictée magique','✍️','data-action="dictation"'),hubTile('Atelier de lecture','🔡','data-action="reading-workshop"'),
+  hubTile('Mes mots','🦋','data-action="words"'),hubTile('Les histoires','🦄','data-scene="reading"'),hubTile('Sons et syllabes','📖','data-scene="syllables"'),hubTile('Dictée magique','✍️','data-action="dictation"'),hubTile('Atelier de lecture','🔡','data-action="reading-workshop"'),hubTile('Mon film dans ma tête','🎬','data-action="mental-film"'),
   hubTile('Mots fréquents','🧩','data-action="frequent-words"'),hubTile('Quiz des mots','📋','data-action="frequent-quiz"'),hubTile('Défi 3 secondes','⏱️','data-action="word-challenge"'),hubTile('Histoires de l’école','📚','data-action="private-stories"'),hubTile('Pourquoi ça s’écrit?','🔎','data-action="spelling-lab"'),hubTile('Mon carnet de trucs','🎁','data-action="trick-book"')
  ]:[
   hubTile('Les sons','🌸','data-action="rms-course"'),hubTile('Mes cartes de sons','🔤','data-action="sound-garden"'),hubTile('Les syllabes','🦋','data-scene="syllables"'),hubTile('Je lis','📖','data-scene="reading"'),

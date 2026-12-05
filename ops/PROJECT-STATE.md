@@ -1,3 +1,10 @@
+# Mon film dans ma tête : comprendre en imaginant — 5 décembre 2026 (America/Toronto)
+
+Branche claude/film-dans-ma-tete. Demande du parent : ajouter la stratégie « je me fais mon film dans ma tête » (compréhension de lecture).
+Livré : src/mental-film.js, tuile « 🎬 Mon film dans ma tête » dans le monde de Liana (et dans la roue). 10 petites histoires de 4 phrases, lues par la voix de la narratrice (le décodage ne bloque pas la compréhension). Parcours : (1) écouter phrase par phrase avec une pause « ferme les yeux et imagine » (bouton Suivant); (2) remettre le film en ordre avec des images; (3) surligner dans le texte QUI, OÙ, QUAND, QUOI (indice après une erreur); (4) invitation à raconter le film à un adulte. Réussite = 80 % du premier coup; +5 étoiles, 3 par jour au maximum; aucune note affichée, aucun diagnostic.
+Preuves : 4 tests (validité des 10 histoires, parseSentence, ordre jamais identique, réussite); essai Chromium complet (avec erreurs : pas d'étoile; sans erreur : 1 étoile, carte cochée; 0 erreur JS). Non testé : lecture avec la vraie voix en ligne, iPad/Safari.
+En attente : essai avec Liana; dire si les histoires sont trop faciles ou trop courtes.
+
 # Syllabes : au début, au milieu et à la fin des mots — 5 décembre 2026 (America/Toronto)
 
 Branche claude/syllabes-positions. Demande du parent : trouver des exemples où la syllabe est placée à différents endroits du mot (pas toujours au début) pour apprendre à la décoder.
