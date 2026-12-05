@@ -9,5 +9,13 @@ const MAP={
  premier:'🥇',première:'🥇',dire:'💬',donner:'🎁',fin:'🏁',vite:'🏃',
  rouge:'🔴',bleu:'🔵',bleue:'🔵',vert:'🟢',verte:'🟢',jaune:'🟡',noir:'⚫',noire:'⚫',blanc:'⚪',blanche:'⚪',brun:'🟤',brune:'🟤'
 };
+// Mots concrets des leçons de syllabes (atelier de lecture) : l'image sert à comprendre le mot trouvé.
+Object.assign(MAP,{
+ crabe:'🦀',crayon:'🖍️',cravate:'👔',plage:'🏖️',plante:'🪴',planète:'🪐',drapeau:'🚩',dragon:'🐉',train:'🚆',tracteur:'🚜',trompette:'🎺',tricot:'🧶',triangle:'🔺',
+ glace:'🧊',glaçon:'🧊',cloche:'🔔',clown:'🤡',crocodile:'🐊',croissant:'🥐',brocoli:'🥦',flamme:'🔥',flocon:'❄️',fraise:'🍓',frites:'🍟',fromage:'🧀',froid:'🥶',
+ globe:'🌍',grenouille:'🐸',citrouille:'🎃',abeille:'🐝',bouteille:'🍾',oreille:'👂',avion:'✈️',camion:'🚚',lion:'🦁',champion:'🏆',pain:'🍞',peinture:'🎨',
+ bus:'🚌',escargot:'🐌',serpent:'🐍',mer:'🌊',sel:'🧂',bol:'🥣',fil:'🧵',pile:'🔋',ville:'🏙️',arbre:'🌳',carte:'🗺️',castor:'🦫',os:'🦴',bulle:'🫧',valise:'🧳',
+ salade:'🥗',clavier:'⌨️',bloc:'🧱',lien:'🔗',blond:'👱',nouille:'🍜',poubelle:'🗑️',escalier:'🪜',musicien:'🎵'
+});
 export const WORD_PICTURES=Object.freeze(MAP);
 export const wordPicture=w=>MAP[String(w||'').normalize('NFC').toLowerCase()]||'';

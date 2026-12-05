@@ -29,10 +29,11 @@ test('les mots ratés ne dépassent pas la moitié du quiz : le quiz reste vari�
  const rec=newRecord();for(const w of words.slice(0,8))recordAnswer(rec,w,false,'2026-12-01');
  const q=pickQuiz(words,rec,6,()=>0.3);assert.ok(q.filter(w=>needsReview(rec.words[w])).length<=3,'au plus 3 mots ratés sur 6');
 });
-test('images : seulement des mots concrets, jamais pour les petits mots, et pas d’invention',()=>{
+test('images : seulement des mots concrets, jamais pour les petits mots, et pas d’invention',async()=>{
  assert.equal(wordPicture('chat'),'🐱');assert.equal(wordPicture('Pomme'),'🍎');assert.equal(wordPicture('de'),'');assert.equal(wordPicture('pour'),'');assert.equal(wordPicture(''),'');
- const all=new Set([...nadonWords,...giassonWords]);
- for(const [w,e] of Object.entries(WORD_PICTURES)){assert.ok(all.has(w),w+' doit être un mot fréquent');assert.ok(e.length>0);}
+ const {allBankWords}=await import('../../src/syllable-words.js');
+ const all=new Set([...nadonWords,...giassonWords,...allBankWords()]);
+ for(const [w,e] of Object.entries(WORD_PICTURES)){assert.ok(all.has(w),w+' doit être un mot fréquent ou un mot des leçons de syllabes');assert.ok(e.length>0);}
  for(const small of ['à','au','de','du','le','la','les','un','une','je','tu','il','elle','pour','avec','dans','sur','que','qui'])assert.equal(wordPicture(small),'',small);
  const young=frequentListFor(false);assert.ok(young.filter(w=>wordPicture(w)).length>=50,'une bonne part des mots de Mely-Ann ont une image');
 });
