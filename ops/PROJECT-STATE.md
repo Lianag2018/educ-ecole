@@ -1,3 +1,12 @@
+# Patinoire (12 phrases), cabane à sucre et chat de Zoé (8 phrases) — 5 décembre 2026 (America/Toronto)
+
+Branche claude/histoires-suite2. Demande du parent : chaque histoire doit durer environ 1 minute (4 vidéos de 15 s) avec les sons à travailler.
+Livré : patinoire 12 phrases / 3 vidéos (~45 s); cabane à sucre et chat de Zoé 8 phrases / 2 vidéos (~30 s); images par phrase, mots de pratique ciblés (frei|ner, re|cu|lant, glis|se, fou|lard, crê|pes, chau|dron, ré|veille, etc.). Limite des tests relevée à 16 phrases.
+Preuves : test d'unité (7 réussis); essai Chromium des 3 histoires, parties enchaînées, texte synchronisé, 0 erreur JS.
+BLOCAGE EXACT : Canva a refusé la génération suivante (quota_exceeded : « usage IA temporairement en pause »). Reste à produire pour atteindre 1 minute : partie 4 de la patinoire, parties 3 et 4 de cabane/chat/grenouille/perroquet/cacatoès/licorne, 4 parties pour pique-nique, anniversaire, jardin, bibliothèque, bateau, orage (environ 38 vidéos). Textes de parties 3-4 de cabane et chat déjà rédigés dans la conversation, non publiés.
+En attente : reprise du quota Canva (ou autre plan); essai sur l'appareil réel; voix Canva non vérifiée à l'oreille (« sirop » transcrit « cireau », probablement la prononciation québécoise).
+Prochaine action : relancer les vidéos quand le quota revient; sinon décider avec le parent (30 s au lieu de 60 s, ou autre moyen).
+
 # Patinoire, cabane à sucre et chat de Zoé : dessin animé partie 1 — 5 décembre 2026 (America/Toronto)
 
 Branche claude/histoires-neuf. Suite de « finalise les autres » : 3 des 9 histoires ont maintenant une première vidéo Canva (15 s, 4 phrases) avec images par phrase et mots de pratique ciblés; la partie 2 (4 phrases de plus, mêmes personnages via images de référence) est lancée après publication des images.
