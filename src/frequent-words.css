@@ -122,3 +122,8 @@ body .fw .mf-wsyl{display:inline-flex;gap:3px;padding:8px 14px;border-radius:18p
 .mf-vid{padding:8px 10px;border-radius:16px;border:3px solid #3a2a6b;background:#ffe27a;color:#2d1f57;font:800 15px "Trebuchet MS",Arial,sans-serif;box-shadow:0 4px 0 #3a2a6b;cursor:pointer}
 
 .mf-wsyl u.tgt{text-decoration:none;border-bottom:5px solid #ffb703;background:#fff3c4;border-radius:6px;padding:0 2px}
+/* Grille « Mon film » : cases de même hauteur, bouton Dessin animé toujours aligné en bas de sa case. */
+.mf-grid{align-items:stretch}
+.mf-cell{height:100%}
+.mf-cell .mf-card{flex:1 1 auto;justify-content:center}
+.mf-vid{flex:0 0 auto}
