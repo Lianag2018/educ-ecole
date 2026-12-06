@@ -83,3 +83,8 @@ test('version « je » : 16 phrases à la première personne par histoire, même
   const avg=text.split(/\s+/).length/s.sentences.length;assert.ok(avg>=15,s0.id+' : phrases assez longues ('+avg.toFixed(1)+')');
  }
 });
+
+test('refrains en vidéo : le fichier existe et reste léger',async()=>{
+ const {JE}=await import('../../src/mental-film-je.js');const {statSync}=await import('node:fs');
+ for(const [id,j] of Object.entries(JE))if(j.refVideo){const z=statSync(new URL('../../'+j.refVideo,import.meta.url)).size;assert.ok(z>100000&&z<3e6,id+' '+z);}
+});
