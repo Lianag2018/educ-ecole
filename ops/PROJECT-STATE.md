@@ -1,3 +1,9 @@
+# Grille « Mon film dans ma tête » alignée et en ligne — 6 décembre 2026, 14 h UTC (America/Toronto)
+- Livré : PR #189, #190 et #191 (SHA 2d1812b) déployées (statut Vercel « Deployment has completed »). Preuves sur le site en ligne : les 13 fichiers `icons/films/*.mp4` répondent 200 (pique-nique et orage inclus), le CSS aligné est servi, et le menu du film mesuré en Chromium à 430 px montre 13 boutons « Dessin animé » alignés par rangée, 0 erreur JS.
+- Non testé : iPhone/iPad/Safari réels.
+- Vidéos des sons (e, è, ch, n, p) : produites hors dépôt, pas encore intégrées à l'application; le p a été refait autour de « papa, papa, papa » (consigne du parent).
+- Prochaine action : finir le livre « Emma et la licorne » (images 6 à 10), puis sons restants quand le parent le demande.
+
 # Livre « Emma et la licorne » (3e année) et nouvelle consigne vidéo — 6 décembre 2026, 02 h UTC (America/Toronto)
 
 Branche claude/livre-emma. Livré dans le code : petit livre illustré de 10 pages pour Liana (tuile « Emma et la licorne » dans son accueil), texte à la 3e année, 10 mots à paire de lettres à décoder surlignée (falaise, printemps, flaque/flacon/flamme, surprise, mal, crayon, carotte/carré, bol, crabe/drôle/dromadaire, conflit, princesse, sur); toucher un mot le fait lire syllabe par syllabe puis en entier; bouton « Écouter la page »; page de fin avec les paires. Aucune note, aucun chrono, aucun diagnostic.
@@ -5,10 +11,12 @@ Preuves : tests d'unité du livre (4) et suite complète sans échec; essai Chro
 Consigne du parent (6 déc.) pour les vidéos Canva : le personnage parle lui-même à la première personne (mode « on-camera »), jamais une narratrice qui parle à sa place; les vidéos des sons (« Histoires des sons ») sont de 30 s (2 x 15 s), expressions du visage propres à chaque son, son tenu étiré et non répété, avec sous-titres et lettre à l'écran montés sur le son. Faits en dehors du dépôt pour l'instant : sons e, è, ch. Les 13 histoires « Mon film dans ma tête » restent en version narratrice (en ligne ou fusionnées) jusqu'à refonte complète.
 Constat : l'accent québécois de la voix Canva est confirmé à l'oreille par le parent (« parfait »); le « è » isolé est mal prononcé par la voix; il fonctionne écrit étiré dans un mot (« laiiit »).
 Blocage exact : Vercel « Deployment rate limited — retry in 24 hours » (limite de builds du plan) depuis la PR #189; les PR #189 et #190 sont fusionnées mais non déployées (vérifié le 6 déc. : le site sert encore l'ancien état). Canva refuse par moments les images et vidéos (pause du quota).
-En attente : images des pages 2 à 10; essai sur l'appareil réel (Safari/iPad jamais testé); refonte à la première personne des 13 histoires; vidéos des 18 autres sons; décision du parent sur le plan Vercel.
-Prochaine action : générer les images 2 à 10 quand Canva le permet, fusionner la PR, vérifier le déploiement (statut Vercel puis fichiers en ligne).
+En attente : images des pages 6 à 10 (pages 1 à 5 faites); essai sur l'appareil réel (Safari/iPad jamais testé); refonte à la première personne des 13 histoires; vidéos des 18 autres sons; décision du parent sur le plan Vercel.
+Prochaine action : générer les images 6 à 10 quand Canva le permet, fusionner la PR, vérifier le déploiement (statut Vercel puis fichiers en ligne).
+
 
 # Toutes les histoires à 16 phrases / 4 vidéos (~1 minute) — 5 décembre 2026, 21 h 35 UTC (America/Toronto)
+
 
 Branche claude/histoires-huit. Suite de la demande « 1 minute par histoire avec les sons à travailler ».
 Livré : pique-nique, anniversaire, jardin, bibliothèque, bateau et orage passent à 16 phrases / 4 vidéos Canva (bibliothèque : partie 2 refaite pour suivre l'histoire; bateau : partie 1 refaite, le dernier plan était muet). 10 mots de pratique par histoire (sons complexes, doubles consonnes, syllabes inversées). Images par phrase, sous-titres alignés sur la voix. Le test d'unité accepte maintenant qu'aucune histoire ne soit sans film.
