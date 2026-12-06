@@ -1,3 +1,10 @@
+# « Mon film dans ma tête » à la première personne, niveau relevé — 6 décembre 2026 (America/Toronto)
+- Demande du parent : augmenter la difficulté et faire parler le personnage (« je ») au lieu d'un narrateur.
+- Livré (branche claude/histoires-je) : `src/mental-film-je.js` — pour les 13 histoires, 16 phrases à la première personne sur les mêmes 16 scènes, phrases plus longues et vocabulaire plus riche, 10 mots de pratique plus difficiles (syllabes recomposées par test), un « mot nouveau » expliqué avant l'histoire, question « Dans cette histoire, qui est « je » ? » (substitution du pronom par le nom) puis où / quand / quoi à la première personne. Lecture par la voix de l'app (la voix Canva lit encore l'ancien texte, donc elle n'est pas jouée dans cette version).
+- Preuves : `node --test ops/tests/mental-film.test.mjs` 8 réussis (test « je » : 16 scènes identiques, « je » dans ≥ 14 phrases, étiquettes = questions, mots présents dans le texte); parcours complet de la grenouille en Chromium headless (mot nouveau, 16 phrases, ordre, 4 surlignages, fin), 0 erreur JS. Non testé sur iPad/Safari réel.
+- En attente : les dessins animés gardent la voix et les sous-titres du narrateur (vidéos Canva à refaire à la première personne, quota Canva en pause); images 7 à 10 du livre « Emma et la licorne » (images 1 à 6 faites, branche claude/livre-emma); intégration des vidéos de sons; essai sur appareil réel.
+- Prochaine action : fusionner, vérifier le déploiement (statut Vercel puis fichiers en ligne), puis finir les images du livre.
+
 # Grille « Mon film dans ma tête » alignée — 6 décembre 2026 (America/Toronto)
 - Constat (capture d'écran de l'utilisateur, version en ligne ancienne) : cases de hauteurs inégales, bouton « Dessin animé » à des hauteurs différentes, cases sans bouton.
 - Livré : CSS `.mf-grid/.mf-cell` (cases de même hauteur, bouton aligné en bas). Preuve : mesure Chromium headless (boutons alignés par rangée), `node ops/test.mjs` fail 0.
