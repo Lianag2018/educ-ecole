@@ -284,7 +284,7 @@ export const cartoonPlan=story=>{
  return {parts:plan,src:plan[0].src,cuts:plan[0].cuts,endAt:plan[0].endAt,lines};
 };
 // Version « je » : le personnage parle lui-même (mêmes 16 scènes). Le dessin animé garde sa voix de narratrice (sous-titres d’origine) en attendant de nouvelles vidéos.
-export const jeView=s=>{const j=JE[s.id];return j?{...s,sentences:s.sentences.map((x,i)=>({...x,t:j.s[i]})),ask:j.ask,practice:j.practice,mot:j.mot,ref:j.ref,sub:j.sub,je:true}:s;};
+export const jeView=s=>{const j=JE[s.id];return j?{...s,sentences:s.sentences.map((x,i)=>({...x,t:j.s[i]})),ask:j.ask,practice:j.practice,mot:j.mot,ref:j.ref,refVideo:j.refVideo,sub:j.sub,je:true}:s;};
 export const filmMarkup=()=>`<section class="fw fq mf" data-mf aria-label="Mon film dans ma tête"></section>`;
 export const filmDone=(rec,id)=>(rec?.done?.[id]?.best||0)>=FILM_PASS;
 export const newFilmRecord=()=>({done:{}});
@@ -320,9 +320,11 @@ export function mountFilm(root,{je=false,record,save=()=>{},onPractice=()=>{},sp
    await new Promise(res=>{skip=res;timers.push(setTimeout(res,THINK_MS));});skip=null;
    if(story.ref&&(i+1)%4===0&&alive){
     ask('Chante le refrain avec moi !');
-    body.innerHTML=`<div class="mf-ref"><span class="mf-note" aria-hidden="true">🎵</span><p>${esc(story.ref)}</p><button type="button" class="fw-small" data-mf-skip>Suivant ➡</button></div>`;
-    await say(story.ref);if(!alive)return false;
-    await new Promise(res=>{skip=res;});skip=null;
+    body.innerHTML=`<div class="mf-ref">${story.refVideo?`<video class="mf-refvid" playsinline preload="auto" src="${esc(story.refVideo)}" aria-label="Refrain chanté"></video>`:'<span class="mf-note" aria-hidden="true">🎵</span>'}<p>${esc(story.ref)}</p><button type="button" class="fw-small" data-mf-skip>Suivant ➡</button></div>`;
+    const rv=body.querySelector('video');
+    if(rv){curAudio=rv;let ok=true;const pl=rv.play();if(pl&&pl.catch)pl.catch(()=>{ok=false;rv.controls=true;});await new Promise(res=>{skip=res;rv.addEventListener('ended',res);rv.addEventListener('error',res);});try{rv.pause();}catch{}}
+    else{await say(story.ref);if(!alive)return false;await new Promise(res=>{skip=res;});}
+    skip=null;if(!alive)return false;
    }
   }
   return alive;

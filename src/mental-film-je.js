@@ -6,24 +6,24 @@
 export const JE=Object.freeze({
  grenouille: {
   s: [
-   "Je m’appelle [[Léa|qui]]. [[Samedi matin|quand]], je marche au bord de [[l’étang|ou]], le soleil me chauffe le visage et l’herbe est encore mouillée.",
-   "J’entends un petit bruit dans les roseaux : plic, ploc, plic ! Je m’arrête, je retiens mon souffle et j’écoute bien.",
-   "Soudain, une [[grenouille verte|quoi]] saute sur ma botte ! Je sursaute et je pousse un grand cri.",
-   "Je ris, parce que j’ai eu peur pour rien. Je la prends doucement dans mes mains et je la remets dans l’eau.",
-   "Le lendemain, je retourne près de l’étang pour la revoir. J’apporte une mouche en peluche pour lui faire un cadeau, juste au cas où.",
-   "Elle est toute mouillée, la coquine, et elle saute sur une grande feuille. On dirait qu’elle m’attendait !",
-   "Une abeille vient bourdonner autour de nous. Bzzz ! Elle a l’air de nous dire bonjour à toutes les deux.",
-   "Je souris et je rentre à la maison, la tête pleine d’idées. Ce soir, je vais raconter ça à ma famille.",
-   "Un matin, j’invente un jeu avec elle : je veux voir jusqu’où elle peut sauter sans se fatiguer.",
-   "Je lance un caillou dans l’eau : plouf ! Elle plonge en éclaboussant tout, et moi, je suis trempée de la tête aux pieds.",
-   "Une libellule bleue tourne au-dessus de l’eau. Ses ailes brillent comme du verre et elle ne fait aucun bruit.",
-   "Je suis contente : je n’ai plus peur du tout. J’ai un nouveau copain, et il a la peau toute verte !",
-   "Soudain, la pluie tombe sur l’étang. Les gouttes font des petits ronds sur l’eau, comme des yeux qui s’ouvrent.",
-   "Nous courons sous mon parapluie, elle dans ma main et moi sous le tissu rouge. Nous rions toutes les deux.",
-   "Le ciel devient bleu et un arc-en-ciel brille au-dessus de l’étang. Je n’en ai jamais vu d’aussi grand.",
-   "Je lui dis : à demain, petite grenouille ! Je suis sûre qu’elle m’a répondu avec son plus beau coassement."
+   "Je m’appelle [[Léa|qui]]. [[Samedi matin|quand]], je marche au bord de [[l’étang|ou]]. Il est tôt, il n’y a personne, et l’herbe est encore mouillée de rosée.",
+   "J’entends un bruit dans les roseaux : plic, ploc, plic. Je m’arrête, je retiens mon souffle et je tends l’oreille.",
+   "Soudain, une [[grenouille verte|quoi]] saute sur ma botte ! Je sursaute et je lâche un cri que tout l’étang a entendu.",
+   "Je rigole, parce que j’ai eu peur pour rien. Je la prends dans mes mains et je la remets dans l’eau, doucement, sans lui faire de mal.",
+   "Le lendemain, je retourne près de l’étang. Je me dis que ce serait cool de la revoir, juste pour voir.",
+   "Elle est là, toute mouillée, installée sur une feuille comme si elle m’attendait. Elle me regarde avec un air de superstar.",
+   "Une abeille passe en bourdonnant autour de nous. Bzzz ! On dirait qu’elle vient nous saluer, ou nous critiquer.",
+   "Je souris et je rentre à la maison, la tête pleine d’idées. J’ai déjà hâte de tout raconter à mes amies.",
+   "Un matin, j’invente un défi avec elle : voir jusqu’où elle peut sauter sans se fatiguer.",
+   "Je lance un caillou dans l’eau : plouf ! Elle plonge en éclaboussant tout, et je me retrouve trempée de la tête aux pieds.",
+   "Une libellule bleue glisse au-dessus de l’eau. Ses ailes brillent comme du verre, et elle ne fait aucun bruit.",
+   "Je suis contente : je n’ai plus peur du tout. J’ai un nouveau copain, même s’il est vert et qu’il ne parle pas.",
+   "Soudain, la pluie se met à tomber sur l’étang. Les gouttes dessinent des cercles sur l’eau, des centaines à la fois.",
+   "Nous courons sous mon parapluie, elle dans ma main et moi sous le tissu rouge. On rit toutes les deux, et on est trempées quand même.",
+   "Le ciel redevient bleu et un arc-en-ciel brille au-dessus de l’étang. Je reste là, sans bouger, à le regarder en entier.",
+   "Je lui dis : à demain, ma grenouille ! Je suis sûre qu’elle m’a répondu avec son plus beau coassement."
   ],
-  ref: "Ouille, ouille, ouille, ma grenouille est mouillée, saute, saute, saute dans l’étang doré !",
+  ref: "Ouille, ouille, ouille, ma grenouille est mouillée ! Je ris, elle plonge, c’est ma meilleure journée !",
   ask: {
    qui: "Dans cette histoire, qui est « je » ?",
    ou: "Où est-ce que je me promène ?",
@@ -31,7 +31,7 @@ export const JE=Object.freeze({
    quoi: "Qu’est-ce qui saute sur ma botte ?"
   },
   sub: {
-   ask: "Dans « Elle est toute mouillée, la coquine », qui est « elle » ?",
+   ask: "Dans « Elle est là, toute mouillée », qui est « elle » ?",
    rep: "la grenouille"
   },
   practice: [
@@ -53,7 +53,7 @@ export const JE=Object.freeze({
    [
     "bour",
     "don",
-    "ner"
+    "nant"
    ],
    [
     "pa",
@@ -85,7 +85,8 @@ export const JE=Object.freeze({
   mot: {
    mot: "éclaboussant",
    sens: "qui fait gicler l’eau partout"
-  }
+  },
+  refVideo: "icons/films/grenouille-refrain.mp4"
  },
  perroquet: {
   s: [
