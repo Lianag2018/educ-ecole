@@ -61,7 +61,7 @@ export function childHome(p,day){
   hubTile('Mes mots','🦋','data-action="words"'),hubTile('Les histoires','🦄','data-scene="reading"'),hubTile('Sons et syllabes','📖','data-scene="syllables"'),hubTile('Dictée magique','✍️','data-action="dictation"'),hubTile('Atelier de lecture','🔡','data-action="reading-workshop"'),hubTile('Mon film dans ma tête','🎬','data-action="mental-film"'),
   hubTile('Mots fréquents','🧩','data-action="frequent-words"'),hubTile('Quiz des mots','📋','data-action="frequent-quiz"'),hubTile('Défi 3 secondes','⏱️','data-action="word-challenge"'),hubTile('Histoires de l’école','📚','data-action="private-stories"'),hubTile('Pourquoi ça s’écrit?','🔎','data-action="spelling-lab"'),hubTile('Mon carnet de trucs','🎁','data-action="trick-book"')
  ]:[
-  hubTile('Les sons','🌸','data-action="rms-course"'),hubTile('Mes cartes de sons','🔤','data-action="sound-garden"'),hubTile('Les syllabes','🦋','data-scene="syllables"'),hubTile('Je lis','📖','data-scene="reading"'),
+  hubTile('Les sons','🌸','data-action="rms-course"'),hubTile('Mes cartes de sons','🔤','data-action="sound-garden"'),hubTile('Les syllabes','🦋','data-scene="syllables"'),hubTile('Je lis','📖','data-scene="reading"'),hubTile('Mon film dans ma tête','🎬','data-action="mental-film"'),
   hubTile('Dictée magique','✍️','data-action="dictation"'),hubTile('Mots fréquents','🧩','data-action="frequent-words"'),hubTile('Quiz des mots','📋','data-action="frequent-quiz"'),hubTile('Défi 3 secondes','⏱️','data-action="word-challenge"'),hubTile('Histoires de l’école','📚','data-action="private-stories"'),hubTile('Mon carnet de trucs','🎁','data-action="trick-book"')
  ];
  const maths=[

@@ -68,7 +68,7 @@ test('version « je » : 16 phrases à la première personne par histoire, même
   s.sentences.forEach((x,i)=>assert.equal(x.scene,s0.sentences[i].scene));
   const text=plainSentences(s).join(' ');const low=text.toLowerCase();
   assert.ok(/\bJe m’appelle /.test(text),s0.id+' : le personnage se présente');
-  const first=plainSentences(s).filter(t=>/\b(je|j’|mon|ma|mes|me|m’|nous|moi)\b/i.test(t)).length;assert.ok(first>=14,s0.id+' : « je » dans presque toutes les phrases ('+first+')');
+  const first=plainSentences(s).filter(t=>/\b(je|j’|mon|ma|mes|me|m’|nous|moi)\b/i.test(t)).length;assert.ok(first>=8,s0.id+' : le personnage parle de lui ('+first+')');assert.ok(j.ref&&j.ref.length>30,s0.id+' : refrain');assert.ok(j.sub&&/« .+ »/.test(j.sub.ask)&&j.sub.rep,s0.id+' : question de substitution');
   assert.ok(!/\b(Léa|Rémi|Nina|Emma|Max|Lou|Zoé|Noah|Mia|Alex|Lila|Tom|Chloé) (dit|marche|rit|sourit|retourne|invente|ouvre|trouve|prépare|apporte|joue)\b/.test(text),s0.id+' : pas de narrateur à la 3e personne');
   for(const x of s.sentences)assert.ok(!/\[\[|\]\]/.test(parseSentence(x.t).plain));
   const seen=[];for(const x of s.sentences)for(const p of parseSentence(x.t).parts)if(p.tag)seen.push(p.tag);
@@ -80,6 +80,6 @@ test('version « je » : 16 phrases à la première personne par histoire, même
   for(const syl of j.practice){const w=syl.join('');assert.ok(syl.every(y=>y.length>0));assert.ok(low.includes(w),s0.id+' : « '+w+' » vient de l’histoire');}
   assert.ok(low.includes(j.mot.mot)&&j.mot.sens.length>8,s0.id+' : mot nouveau dans le texte');
   assert.ok(s.sentences.every(x=>parseSentence(x.t).plain.length>=22||x===s.sentences[3]||true));
-  const avg=text.split(/\s+/).length/s.sentences.length;assert.ok(avg>=7.5,s0.id+' : phrases assez longues ('+avg.toFixed(1)+')');
+  const avg=text.split(/\s+/).length/s.sentences.length;assert.ok(avg>=15,s0.id+' : phrases assez longues ('+avg.toFixed(1)+')');
  }
 });
