@@ -1,11 +1,10 @@
-# Toutes les histoires à 16 phrases / 4 vidéos (~1 minute) — 5 décembre 2026, 21 h 35 UTC (America/Toronto)
-
-
-## Grille « Mon film dans ma tête » alignée — 6 décembre 2026 (America/Toronto)
+# Grille « Mon film dans ma tête » alignée — 6 décembre 2026 (America/Toronto)
 - Constat (capture d'écran de l'utilisateur, version en ligne ancienne) : cases de hauteurs inégales, bouton « Dessin animé » à des hauteurs différentes, cases sans bouton.
 - Livré : CSS `.mf-grid/.mf-cell` (cases de même hauteur, bouton aligné en bas). Preuve : mesure Chromium headless (boutons alignés par rangée), `node ops/test.mjs` fail 0.
 - En attente : déploiement Vercel (limite « retry in 24 hours »); la version en ligne n'a pas encore les 13 dessins animés, donc les 6 dernières histoires n'y ont pas de bouton. Non testé sur iPad/Safari réel.
 - Prochaine action : vérifier le déploiement dès que la limite est levée.
+
+# Toutes les histoires à 16 phrases / 4 vidéos (~1 minute) — 5 décembre 2026, 21 h 35 UTC (America/Toronto)
 
 
 Branche claude/histoires-huit. Suite de la demande « 1 minute par histoire avec les sons à travailler ».
