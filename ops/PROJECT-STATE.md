@@ -1,3 +1,10 @@
+# Grenouille complète, ton pré-ado, refrain en vidéo — 6 décembre 2026 (America/Toronto)
+- Demande du parent : relire chaque mot, finaliser la version complète de la grenouille, refrain moins bébé et plus adapté aux pré-ados. Vidéo approuvée à l'écran par le parent (« oui parfait »).
+- Livré (branche claude/grenouille-preado) : texte de la grenouille réécrit (16 scènes, ton plus pré-ado), nouveau refrain (« Ouille, ouille, ouille… meilleure journée »), vidéo de refrain à la première personne (`icons/films/grenouille-refrain.mp4`, personnage d'environ 11 ans) jouée aux scènes 4, 8, 12 et 16 pour la 3e année; relecture mot par mot des sons des 13 histoires (faux positifs retirés).
+- Preuves : suite de tests sans échec (dont fichier vidéo présent et léger); parcours Chromium headless complet (4 refrains avec vidéo, ordre, surlignage, substitution), 0 erreur JS. Voix non vérifiée à l'oreille par moi : la transcription automatique lit mal « ouille » au début du refrain; le parent a validé en écoutant. Non testé sur iPad/Safari réel.
+- En attente : refrains vidéo des 12 autres histoires (un à la fois, au ton pré-ado); images 7 à 10 du livre « Emma et la licorne ».
+- Prochaine action : fusionner, vérifier le déploiement, puis faire le refrain d'une 2e histoire.
+
 # « Mon film dans ma tête » : une version par profil, version longue et chantée pour la 3e année — 6 décembre 2026 (America/Toronto)
 - Demande du parent : garder tel quel ce qui est déjà fait pour la 1re année; refaire pour la 3e année, en allongeant (la mémoire se développe en allongeant, pas en coupant) et en stimulant l'intérêt (elle retient des chansons entières).
 - Livré (branche claude/histoires-longues) : 3e année = version « je » longue (≈ 300 mots/histoire, bruitages, humour), refrain chanté après les scènes 4, 8, 12 et 16, mot nouveau, question de substitution (« qui est « elle » ? ») comptée dans le score; 1re année = histoires d'origine (narratrice, dessins animés) et tuile « Mon film dans ma tête » ajoutée à son accueil. Choix par `advanced(profil)` (option `je` de `mountFilm`).
