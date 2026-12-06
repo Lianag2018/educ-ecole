@@ -1,6 +1,7 @@
 // « Je me fais mon film dans ma tête » : une petite histoire LUE par la voix (le décodage ne bloque pas la compréhension), phrase par phrase,
 // avec une pause pour imaginer la scène. Puis : je remets mon film en ordre (images), et je surligne dans le texte QUI, OÙ, QUAND, QUOI.
 // Peu à retenir à la fois (une phrase, puis 4 images, puis le texte reste visible). Aucun chrono, aucune note, aucun diagnostic.
+import {JE} from './mental-film-je.js';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const TAGS=Object.freeze({
  qui:{label:'QUI ?',hint:'Cherche un nom de personne ou d’animal.'},
@@ -282,6 +283,8 @@ export const cartoonPlan=story=>{
  const plan=parts.map(pt=>{const l=lines.slice(at,at+pt.cuts.length);at+=pt.cuts.length;return {src:pt.src,cuts:pt.cuts,endAt:pt.endAt,lines:l};});
  return {parts:plan,src:plan[0].src,cuts:plan[0].cuts,endAt:plan[0].endAt,lines};
 };
+// Version « je » : le personnage parle lui-même (mêmes 16 scènes). Le dessin animé garde sa voix de narratrice (sous-titres d’origine) en attendant de nouvelles vidéos.
+export const jeView=s=>{const j=JE[s.id];return j?{...s,sentences:s.sentences.map((x,i)=>({...x,t:j.s[i]})),ask:j.ask,practice:j.practice,mot:j.mot,je:true}:s;};
 export const filmMarkup=()=>`<section class="fw fq mf" data-mf aria-label="Mon film dans ma tête"></section>`;
 export const filmDone=(rec,id)=>(rec?.done?.[id]?.best||0)>=FILM_PASS;
 export const newFilmRecord=()=>({done:{}});
@@ -310,7 +313,7 @@ export function mountFilm(root,{record,save=()=>{},onPractice=()=>{},speak,stop=
    if(!alive)return false;
    ask(`Écoute bien (${i+1} sur ${sents.length}).`);
    body.innerHTML=`<div class="mf-listen"><span class="mf-clap" aria-hidden="true">🎬</span><p class="mf-sentence">${esc(sents[i])}</p><div class="mf-think" data-mf-think hidden><i></i><span>Ferme les yeux et imagine la scène…</span></div><button type="button" class="fw-small" data-mf-skip hidden>Suivant ➡</button></div>`;
-   let played=false;const f=sf[i];const aud=f&&f.end?audOf(f.src):null;curAudio=aud;if(aud)played=await segment(aud,f.cut,f.end);if(!played)await say(sents[i]);if(!alive)return false;
+   let played=false;const f=sf[i];const aud=!story.je&&f&&f.end?audOf(f.src):null;curAudio=aud;if(aud)played=await segment(aud,f.cut,f.end);if(!played)await say(sents[i]);if(!alive)return false;
    const think=body.querySelector('[data-mf-think]'),sk=body.querySelector('[data-mf-skip]');think.hidden=false;sk.hidden=false;ask('Imagine : qui ? où ? que fait-il ?');
    await new Promise(res=>{skip=res;timers.push(setTimeout(res,THINK_MS));});skip=null;
   }
@@ -352,8 +355,16 @@ export function mountFilm(root,{record,save=()=>{},onPractice=()=>{},speak,stop=
   }
   return {first,total:tags.length};
  }
- async function play(story){
-  const r=rec();
+ async function intro(story){
+  if(!story.mot)return;
+  ask('Un mot nouveau avant de commencer !');
+  body.innerHTML=`<div class="mf-new"><h3>Mot nouveau</h3><p class="mf-newword">${esc(story.mot.mot)}</p><p>Ça veut dire : ${esc(story.mot.sens)}.</p><button type="button" class="fw-next" data-mf-go>▶ Écouter l’histoire</button></div>`;
+  say(`Mot nouveau : ${story.mot.mot}. Ça veut dire : ${story.mot.sens}.`);
+  await new Promise(res=>{skip=res;});skip=null;
+ }
+ async function play(story0){
+  const story=jeView(story0),r=rec();
+  await intro(story);if(!alive)return;
   if(!await listen(story))return;
   const ord=await orderGame(story);if(!alive||!ord)return;
   const hl=await highlight(story);if(!alive||!hl)return;
@@ -374,7 +385,7 @@ export function mountFilm(root,{record,save=()=>{},onPractice=()=>{},speak,stop=
   const v=body.querySelector('video'),cap=body.querySelector('[data-mf-cap]'),btns=body.querySelector('[data-mf-vbtns]');
   let finished=false,pi=0;
   const showEnd=()=>{if(finished)return;finished=true;stopTick();btns.hidden=false;cap.parentElement.hidden=true;ask('Voilà ! Est-ce que ça ressemblait à ton film dans ta tête ?');
-   const pr=practiceOf(story);if(pr.length){const box2=document.createElement('div');box2.className='mf-words';box2.innerHTML=`<h3>Les mots de l’histoire</h3><p>Touche un mot pour l’entendre. Le son souligné est celui à bien regarder.</p><div class="mf-wlist">${pr.map(x=>`<button type="button" class="mf-wsyl" data-mf-say="${esc(x.word)}">${x.syl.map((y,i)=>`<b class="s${i%2}">${sylHtml(y)}</b>`).join('')}</button>`).join('')}</div><button type="button" class="fw-next" data-mf-practice="${story.id}">✍️ Pratique ces mots</button>`;btns.before(box2);}};
+   const pr=practiceOf(jeView(story));if(pr.length){const box2=document.createElement('div');box2.className='mf-words';box2.innerHTML=`<h3>Les mots de l’histoire</h3><p>Touche un mot pour l’entendre. Le son souligné est celui à bien regarder.</p><div class="mf-wlist">${pr.map(x=>`<button type="button" class="mf-wsyl" data-mf-say="${esc(x.word)}">${x.syl.map((y,i)=>`<b class="s${i%2}">${sylHtml(y)}</b>`).join('')}</button>`).join('')}</div><button type="button" class="fw-next" data-mf-practice="${story.id}">✍️ Pratique ces mots</button>`;btns.before(box2);}};
   const show=()=>{const pt=plan.parts[pi],t=v.currentTime;let k=-1;for(let i=0;i<pt.cuts.length;i++)if(t>=pt.cuts[i])k=i;const txt=k>=0&&t<pt.endAt?pt.lines[k]:'';if(cap.textContent!==txt)cap.textContent=txt;};
   tick=setInterval(()=>{if(!alive){stopTick();return;}show();},100);
   v.addEventListener('ended',()=>{if(pi<plan.parts.length-1){pi++;v.src=plan.parts[pi].src;const nx=v.play();if(nx&&nx.catch)nx.catch(()=>{ask('Touche l’image pour continuer l’histoire.');v.controls=true;});}else showEnd();});
@@ -382,10 +393,10 @@ export function mountFilm(root,{record,save=()=>{},onPractice=()=>{},speak,stop=
   const go=v.play();if(go&&go.catch)go.catch(()=>{ask('Touche l’image pour démarrer le dessin animé.');v.controls=true;});
  }
  const click=e=>{const b=e.target instanceof Element?e.target.closest('button'):null;if(!b||!alive||b.disabled)return;
-  if(b.hasAttribute('data-mf-skip')){skip?.();}
+  if(b.hasAttribute('data-mf-skip')||b.hasAttribute('data-mf-go')){skip?.();}
   else if(b.hasAttribute('data-mf-story')){stop();const s=STORIES.find(x=>x.id===b.dataset.mfStory);if(s)play(s);}
   else if(b.hasAttribute('data-mf-say')){Promise.resolve().then(()=>speak(b.dataset.mfSay)).catch(()=>{});}
-  else if(b.hasAttribute('data-mf-practice')){const st=STORIES.find(x=>x.id===b.dataset.mfPractice);stop();stopTick();if(st)onPractice(practiceOf(st).map(x=>x.word));}
+  else if(b.hasAttribute('data-mf-practice')){const st=STORIES.find(x=>x.id===b.dataset.mfPractice);stop();stopTick();if(st)onPractice(practiceOf(jeView(st)).map(x=>x.word));}
   else if(b.hasAttribute('data-mf-cartoon')){const st=STORIES.find(x=>x.id===b.dataset.mfCartoon);if(st)cartoon(st);}
   else if(b.hasAttribute('data-mf-menu')){stop();stopTick();menu();}
   else if(b.hasAttribute('data-mf-home')){stopTick();onExit();}};

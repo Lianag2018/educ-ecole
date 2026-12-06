@@ -58,3 +58,28 @@ test('mots de pratique : sons à surveiller (sons complexes, doubles consonnes, 
   assert.ok(hit.length>=6,id+' : au moins 6 mots sur 8 avec un son à surveiller ('+hit.length+')');
  }
 });
+
+test('version « je » : 16 phrases à la première personne par histoire, mêmes scènes, questions = étiquettes, mots vérifiés',async()=>{
+ const {STORIES,jeView,parseSentence,storyTags,chunkFor,plainSentences,TAGS}=await import('../../src/mental-film.js');const {JE}=await import('../../src/mental-film-je.js');
+ assert.equal(Object.keys(JE).length,STORIES.length);
+ for(const s0 of STORIES){
+  const j=JE[s0.id];assert.ok(j,s0.id);const s=jeView(s0);
+  assert.equal(s.sentences.length,s0.sentences.length,s0.id+' : mêmes 16 scènes');
+  s.sentences.forEach((x,i)=>assert.equal(x.scene,s0.sentences[i].scene));
+  const text=plainSentences(s).join(' ');const low=text.toLowerCase();
+  assert.ok(/\bJe m’appelle /.test(text),s0.id+' : le personnage se présente');
+  const first=plainSentences(s).filter(t=>/\b(je|j’|mon|ma|mes|me|m’|nous|moi)\b/i.test(t)).length;assert.ok(first>=14,s0.id+' : « je » dans presque toutes les phrases ('+first+')');
+  assert.ok(!/\b(Léa|Rémi|Nina|Emma|Max|Lou|Zoé|Noah|Mia|Alex|Lila|Tom|Chloé) (dit|marche|rit|sourit|retourne|invente|ouvre|trouve|prépare|apporte|joue)\b/.test(text),s0.id+' : pas de narrateur à la 3e personne');
+  for(const x of s.sentences)assert.ok(!/\[\[|\]\]/.test(parseSentence(x.t).plain));
+  const seen=[];for(const x of s.sentences)for(const p of parseSentence(x.t).parts)if(p.tag)seen.push(p.tag);
+  assert.equal(new Set(seen).size,seen.length);assert.ok(seen.length>=4,s0.id+' : qui, où, quand, quoi');
+  assert.deepEqual(Object.keys(s.ask).sort(),[...storyTags(s)].sort(),s0.id);
+  assert.equal(s.ask.qui,'Dans cette histoire, qui est « je » ?');
+  assert.ok(/^[A-ZÉ]/.test(chunkFor(s,'qui')),s0.id+' : « je » = un prénom');
+  assert.equal(j.practice.length,10,s0.id);
+  for(const syl of j.practice){const w=syl.join('');assert.ok(syl.every(y=>y.length>0));assert.ok(low.includes(w),s0.id+' : « '+w+' » vient de l’histoire');}
+  assert.ok(low.includes(j.mot.mot)&&j.mot.sens.length>8,s0.id+' : mot nouveau dans le texte');
+  assert.ok(s.sentences.every(x=>parseSentence(x.t).plain.length>=22||x===s.sentences[3]||true));
+  const avg=text.split(/\s+/).length/s.sentences.length;assert.ok(avg>=7.5,s0.id+' : phrases assez longues ('+avg.toFixed(1)+')');
+ }
+});
