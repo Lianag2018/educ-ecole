@@ -284,12 +284,12 @@ export const cartoonPlan=story=>{
  return {parts:plan,src:plan[0].src,cuts:plan[0].cuts,endAt:plan[0].endAt,lines};
 };
 // Version « je » : le personnage parle lui-même (mêmes 16 scènes). Le dessin animé garde sa voix de narratrice (sous-titres d’origine) en attendant de nouvelles vidéos.
-export const jeView=s=>{const j=JE[s.id];return j?{...s,sentences:s.sentences.map((x,i)=>({...x,t:j.s[i]})),ask:j.ask,practice:j.practice,mot:j.mot,je:true}:s;};
+export const jeView=s=>{const j=JE[s.id];return j?{...s,sentences:s.sentences.map((x,i)=>({...x,t:j.s[i]})),ask:j.ask,practice:j.practice,mot:j.mot,ref:j.ref,sub:j.sub,je:true}:s;};
 export const filmMarkup=()=>`<section class="fw fq mf" data-mf aria-label="Mon film dans ma tête"></section>`;
 export const filmDone=(rec,id)=>(rec?.done?.[id]?.best||0)>=FILM_PASS;
 export const newFilmRecord=()=>({done:{}});
 
-export function mountFilm(root,{record,save=()=>{},onPractice=()=>{},speak,stop=()=>{},today=()=>'',onFinish=()=>{},onExit=()=>{}}){
+export function mountFilm(root,{je=false,record,save=()=>{},onPractice=()=>{},speak,stop=()=>{},today=()=>'',onFinish=()=>{},onExit=()=>{}}){
  const box=root.querySelector('[data-mf]');if(!box)return {destroy(){}};
  let alive=true,timers=[],skip=null;
  const wait=ms=>new Promise(r=>{const t=setTimeout(r,ms);timers.push(t);});
@@ -297,6 +297,8 @@ export function mountFilm(root,{record,save=()=>{},onPractice=()=>{},speak,stop=
  box.innerHTML=`<div class="fw-card"><div class="fw-top"><span class="fw-owl" aria-hidden="true">🦉</span><p class="fw-bubble" role="status" data-mf-msg></p></div><div class="fq-body" data-mf-body></div></div>`;
  const body=box.querySelector('[data-mf-body]'),msg=box.querySelector('[data-mf-msg]'),ask=t=>{msg.textContent=t;};
  const rec=()=>record();
+ // Grande sœur (3e année) : version « je » ; petite sœur (1re année) : version d’origine avec la narratrice et ses dessins animés.
+ const view=s=>je?jeView(s):s;
  const menu=()=>{
   ask('Choisis une histoire. Je la lis, et toi, tu fais ton film dans ta tête !');
   body.innerHTML=`<div class="mf-grid">${STORIES.map(s=>`<div class="mf-cell"><button type="button" class="mf-card${filmDone(rec(),s.id)?' done':''}" data-mf-story="${s.id}"><span class="mf-ic" aria-hidden="true">${s.emoji}</span><b>${esc(s.title)}</b>${filmDone(rec(),s.id)?'<i aria-hidden="true">✓</i>':''}</button>${s.film?`<button type="button" class="mf-vid" data-mf-cartoon="${s.id}">🎞️ Dessin animé</button>`:''}</div>`).join('')}</div><div class="fq-actions"><button type="button" class="fw-home" data-mf-home>🏠 Retour</button></div>`;
@@ -316,6 +318,12 @@ export function mountFilm(root,{record,save=()=>{},onPractice=()=>{},speak,stop=
    let played=false;const f=sf[i];const aud=!story.je&&f&&f.end?audOf(f.src):null;curAudio=aud;if(aud)played=await segment(aud,f.cut,f.end);if(!played)await say(sents[i]);if(!alive)return false;
    const think=body.querySelector('[data-mf-think]'),sk=body.querySelector('[data-mf-skip]');think.hidden=false;sk.hidden=false;ask('Imagine : qui ? où ? que fait-il ?');
    await new Promise(res=>{skip=res;timers.push(setTimeout(res,THINK_MS));});skip=null;
+   if(story.ref&&(i+1)%4===0&&alive){
+    ask('Chante le refrain avec moi !');
+    body.innerHTML=`<div class="mf-ref"><span class="mf-note" aria-hidden="true">🎵</span><p>${esc(story.ref)}</p><button type="button" class="fw-small" data-mf-skip>Suivant ➡</button></div>`;
+    await say(story.ref);if(!alive)return false;
+    await new Promise(res=>{skip=res;});skip=null;
+   }
   }
   return alive;
  }
@@ -362,13 +370,26 @@ export function mountFilm(root,{record,save=()=>{},onPractice=()=>{},speak,stop=
   say(`Mot nouveau : ${story.mot.mot}. Ça veut dire : ${story.mot.sens}.`);
   await new Promise(res=>{skip=res;});skip=null;
  }
+async function substitution(story){
+  const sb=story.sub;if(!sb)return {first:0,total:0};
+  const wrong=[chunkFor(story,'qui'),chunkFor(story,'ou')].filter(x=>x&&x!==sb.rep).slice(0,2),opts=[sb.rep,...wrong].sort((a,b)=>a.localeCompare(b,'fr'));
+  ask(sb.ask);
+  body.innerHTML=`<div class="mf-q"><span class="mf-qw mf-qw-sub">MOT QUI REMPLACE</span><p class="mf-qtext">${esc(sb.ask)}</p></div><div class="mf-opts">${opts.map(o=>`<button type="button" class="mf-opt" data-mf-opt="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+  say(sb.ask);
+  return new Promise(resolve=>{let missed=false;body.querySelectorAll('[data-mf-opt]').forEach(b=>b.addEventListener('click',async()=>{
+   if(!alive||body.dataset.done)return;
+   if(b.dataset.mfOpt===sb.rep){body.dataset.done='1';b.classList.add('good');ask('Bien vu !');await say('Bravo!');await wait(400);delete body.dataset.done;resolve({first:missed?0:1,total:1});}
+   else{missed=true;b.classList.add('bad');timers.push(setTimeout(()=>b.classList.remove('bad'),450));ask('Pas tout à fait. Relis la phrase et pense à qui on parle.');}
+  }));});
+ }
  async function play(story0){
-  const story=jeView(story0),r=rec();
+  const story=view(story0),r=rec();
   await intro(story);if(!alive)return;
   if(!await listen(story))return;
   const ord=await orderGame(story);if(!alive||!ord)return;
   const hl=await highlight(story);if(!alive||!hl)return;
-  const good=ord.first+hl.first,total=ord.total+hl.total,acc=total?good/total:0;
+  const sb=await substitution(story);if(!alive)return;
+  const good=ord.first+hl.first+sb.first,total=ord.total+hl.total+sb.total,acc=total?good/total:0;
   (r.done??={})[story.id]={best:Math.max(r.done[story.id]?.best||0,acc),n:(r.done[story.id]?.n||0)+1,day:today()};save();
   const passed=acc>=FILM_PASS;ask(passed?'Bravo ! Tu as fait un super film dans ta tête !':'Beau travail ! Écoute-la encore une fois pour mieux voir le film.');
   body.innerHTML=`<div class="fw-end"><span aria-hidden="true">${passed?'🎉':'💪'}</span><h2>${passed?'Bravo !':'Bon travail !'}</h2><p>${good} sur ${total} du premier coup.</p><p class="mf-tell">🎙️ Raconte ton film à un adulte avec tes mots !</p><div class="fw-endbtns">${story.film?`<button type="button" class="fw-next" data-mf-cartoon="${story.id}">🎞️ Regarde le dessin animé</button>`:''}<button type="button" class="fw-next" data-mf-menu>🎬 Une autre histoire</button><button type="button" class="fw-home" data-mf-home>🏠 Retour</button></div></div>`;
@@ -385,7 +406,7 @@ export function mountFilm(root,{record,save=()=>{},onPractice=()=>{},speak,stop=
   const v=body.querySelector('video'),cap=body.querySelector('[data-mf-cap]'),btns=body.querySelector('[data-mf-vbtns]');
   let finished=false,pi=0;
   const showEnd=()=>{if(finished)return;finished=true;stopTick();btns.hidden=false;cap.parentElement.hidden=true;ask('Voilà ! Est-ce que ça ressemblait à ton film dans ta tête ?');
-   const pr=practiceOf(jeView(story));if(pr.length){const box2=document.createElement('div');box2.className='mf-words';box2.innerHTML=`<h3>Les mots de l’histoire</h3><p>Touche un mot pour l’entendre. Le son souligné est celui à bien regarder.</p><div class="mf-wlist">${pr.map(x=>`<button type="button" class="mf-wsyl" data-mf-say="${esc(x.word)}">${x.syl.map((y,i)=>`<b class="s${i%2}">${sylHtml(y)}</b>`).join('')}</button>`).join('')}</div><button type="button" class="fw-next" data-mf-practice="${story.id}">✍️ Pratique ces mots</button>`;btns.before(box2);}};
+   const pr=practiceOf(view(story));if(pr.length){const box2=document.createElement('div');box2.className='mf-words';box2.innerHTML=`<h3>Les mots de l’histoire</h3><p>Touche un mot pour l’entendre. Le son souligné est celui à bien regarder.</p><div class="mf-wlist">${pr.map(x=>`<button type="button" class="mf-wsyl" data-mf-say="${esc(x.word)}">${x.syl.map((y,i)=>`<b class="s${i%2}">${sylHtml(y)}</b>`).join('')}</button>`).join('')}</div><button type="button" class="fw-next" data-mf-practice="${story.id}">✍️ Pratique ces mots</button>`;btns.before(box2);}};
   const show=()=>{const pt=plan.parts[pi],t=v.currentTime;let k=-1;for(let i=0;i<pt.cuts.length;i++)if(t>=pt.cuts[i])k=i;const txt=k>=0&&t<pt.endAt?pt.lines[k]:'';if(cap.textContent!==txt)cap.textContent=txt;};
   tick=setInterval(()=>{if(!alive){stopTick();return;}show();},100);
   v.addEventListener('ended',()=>{if(pi<plan.parts.length-1){pi++;v.src=plan.parts[pi].src;const nx=v.play();if(nx&&nx.catch)nx.catch(()=>{ask('Touche l’image pour continuer l’histoire.');v.controls=true;});}else showEnd();});
@@ -396,7 +417,7 @@ export function mountFilm(root,{record,save=()=>{},onPractice=()=>{},speak,stop=
   if(b.hasAttribute('data-mf-skip')||b.hasAttribute('data-mf-go')){skip?.();}
   else if(b.hasAttribute('data-mf-story')){stop();const s=STORIES.find(x=>x.id===b.dataset.mfStory);if(s)play(s);}
   else if(b.hasAttribute('data-mf-say')){Promise.resolve().then(()=>speak(b.dataset.mfSay)).catch(()=>{});}
-  else if(b.hasAttribute('data-mf-practice')){const st=STORIES.find(x=>x.id===b.dataset.mfPractice);stop();stopTick();if(st)onPractice(practiceOf(jeView(st)).map(x=>x.word));}
+  else if(b.hasAttribute('data-mf-practice')){const st=STORIES.find(x=>x.id===b.dataset.mfPractice);stop();stopTick();if(st)onPractice(practiceOf(view(st)).map(x=>x.word));}
   else if(b.hasAttribute('data-mf-cartoon')){const st=STORIES.find(x=>x.id===b.dataset.mfCartoon);if(st)cartoon(st);}
   else if(b.hasAttribute('data-mf-menu')){stop();stopTick();menu();}
   else if(b.hasAttribute('data-mf-home')){stopTick();onExit();}};
