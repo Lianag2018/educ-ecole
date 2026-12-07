@@ -57,6 +57,9 @@ export const storyFor=id=>soundStories.find(s=>s.id===id)||privateStoryFor(id)||
 export const hasStory=id=>Boolean(storyFor(id));
 // Mots du son touchables dans le jeu : ils sont dits un à un, tels qu'écrits dans la page.
 export const soundWordTexts=Object.freeze([...new Set(soundStories.flatMap(st=>st.pages.flatMap(p=>{const set=new Set(p.words.map(w=>w.toLowerCase()));return (p.text.match(/\p{L}+/gu)||[]).filter(w=>set.has(w.toLowerCase()));})))]);
+// Vidéos des « Histoires de l'école » (le texte reste sur l'appareil; seules les vidéos du site sont reliées, par le titre de l'histoire importée).
+const SOUND_VIDEOS=Object.freeze([[/sans m[ée]moire/i,'/icons/sons/e.mp4'],[/dors,?\s*b[ée]b[ée]/i,'/icons/sons/ch.mp4'],[/gardienne/i,'/icons/sons/n.mp4'],[/chaloupe/i,'/icons/sons/p.mp4']]);
+export const soundVideoFor=story=>story&&story.private?(SOUND_VIDEOS.find(([re])=>re.test(story.title||''))||[])[1]||null:null;
 export const STORY_TRY_AGAIN='Cherche encore.';
 // Seules les pages sont racontées (la couverture et son introduction n'existent plus).
 export const soundStoryNarrationTexts=Object.freeze([...new Set(soundStories.flatMap(s=>s.pages.map(p=>p.text)))]);
@@ -90,6 +93,7 @@ export function soundStoryMarkup(story,{step=1,round=0}={}){
  else if(!story.private&&at===n+1)body=gestureStepMarkup(story)+navMarkup(at,n+LESSON_STEPS,dots)+'</div>';
  else if(!story.private&&at===n+2)body=wordsStepMarkup(story,story.id.charCodeAt(0)+story.id.length,round)+navMarkup(at,n+LESSON_STEPS,dots)+'</div>';
  else{const page=story.pages[at-1],total=soundWordCount(page);
-  body=`<div class="ss-page" style="--ss:${story.color}"><button type="button" class="ss-scene" data-story-read aria-label="Relire la phrase">${page.scene}<i class="ss-ear" aria-hidden="true">🔊</i></button><p class="ss-text" data-story-text>${gameTextMarkup(page)}</p><p class="ss-goal">${total?'':'Écoute la page, puis tourne-la ▶'}${total?`Touche les mots qui font le son <button type="button" class="ss-label" data-story-sound aria-label="Entendre le son">« ${esc(story.label||story.sound)} »</button> <span class="ss-count" data-story-count>⭐ 0 / ${total}</span>`:''}</p><div class="ss-nav"><button data-story-prev aria-label="Page précédente" ${at<=1?'disabled':''}>◀</button><div class="ss-dots" aria-label="Page ${at} sur ${n}">${dots}</div><button data-story-next aria-label="Page suivante">▶</button></div></div>`;}
+  const vid=at===1?soundVideoFor(story):null;
+  body=`<div class="ss-page" style="--ss:${story.color}">${vid?`<video class="ss-video" controls playsinline preload="metadata" src="${vid}" aria-label="Vidéo de l’histoire"></video>`:''}<button type="button" class="ss-scene" data-story-read aria-label="Relire la phrase">${page.scene}<i class="ss-ear" aria-hidden="true">🔊</i></button><p class="ss-text" data-story-text>${gameTextMarkup(page)}</p><p class="ss-goal">${total?'':'Écoute la page, puis tourne-la ▶'}${total?`Touche les mots qui font le son <button type="button" class="ss-label" data-story-sound aria-label="Entendre le son">« ${esc(story.label||story.sound)} »</button> <span class="ss-count" data-story-count>⭐ 0 / ${total}</span>`:''}</p><div class="ss-nav"><button data-story-prev aria-label="Page précédente" ${at<=1?'disabled':''}>◀</button><div class="ss-dots" aria-label="Page ${at} sur ${n}">${dots}</div><button data-story-next aria-label="Page suivante">▶</button></div></div>`;}
  return `<section class="sound-story${story.private?' is-private':''}" aria-label="Histoire : ${esc(story.title)}"><div class="ss-top"><button data-action="${story.private?'private-stories':'sound-garden'}">‹ ${story.private?'Histoires de l’école':'Jardin des sons'}</button><span>📖 ${esc(story.title)}</span></div>${body}</section>`;
 }
