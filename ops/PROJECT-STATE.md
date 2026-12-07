@@ -1,3 +1,9 @@
+# Vidéos des sons reliées aux « Histoires de l'école » — 7 décembre 2026 (America/Toronto)
+- Demande du parent : placer les vidéos de sons dans l'app pour les deux profils; précision : ce sont les histoires de l'école.
+- Livré (branche claude/videos-sons) : 4 vidéos de 30 s (e « sans mémoire », ch « Dors, bébé », n « gardienne », p « chaloupe »; parties 1 + 2 jointes) dans `icons/sons/`, jouées en haut de la première page de l'histoire importée correspondante (reliée par le titre; le texte du livre reste sur l'appareil). Test `ops/tests/sound-videos.test.mjs`.
+- En attente : vidéos des 17 autres sons (prompts prêts, génération Canva à lancer dans l'ordre du plan, ch d'abord); vidéo « è » (aucune); version approuvée par le parent non confirmée pour e, ch, n, p; essai sur appareil réel.
+- Prochaine action : vérifier la version en ligne, puis générer les sons suivants.
+
 # Grenouille complète, ton pré-ado, refrain en vidéo — 6 décembre 2026 (America/Toronto)
 - Demande du parent : relire chaque mot, finaliser la version complète de la grenouille, refrain moins bébé et plus adapté aux pré-ados. Vidéo approuvée à l'écran par le parent (« oui parfait »).
 - Livré (branche claude/grenouille-preado) : texte de la grenouille réécrit (16 scènes, ton plus pré-ado), nouveau refrain (« Ouille, ouille, ouille… meilleure journée »), vidéo de refrain à la première personne (`icons/films/grenouille-refrain.mp4`, personnage d'environ 11 ans) jouée aux scènes 4, 8, 12 et 16 pour la 3e année; relecture mot par mot des sons des 13 histoires (faux positifs retirés).
