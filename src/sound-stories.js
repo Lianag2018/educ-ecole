@@ -58,7 +58,7 @@ export const hasStory=id=>Boolean(storyFor(id));
 // Mots du son touchables dans le jeu : ils sont dits un à un, tels qu'écrits dans la page.
 export const soundWordTexts=Object.freeze([...new Set(soundStories.flatMap(st=>st.pages.flatMap(p=>{const set=new Set(p.words.map(w=>w.toLowerCase()));return (p.text.match(/\p{L}+/gu)||[]).filter(w=>set.has(w.toLowerCase()));})))]);
 // Vidéos des « Histoires de l'école » (le texte reste sur l'appareil; seules les vidéos du site sont reliées, par le titre de l'histoire importée).
-const SOUND_VIDEOS=Object.freeze([[/sans m[ée]moire/i,'/icons/sons/e.mp4'],[/dors,?\s*b[ée]b[ée]/i,'/icons/sons/ch.mp4'],[/gardienne/i,'/icons/sons/n.mp4'],[/chaloupe/i,'/icons/sons/p.mp4']]);
+const SOUND_VIDEOS=Object.freeze([[/bicyclette/i,'/icons/sons/egrave.mp4'],[/dors,?\s*b[ée]b[ée]/i,'/icons/sons/ch.mp4'],[/gardienne/i,'/icons/sons/n.mp4'],[/chaloupe/i,'/icons/sons/p.mp4']]);
 export const soundVideoFor=story=>story&&story.private?(SOUND_VIDEOS.find(([re])=>re.test(story.title||''))||[])[1]||null:null;
 export const STORY_TRY_AGAIN='Cherche encore.';
 // Seules les pages sont racontées (la couverture et son introduction n'existent plus).

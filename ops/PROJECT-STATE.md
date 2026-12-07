@@ -1,7 +1,7 @@
 # Vidéos des sons reliées aux « Histoires de l'école » — 7 décembre 2026 (America/Toronto)
 - Demande du parent : placer les vidéos de sons dans l'app pour les deux profils; précision : ce sont les histoires de l'école.
-- Livré (branche claude/videos-sons) : 4 vidéos de 30 s (e « sans mémoire », ch « Dors, bébé », n « gardienne », p « chaloupe »; parties 1 + 2 jointes) dans `icons/sons/`, jouées en haut de la première page de l'histoire importée correspondante (reliée par le titre; le texte du livre reste sur l'appareil). Test `ops/tests/sound-videos.test.mjs`.
-- En attente : vidéos des 17 autres sons (prompts prêts, génération Canva à lancer dans l'ordre du plan, ch d'abord); vidéo « è » (aucune); version approuvée par le parent non confirmée pour e, ch, n, p; essai sur appareil réel.
+- Livré (branche claude/videos-sons) : 4 vidéos de 30 s (è « bicyclette en chute libre », ch « Dors, bébé », n « gardienne », p « chaloupe »; parties 1 + 2 jointes) dans `icons/sons/`, jouées en haut de la première page de l'histoire importée correspondante (reliée par le titre; le texte du livre reste sur l'appareil). Test `ops/tests/sound-videos.test.mjs`.
+- En attente : vidéos des 17 autres sons (prompts prêts, génération Canva à lancer dans l'ordre du plan, ch d'abord); vidéo « e » (sans mémoire; aucune); version approuvée par le parent non confirmée pour è, ch, n, p; essai sur appareil réel.
 - Prochaine action : vérifier la version en ligne, puis générer les sons suivants.
 
 # Grenouille complète, ton pré-ado, refrain en vidéo — 6 décembre 2026 (America/Toronto)
