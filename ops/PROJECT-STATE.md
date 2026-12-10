@@ -1,3 +1,10 @@
+# Maths et logique pour la 3e année — 10 décembre 2026 (America/Toronto)
+- Demande du parent : aider Liana sur ses erreurs récentes de maths (feuille de problème et test) et travailler sa logique.
+- Livré (branche claude/maths-logique) : tuile « Maths et logique » (3e année seulement) → `src/math-logic.js`, 4 jeux de 6 questions (compenser +1/−1 en addition et même changement en soustraction; mots du calcul « de moins que », « dizaines de plus », « différence », « somme »; « est-ce possible ? » avec budget et estimation; suites et devinettes). Indice court après une erreur, explication après la bonne réponse, étoile à 5 sur 6, 3 étoiles d'historique par jour au maximum (matière Maths). Les questions sont générées avec une graine, sans aucune donnée tirée des feuilles de l'enfant.
+- Preuves : `ops/tests/math-logic.test.mjs` vérifie que la bonne réponse de chaque question est mathématiquement correcte (60 graines par jeu); parcours Chromium headless des 4 jeux, 0 erreur JS. Pas testé sur iPad/Safari réel; voix du navigateur simulée.
+- En attente : essai par Liana sur appareil réel; ajuster la difficulté selon ses résultats; version pour la 1re année non faite.
+- Prochaine action : vérifier la version en ligne.
+
 # Vidéos des sons reliées aux « Histoires de l'école » — 7 décembre 2026 (America/Toronto)
 - Demande du parent : placer les vidéos de sons dans l'app pour les deux profils; précision : ce sont les histoires de l'école.
 - Livré (branche claude/videos-sons) : 4 vidéos de 30 s (è « bicyclette en chute libre », ch « Dors, bébé », n « gardienne », p « chaloupe »; parties 1 + 2 jointes) dans `icons/sons/`, jouées en haut de la première page de l'histoire importée correspondante (reliée par le titre; le texte du livre reste sur l'appareil). Test `ops/tests/sound-videos.test.mjs`.
