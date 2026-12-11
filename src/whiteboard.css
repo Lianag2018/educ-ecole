@@ -9,3 +9,13 @@
 .board-toggle{margin:8px 0;min-height:44px}.writing-workspace.board-closed{display:block;height:auto}.board-closed>.lesson-work{overflow:visible}
 .writing-workspace .lesson-text .guided-text{max-height:none}.writing-workspace .lesson-text{flex-shrink:0}
 @media(max-width:650px){.writing-workspace{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);height:85dvh;min-height:600px;gap:8px}.whiteboard{padding:8px}.whiteboard>p:first-of-type{display:none}.whiteboard h2{font-size:16px}.board-tools button{font-size:12px;padding:6px}.board-options{margin:0}.writing-workspace>.lesson-work{padding:12px}}
+.wb-free .writing-workspace{height:80dvh}.wb-tips{margin:8px 0 0;padding-left:20px;font-size:16px;line-height:1.5}.wb-work h2{margin:0 0 6px}
+.ml .writing-workspace>.fw-card{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain}.ml.has-whiteboard{max-width:none}
+/* Le mode simplifié cache le brouillon dans les exercices de lecture; on le garde dans les écrans de maths. */
+body.kid-simple .wb-free .whiteboard,body.kid-simple .ml .whiteboard{display:flex!important}
+body.kid-simple .wb-free .board-toggle,body.kid-simple .ml .board-toggle{display:inline-block!important}
+body.kid-simple .wb-free .whiteboard[hidden],body.kid-simple .ml .whiteboard[hidden]{display:none!important}
+body.kid-simple .wb-free .writing-workspace,body.kid-simple .ml .writing-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;height:78dvh;min-height:450px}
+body.kid-simple .wb-free .writing-workspace.board-closed,body.kid-simple .ml .writing-workspace.board-closed{display:block;height:auto}
+body.kid-simple .wb-free .writing-workspace>.lesson-work{overflow:auto}
+@media(max-width:650px){body.kid-simple .wb-free .writing-workspace,body.kid-simple .ml .writing-workspace{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1.3fr);height:90dvh;min-height:600px}}

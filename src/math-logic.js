@@ -62,13 +62,15 @@ export function makeQuestions(mode,n=ML_COUNT,seed=1){
 export const newMathLogicRecord=()=>({done:{}});
 export const mathLogicDone=(rec,id)=>(rec?.done?.[id]?.best||0)>=ML_PASS;
 export const mathLogicMarkup=()=>`<section class="fw fq mf ml" data-ml aria-label="Maths et logique"></section>`;
-export function mountMathLogic(root,{record,save=()=>{},speak,stop=()=>{},onFinish=()=>{},onExit=()=>{}}={}){
+export function mountMathLogic(root,{record,save=()=>{},speak,stop=()=>{},onFinish=()=>{},onExit=()=>{},board=null}={}){
  const box=root.querySelector('[data-ml]');if(!box)return {destroy(){}};
  let alive=true,round=0;const timers=[];
  box.innerHTML=`<div class="fw-card"><div class="fw-top"><span class="fw-owl" aria-hidden="true">🦉</span><p class="fw-bubble" role="status" data-ml-msg></p></div><div class="fq-body" data-ml-body></div><p class="hub-more"><button type="button" data-ml-exit>‹ Mon monde</button></p></div>`;
- const body=box.querySelector('[data-ml-body]'),msg=box.querySelector('[data-ml-msg]'),ask=t=>{msg.textContent=t;},say=t=>{try{Promise.resolve(speak?.(t)).catch(()=>{});}catch{}};
+ const card=box.querySelector('.fw-card'),body=box.querySelector('[data-ml-body]'),msg=box.querySelector('[data-ml-msg]'),ask=t=>{msg.textContent=t;},say=t=>{try{Promise.resolve(speak?.(t)).catch(()=>{});}catch{}};
  box.querySelector('[data-ml-exit]').addEventListener('click',()=>{stop();onExit();});
  const rec=()=>record();
+ // Tableau de travail (stylet) à côté du jeu : un nouveau papier à chaque question.
+ const wb=board?board(card):null;
  const menu=()=>{ask('Choisis un jeu. Prends ton temps : on réfléchit avant de répondre !');
   body.innerHTML=`<div class="mf-grid">${ML_MODES.map(m=>`<div class="mf-cell"><button type="button" class="mf-card${mathLogicDone(rec(),m.id)?' done':''}" data-ml-mode="${m.id}"><span class="mf-ic" aria-hidden="true">${m.emoji}</span>${esc(m.title)}${mathLogicDone(rec(),m.id)?'<i aria-hidden="true">★</i>':''}</button></div>`).join('')}</div>`;
   body.querySelectorAll('[data-ml-mode]').forEach(b=>b.addEventListener('click',()=>play(b.dataset.mlMode)));};
@@ -76,7 +78,7 @@ export function mountMathLogic(root,{record,save=()=>{},speak,stop=()=>{},onFini
   const mode=ML_MODES.find(m=>m.id===id),qs=makeQuestions(id,ML_COUNT,(rec().done[id]?.plays||0)+1+round++);let i=0,good=0;
   const show=()=>{
    if(!alive)return;if(i>=qs.length)return end();
-   const q=qs[i];let missed=false;ask(`${mode.title} · question ${i+1} sur ${qs.length}`);say(q.prompt);
+   const q=qs[i];let missed=false;wb?.clear?.();ask(`${mode.title} · question ${i+1} sur ${qs.length}`);say(q.prompt);
    body.innerHTML=`<div class="mf-q"><span class="mf-qw mf-qw-sub">${esc(mode.title.toUpperCase())}</span><p class="mf-qtext">${esc(q.prompt)}</p></div><div class="mf-opts">${q.choices.map((c,k)=>`<button type="button" class="mf-opt" data-ml-opt="${k}">${esc(c)}</button>`).join('')}</div><p class="mf-note-hint" data-ml-hint role="status"></p>`;
    const hint=body.querySelector('[data-ml-hint]');
    body.querySelectorAll('[data-ml-opt]').forEach(b=>b.addEventListener('click',()=>{
@@ -98,5 +100,5 @@ export function mountMathLogic(root,{record,save=()=>{},speak,stop=()=>{},onFini
   body.querySelector('[data-ml-go]').addEventListener('click',show);
  }
  menu();
- return {destroy(){alive=false;timers.forEach(clearTimeout);stop();}};
+ return {destroy(){alive=false;timers.forEach(clearTimeout);stop();wb?.destroy?.();}};
 }

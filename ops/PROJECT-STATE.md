@@ -1,3 +1,10 @@
+# Tableau blanc pour les calculs (stylet) — 11 décembre 2026 (America/Toronto)
+- Demande du parent : un tableau blanc pour les calculs de Liana avec l'Apple Pencil.
+- Livré (branche claude/tableau-maths) : le brouillon existant (traits au stylet, pression, gomme, annuler, quadrillage, « écrire au doigt » désactivé par défaut pour éviter la paume) est maintenant (1) un écran libre « Mon tableau blanc » dans les maths des deux profils, avec rappel des trucs de calcul; (2) à côté du jeu « Maths et logique », nettoyé à chaque question. Brouillons gardés seulement sur l'appareil, par profil. Correction : un mouvement sans événement groupé n'est plus perdu. Le mode simplifié cachait le brouillon; il est réaffiché dans ces deux écrans seulement.
+- Preuves : parcours Chromium headless (traits au stylet simulé enregistrés, toucher du doigt ignoré, rechargement conserve le dessin, nettoyage à la question suivante, 0 erreur JS); vérification visuelle en format tablette. Pas testé avec un vrai Apple Pencil/Safari.
+- En attente : essai réel avec Apple Pencil sur iPad (lissage, appui de la paume, rejet au doigt); sauvegarde de plusieurs pages si utile.
+- Prochaine action : vérifier la version en ligne.
+
 # Maths et logique pour la 3e année — 10 décembre 2026 (America/Toronto)
 - Demande du parent : aider Liana sur ses erreurs récentes de maths (feuille de problème et test) et travailler sa logique.
 - Livré (branche claude/maths-logique) : tuile « Maths et logique » (3e année seulement) → `src/math-logic.js`, 4 jeux de 6 questions (compenser +1/−1 en addition et même changement en soustraction; mots du calcul « de moins que », « dizaines de plus », « différence », « somme »; « est-ce possible ? » avec budget et estimation; suites et devinettes). Indice court après une erreur, explication après la bonne réponse, étoile à 5 sur 6, 3 étoiles d'historique par jour au maximum (matière Maths). Les questions sont générées avec une graine, sans aucune donnée tirée des feuilles de l'enfant.
