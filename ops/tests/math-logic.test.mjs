@@ -26,3 +26,17 @@ test('suites et devinettes : une seule réponse correcte',()=>{
   if(m){const ok=q.choices.map(Number).filter(n=>(n%2===0)===(m[1]==='pair')&&(m[2]==='plus grand'?n>+m[3]:n<+m[3]));assert.equal(ok.length,1,q.prompt);assert.equal(ok[0],Number(q.choices[q.answer]));}}
 });
 test('record vide et réussite à 5 sur 6',()=>{const r=newMathLogicRecord();assert.equal(mathLogicDone(r,'mots'),false);r.done.mots={best:5};assert.equal(mathLogicDone(r,'mots'),true);});
+import {makeTableProblem,tableCellOk} from '../../src/math-logic.js';
+test('problème en tableau : totaux justes, au moins un article abordable et un trop cher',()=>{
+ for(let seed=1;seed<=300;seed++){const p=makeTableProblem(seed);assert.ok(p,String(seed));
+  const must=p.items.filter(x=>x.must);assert.equal(must.length,3);
+  assert.equal(must.reduce((a,b)=>a+b.price,0),p.total);assert.equal(p.budget-p.total,p.rest);assert.ok(p.rest>0&&p.rest<p.budget);
+  const opts=p.items.filter(x=>!x.must);assert.equal(opts.length,3);
+  const fits=opts.map(o=>o.range?o.range.every(e=>e<=p.rest):o.price<=p.rest);
+  assert.deepEqual(opts.filter((o,i)=>fits[i]).map(o=>o.name).sort(),[...p.affordable].sort());
+  assert.ok(p.affordable.length>=1&&p.affordable.length<3);
+  for(const it of p.items){const v=it.range?it.range[0]:it.price;assert.ok(tableCellOk(it,v));assert.ok(!tableCellOk(it,-1));}
+  // indice du premier article : « x $ de moins que y $ »
+  const m=p.items[0].clue.match(/^(\d+) \$ de moins que (\d+) \$$/);assert.equal(+m[2]-+m[1],p.items[0].price);
+ }
+});

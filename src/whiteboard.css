@@ -19,3 +19,5 @@ body.kid-simple .wb-free .writing-workspace,body.kid-simple .ml .writing-workspa
 body.kid-simple .wb-free .writing-workspace.board-closed,body.kid-simple .ml .writing-workspace.board-closed{display:block;height:auto}
 body.kid-simple .wb-free .writing-workspace>.lesson-work{overflow:auto}
 @media(max-width:650px){body.kid-simple .wb-free .writing-workspace,body.kid-simple .ml .writing-workspace{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1.3fr);height:90dvh;min-height:600px}}
+/* Fond en tableau : 3 colonnes, lignes régulières, pour organiser un problème (articles, calculs, réponse). */
+.table-bg canvas{background-image:linear-gradient(#5b7a96 2px,transparent 2px),linear-gradient(90deg,#5b7a96 2px,transparent 2px)!important;background-size:100% 16.66%,33.33% 100%!important}
