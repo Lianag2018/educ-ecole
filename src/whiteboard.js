@@ -18,7 +18,7 @@ export function mountWhiteboard(work,{profileId,activityId,storage}){
  const point=e=>{const r=canvas.getBoundingClientRect();return [Math.max(0,Math.min(800,(e.clientX-r.left)*800/r.width)),Math.max(0,Math.min(1000,(e.clientY-r.top)*1000/r.height)),e.pointerType==='pen'?Math.max(.1,Math.min(1,e.pressure||.5)):.5];};
  const finish=()=>{if(!active)return;strokes.push(active.stroke);active=null;backup=null;persist();draw();};
  canvas.addEventListener('pointerdown',e=>{if(active||!acceptsPointer(e,finger))return;if(strokes.length>=500){status.textContent='Le tableau est plein. Efface quelques traits pour continuer.';return;}e.preventDefault();active={id:e.pointerId,stroke:{tool,points:[point(e)]}};try{canvas.setPointerCapture(e.pointerId);}catch{}draw();},options);
- canvas.addEventListener('pointermove',e=>{if(active?.id!==e.pointerId)return;e.preventDefault();for(const event of e.getCoalescedEvents?.()||[e]){if(active.stroke.points.length<4000)active.stroke.points.push(point(event));}draw();},options);
+ canvas.addEventListener('pointermove',e=>{if(active?.id!==e.pointerId)return;e.preventDefault();for(const event of (()=>{const l=e.getCoalescedEvents?.();return l&&l.length?l:[e];})()){if(active.stroke.points.length<4000)active.stroke.points.push(point(event));}draw();},options);
  for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,e=>{if(active?.id===e.pointerId)finish();},options);
  aside.querySelectorAll('[data-tool]').forEach(button=>button.addEventListener('click',()=>{finish();tool=button.dataset.tool;aside.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));},options));
  aside.querySelector('[data-undo]').addEventListener('click',()=>{finish();if(backup){strokes=backup;backup=null;}else strokes.pop();persist();draw();},options);
@@ -29,5 +29,8 @@ export function mountWhiteboard(work,{profileId,activityId,storage}){
  toggle.addEventListener('click',()=>{finish();const hidden=!aside.hidden;aside.hidden=hidden;shell.classList.toggle('board-closed',hidden);toggle.textContent=hidden?'Ouvrir mon brouillon':'Masquer mon brouillon';toggle.setAttribute('aria-expanded',String(!hidden));},options);
  window.addEventListener('pagehide',finish,options);document.addEventListener('visibilitychange',()=>{if(document.hidden)finish();},options);
  draw();
- return {destroy(){if(destroyed)return;destroyed=true;finish();abort.abort();}};
+ return {clear(){finish();strokes=[];backup=null;persist();draw();},destroy(){if(destroyed)return;destroyed=true;finish();abort.abort();}};
 }
+
+// Tableau blanc libre pour les calculs (stylet), sans activité à côté : un petit rappel de trucs et toute la place pour écrire.
+export const freeBoardMarkup=()=>`<section class="wb-free" aria-label="Mon tableau blanc"><div class="tb-top"><button data-action="home">‹ Mon monde</button><span>✏️ Mon tableau blanc</span></div><div class="adventure-layout"><div class="lesson-work wb-work"><h2>Mes calculs</h2><p>Écris avec ton crayon : colonnes, bonds sur la droite numérique, dessins. Rien n’est envoyé : ça reste sur cet appareil.</p><ul class="wb-tips"><li><strong>Addition :</strong> +1 d’un côté, −1 de l’autre.</li><li><strong>Soustraction :</strong> même changement des deux côtés.</li><li><strong>Avant de répondre :</strong> ma réponse a-t-elle du bon sens ?</li></ul></div></div></section>`;
