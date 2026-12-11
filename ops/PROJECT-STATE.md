@@ -1,3 +1,10 @@
+# Problème en tableau et fond en tableau — 11 décembre 2026 (America/Toronto)
+- Demande du parent : pour une question de logique ou « qu'est-ce qu'il faut calculer », Liana a besoin d'un tableau comme dans ses examens.
+- Livré (branche claude/probleme-tableau) : (1) cinquième jeu de « Maths et logique », « Problème en tableau » : tableau Article / Indice / Prix (« x $ de moins que y $ », chaîne d'additions, « N dizaines de plus que l'article 1 », prix écrit, somme, « nombre pair entre »), puis total des articles obligatoires, reste du budget et choix des articles abordables; indice après erreur, case vide non comptée comme erreur, étoile à 7 étapes sur 9 du premier coup; problèmes générés avec une graine (4 thèmes sans nom d'enfant de la famille). (2) Le tableau blanc a une case « Fond en tableau » (colonnes et lignes) en plus du quadrillage.
+- Preuves : test de justesse sur 300 problèmes (totaux, reste, articles abordables, indices); parcours Chromium headless du jeu complet (erreur puis correction, étapes 1 à 4, étoile au menu), 0 erreur JS. Pas testé avec un vrai Apple Pencil/Safari.
+- En attente : essai réel par Liana; ajuster la difficulté (plus d'étapes, budgets plus grands) selon ses résultats; version 1re année non faite.
+- Prochaine action : vérifier la version en ligne.
+
 # Tableau blanc pour les calculs (stylet) — 11 décembre 2026 (America/Toronto)
 - Demande du parent : un tableau blanc pour les calculs de Liana avec l'Apple Pencil.
 - Livré (branche claude/tableau-maths) : le brouillon existant (traits au stylet, pression, gomme, annuler, quadrillage, « écrire au doigt » désactivé par défaut pour éviter la paume) est maintenant (1) un écran libre « Mon tableau blanc » dans les maths des deux profils, avec rappel des trucs de calcul; (2) à côté du jeu « Maths et logique », nettoyé à chaque question. Brouillons gardés seulement sur l'appareil, par profil. Correction : un mouvement sans événement groupé n'est plus perdu. Le mode simplifié cachait le brouillon; il est réaffiché dans ces deux écrans seulement.
