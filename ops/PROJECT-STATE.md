@@ -3,8 +3,9 @@
 - Livré (branche globe) : dossier `meridien/` (index, app, earth, stories, style, earth.svg) + `src/earth-entry.css`; 4 modifications : lien flottant « Le globe » en bas au centre dans index.html, `meridien` ajouté à la copie de `ops/build.mjs`, `act('meridien')` dans src/app.js, tuile « Le globe » en tête de « play » dans src/child-navigation.js. `vercel.json` non modifié.
 - Revue avant fusion : aucun appel réseau, aucune ressource externe; l'image de la Terre est intégrée (data:), compatible avec le CSP existant; la voix utilise la synthèse du navigateur.
 - Preuves : suite complète 0 échec; build copie `dist/meridien/`; parcours Chromium headless (lien visible, page du globe avec 12 lieux, bouton « Écouter l'histoire », « ‹ L'atelier » revient à l'app, 0 erreur JS). Non testé : iPad/Safari réel, WebGL et voix sur l'appareil.
-- En attente : essai réel sur l'iPad (rotation au doigt, lecture vocale, retour); vérifier la version en ligne.
-- Prochaine action : confirmer https://educ-ecole.vercel.app/meridien/ après déploiement.
+- En ligne : PR 200, SHA aa164fe, statut Vercel « educ-ecole » success; /meridien/, /meridien/app.js et /meridien/earth.svg répondent 200; la page d'accueil en ligne contient le lien « Le globe ».
+- En attente : essai réel sur l'iPad (rotation au doigt, lecture vocale, retour).
+- Prochaine action : le parent essaie le globe sur l'iPad et signale ce qui ne va pas.
 
 # Problème en tableau et fond en tableau — 11 décembre 2026 (America/Toronto)
 - Demande du parent : pour une question de logique ou « qu'est-ce qu'il faut calculer », Liana a besoin d'un tableau comme dans ses examens.
