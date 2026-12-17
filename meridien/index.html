@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#071018">
+<title>Le globe</title>
+<link rel="stylesheet" href="/meridien/style.css">
+</head>
+<body>
+<a class="back" href="/">‹ L’atelier</a>
+<canvas id="view"></canvas>
+<div id="dots"></div>
+<button id="listen" type="button">Écouter l'histoire</button>
+<section id="card">
+  <p id="where"></p>
+  <h1 id="title"></h1>
+  <div id="chapters"></div>
+  <p id="text"></p>
+  <div class="voice" role="group">
+    <button type="button" id="kid" aria-pressed="true">Enfants</button>
+    <button type="button" id="adult" aria-pressed="false">Adultes</button>
+  </div>
+</section>
+<nav id="list" aria-label="Lieux"></nav>
+<script type="module" src="/meridien/app.js"></script>
+</body>
+</html>

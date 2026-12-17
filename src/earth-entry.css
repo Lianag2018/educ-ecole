@@ -1,0 +1,30 @@
+.earth-entry {
+  position: fixed;
+  z-index: 90;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 108px;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.earth-entry img {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #f4c95d;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+  background: #1d4e89;
+}
+.earth-entry span {
+  background: #f4c95d;
+  color: #1b1406;
+  font: 700 0.95rem/1 "Avenir Next", "Segoe UI", sans-serif;
+  border-radius: 999px;
+  padding: 6px 10px;
+}

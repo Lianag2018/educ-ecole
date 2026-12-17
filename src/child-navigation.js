@@ -75,6 +75,7 @@ export function childHome(p,day){
   ...(older?[hubTile('Mémoire des nombres','🧠','data-action="memory-games"'),hubTile('Maths et logique','🧩','data-action="math-logic"')]:[])
  ];
  const play=[
+  hubTile('Le globe','<img src="/meridien/earth.svg" alt="" width="72" height="72">','data-action="meridien"'),
   hubTile('Chansons','🎵','data-action="songs-world"'),hubTile('Vidéos et défis','🎬','data-action="videos-french"'),hubTile('Un prof et sa guitare','🎸','data-action="videos-prof"'),hubTile('Maître Lucas','🎓','data-action="videos-lucas"'),
   hubTile('Notre voyage','🏝️','data-action="adventure"'),...(older?[hubTile('Mon archipel Squishy','🫧','data-action="squishy"')]:[]),hubTile('Mon coffre','🎁','data-action="rewards"')
  ];
