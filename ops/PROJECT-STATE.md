@@ -1,3 +1,11 @@
+# Le globe (page /meridien/) — 17 décembre 2026 (America/Toronto)
+- Demande du parent : ajouter « le globe » (Terre à tourner, 12 lieux, histoires lues à voix haute, voix Enfants/Adultes). Fichiers fournis par le parent dans un dépôt de lecture (luxurahair/globe-educ-ecole, commit 19c2702); rien n'a été écrit dans ce dépôt.
+- Livré (branche globe) : dossier `meridien/` (index, app, earth, stories, style, earth.svg) + `src/earth-entry.css`; 4 modifications : lien flottant « Le globe » en bas au centre dans index.html, `meridien` ajouté à la copie de `ops/build.mjs`, `act('meridien')` dans src/app.js, tuile « Le globe » en tête de « play » dans src/child-navigation.js. `vercel.json` non modifié.
+- Revue avant fusion : aucun appel réseau, aucune ressource externe; l'image de la Terre est intégrée (data:), compatible avec le CSP existant; la voix utilise la synthèse du navigateur.
+- Preuves : suite complète 0 échec; build copie `dist/meridien/`; parcours Chromium headless (lien visible, page du globe avec 12 lieux, bouton « Écouter l'histoire », « ‹ L'atelier » revient à l'app, 0 erreur JS). Non testé : iPad/Safari réel, WebGL et voix sur l'appareil.
+- En attente : essai réel sur l'iPad (rotation au doigt, lecture vocale, retour); vérifier la version en ligne.
+- Prochaine action : confirmer https://educ-ecole.vercel.app/meridien/ après déploiement.
+
 # Problème en tableau et fond en tableau — 11 décembre 2026 (America/Toronto)
 - Demande du parent : pour une question de logique ou « qu'est-ce qu'il faut calculer », Liana a besoin d'un tableau comme dans ses examens.
 - Livré (branche claude/probleme-tableau) : (1) cinquième jeu de « Maths et logique », « Problème en tableau » : tableau Article / Indice / Prix (« x $ de moins que y $ », chaîne d'additions, « N dizaines de plus que l'article 1 », prix écrit, somme, « nombre pair entre »), puis total des articles obligatoires, reste du budget et choix des articles abordables; indice après erreur, case vide non comptée comme erreur, étoile à 7 étapes sur 9 du premier coup; problèmes générés avec une graine (4 thèmes sans nom d'enfant de la famille). (2) Le tableau blanc a une case « Fond en tableau » (colonnes et lignes) en plus du quadrillage.
