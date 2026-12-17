@@ -34,6 +34,8 @@ html, body {
   transform: scale(1.25);
 }
 .back {
+  display: inline-flex;
+  align-items: center;
   position: fixed;
   z-index: 5;
   top: max(12px, env(safe-area-inset-top));
@@ -65,11 +67,15 @@ html, body {
 #card {
   position: fixed;
   z-index: 4;
-  top: max(64px, calc(env(safe-area-inset-top) + 52px));
+  top: max(72px, calc(env(safe-area-inset-top) + 64px));
   left: max(12px, env(safe-area-inset-left));
   width: min(22rem, calc(100vw - 24px));
   max-height: 34dvh;
   overflow: auto;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(7, 16, 24, 0.72);
   -webkit-overflow-scrolling: touch;
 }
 #where, #text, h1 {
@@ -122,4 +128,38 @@ button[aria-pressed="true"], #list button[aria-current="true"] {
   #card {
     max-height: 22dvh;
   }
+}
+
+#zoombar {
+  position: fixed;
+  z-index: 6;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#zoombar button {
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: #f4c95d;
+  color: #1b1406;
+  font: 700 1.9rem/1 "Avenir Next", sans-serif;
+  touch-action: manipulation;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+#credit {
+  position: fixed;
+  z-index: 3;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(6px, env(safe-area-inset-bottom));
+  margin: 0;
+  font-size: 0.7rem;
+  opacity: 0.6;
+}
+@media (max-width: 800px) {
+  #zoombar { bottom: calc(150px + env(safe-area-inset-bottom)); }
+  #credit { display: none; }
 }

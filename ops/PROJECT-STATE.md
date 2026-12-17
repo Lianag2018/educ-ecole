@@ -1,3 +1,11 @@
+# Globe : image nette, zoom et centrage — 17 décembre 2026 (America/Toronto)
+- Demande du parent : améliorer la vision et le détail du globe en zoom (réseau Google Earth permis).
+- Constat : la Terre n'avait que 768×384 px et aucun zoom; le globe ne se tournait pas vers le lieu choisi; les points des lieux étaient mal placés; texte superposé au bouton de retour.
+- Livré (branche globe-zoom) : carte du monde 4096×2048 (NASA GIBS « Blue Marble », domaine public, assemblée à partir des tuiles niveau 3 puis hébergée avec l'app, ~1 Mo; crédit affiché dans la page); mipmaps; zoom ×1 à ×4 (pincer, molette, boutons + et −); le lieu choisi se centre et s'agrandit; points de lieux recalculés; glisser dans le sens naturel; éclairage fixe; fond derrière le texte. Aucun réseau à l'exécution, `vercel.json` non modifié. Google Earth n'est pas utilisé : ses images ne sont pas libres d'intégration (clé et conditions Google).
+- Preuves : suite complète 0 échec; build copie earth.jpg; Chromium headless : captures (New York, Agra, Paris recentrés, points sur les bons lieux), glisser, molette et boutons modifient la vue, 0 erreur JS. Non testé : iPad/Safari réel (WebGL, pincer, performance).
+- Limite : détail continental (relief, côtes, grandes villes non visibles); pour des détails plus fins il faudrait des tuiles réseau (ajout au CSP de vercel.json, décision du parent).
+- Prochaine action : essai sur l'iPad (pincer, fluidité); vérifier la version en ligne.
+
 # Le globe (page /meridien/) — 17 décembre 2026 (America/Toronto)
 - Demande du parent : ajouter « le globe » (Terre à tourner, 12 lieux, histoires lues à voix haute, voix Enfants/Adultes). Fichiers fournis par le parent dans un dépôt de lecture (luxurahair/globe-educ-ecole, commit 19c2702); rien n'a été écrit dans ce dépôt.
 - Livré (branche globe) : dossier `meridien/` (index, app, earth, stories, style, earth.svg) + `src/earth-entry.css`; 4 modifications : lien flottant « Le globe » en bas au centre dans index.html, `meridien` ajouté à la copie de `ops/build.mjs`, `act('meridien')` dans src/app.js, tuile « Le globe » en tête de « play » dans src/child-navigation.js. `vercel.json` non modifié.
