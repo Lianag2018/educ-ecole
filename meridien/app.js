@@ -3,6 +3,7 @@ import { earthSrc } from "./earth.js";
 import { photos } from "./photos.js";
 import { vertexSource, fragmentSource } from "./shaders.js";
 import { sunPosition } from "./sun.js";
+import { createMap } from "./carte.js";
 
 const canvas = document.querySelector("#view");
 const dots = document.querySelector("#dots");
@@ -247,7 +248,14 @@ window.addEventListener("resize", resize);
 resize();
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-function setZoom(z){ tZoom = clamp(z, ZMIN, ZMAX); }
+let overshoot = 0;
+function setZoom(z){
+  if (z > ZMAX && tZoom >= ZMAX - 0.01){
+    overshoot += Math.log(z / tZoom);
+    if (overshoot > 0.18){ overshoot = 0; openStreets(); return; }
+  } else if (z < ZMAX * 0.95){ overshoot = 0; }
+  tZoom = clamp(z, ZMIN, ZMAX);
+}
 
 function stepSun(){
   const now = performance.now();
@@ -257,7 +265,7 @@ function stepSun(){
     const hours = dt * HOURS_PER_SECOND;
     simMs += hours * 3600000;
     // Globe entier : la Terre tourne vers l'est sous le soleil; en gros plan, la vue reste sur le lieu.
-    if (zoom < 2.5){
+    if (zoom < 2.5 && !carte.isOpen){
       const turn = hours * 15 * D2R;
       rot -= turn; tRot -= turn;
     }
@@ -266,7 +274,58 @@ function stepSun(){
   }
   sun = sunPosition(simMs);
   updateClock();
+  if (carte.isOpen){
+    const c = carte.center();
+    const la = c.lat * D2R, lo = c.lon * D2R;
+    const up = Math.cos(la) * Math.cos(lo) * sun.vec[0] + Math.sin(la) * sun.vec[1] - Math.cos(la) * Math.sin(lo) * sun.vec[2];
+    const nuit = clamp((0.06 - up) / 0.14, 0, 1);
+    carte.setNight(nuit);
+    mapNote.hidden = nuit < 0.6;
+  }
 }
+
+// ---- Vue rues : carte satellite autour du centre de la vue ----
+const mapCanvas = document.querySelector("#map");
+const mapExit = document.querySelector("#map-exit");
+const mapLayers = document.querySelector("#map-layers");
+const mapNote = document.querySelector("#map-note");
+const creditEl = document.querySelector("#credit");
+const creditGlobe = creditEl.textContent;
+const carte = createMap(mapCanvas, { onZoomOutMax: () => closeStreets() });
+function setLayer(name){
+  carte.setLayer(name);
+  document.querySelector("#layer-satellite").setAttribute("aria-pressed", name === "satellite" ? "true" : "false");
+  document.querySelector("#layer-plan").setAttribute("aria-pressed", name === "plan" ? "true" : "false");
+  creditEl.textContent = carte.credit();
+}
+function openStreets(){
+  if (carte.isOpen) return;
+  let lon = (tRot - Math.PI / 2) / D2R;
+  lon = lon - 360 * Math.floor((lon + 180) / 360);
+  carte.open(tTilt / D2R, lon, 9);
+  document.body.classList.add("map-open");
+  mapExit.hidden = false;
+  mapLayers.hidden = false;
+  creditEl.style.display = "block";
+  setLayer(carte.layer);
+  togglePhoto(false);
+}
+function closeStreets(){
+  if (!carte.isOpen) return;
+  const c = carte.close();
+  document.body.classList.remove("map-open");
+  mapExit.hidden = true;
+  mapLayers.hidden = true;
+  mapNote.hidden = true;
+  creditEl.textContent = creditGlobe;
+  creditEl.style.display = "";
+  aim({ lat: c.lat, lon: c.lon }, 8);
+  rot = tRot; tilt = tTilt;
+}
+document.querySelector("#street").addEventListener("click", openStreets);
+mapExit.addEventListener("click", closeStreets);
+document.querySelector("#layer-satellite").addEventListener("click", () => setLayer("satellite"));
+document.querySelector("#layer-plan").addEventListener("click", () => setLayer("plan"));
 
 let sun = sunPosition(simMs);
 const clockEl = document.querySelector("#clock");
@@ -294,6 +353,7 @@ nowBtn.addEventListener("click", () => { setPlaying(false); simMs = Date.now(); 
 
 function draw(){
   stepSun();
+  if (carte.isOpen){ requestAnimationFrame(draw); return; }
   rot += (tRot - rot) * 0.14;
   tilt += (tTilt - tilt) * 0.14;
   zoom += (tZoom - zoom) * 0.16;
@@ -340,7 +400,7 @@ function togglePhoto(open){
   document.body.classList.toggle("photo-open", open);
 }
 photo.addEventListener("click", () => togglePhoto(!photo.classList.contains("big")));
-window.addEventListener("keydown", (event) => { if (event.key === "Escape") togglePhoto(false); });
+window.addEventListener("keydown", (event) => { if (event.key === "Escape"){ togglePhoto(false); closeStreets(); } });
 
 function show(){
   showPhoto();
@@ -459,10 +519,11 @@ canvas.addEventListener("pointercancel", release);
 window.addEventListener("wheel", (event) => {
   if (event.target.closest("#card, #list")) return;
   event.preventDefault();
+  if (carte.isOpen){ carte.zoomWheel(event.deltaY, event.clientX, event.clientY); return; }
   setZoom(tZoom * Math.exp(-event.deltaY * 0.0015));
 }, { passive: false });
-document.querySelector("#zoom-in").addEventListener("click", () => setZoom(tZoom * 1.5));
-document.querySelector("#zoom-out").addEventListener("click", () => setZoom(tZoom / 1.5));
+document.querySelector("#zoom-in").addEventListener("click", () => { if (carte.isOpen) carte.zoomBy(1.5); else setZoom(tZoom * 1.5); });
+document.querySelector("#zoom-out").addEventListener("click", () => { if (carte.isOpen) carte.zoomBy(1 / 1.5); else setZoom(tZoom / 1.5); });
 
 aim(place, 1.3);
 rot = tRot;
