@@ -94,6 +94,7 @@ import {attemptResult,subjects,rows,decompose,stories,mathCards,social,settings,
 import {localHint,schoolContext,VoiceController} from './tutor.js';
 import {skills,bank} from './content.js';
 import {fresh,load,save,select,answer,generate,today,KEY} from './engine.js';
+import {armVeille} from './veille.js';
 const app=document.querySelector('#app');
 const tutorVoice=new VoiceController();
 const reader=new NarrationSpeaker({fallback:new OnlineNarrator({device:new ReadingSpeaker(),peek:peekPage,warm:t=>prefetchStoryAudio(t,profile().id),canUse:()=>!state.readingVoiceURI})});
@@ -619,3 +620,4 @@ window.addEventListener('pagehide',()=>grokLive.stop());document.addEventListene
 
 syncSounds(true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncSounds();});
 seedFamilyContent().then(changed=>{if(changed&&['private-stories','home'].includes(view))render();}).catch(()=>{});
+armVeille({canStart:()=>view==='home'&&!recording&&!document.querySelector('.reward-party')});

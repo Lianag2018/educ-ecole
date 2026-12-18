@@ -107,6 +107,7 @@ const params = new URLSearchParams(location.search);
 const fixed = Date.parse(params.get("heure") || "");
 let simMs = Number.isFinite(fixed) ? fixed : Date.now();
 let playing = false;
+const veille = params.get("veille") === "1";
 let lastFrame = 0;
 const HOURS_PER_SECOND = 0.5;     // « voir un jour passer » : 24 h en 48 s
 
@@ -271,6 +272,10 @@ function stepSun(){
     }
   } else if (!Number.isFinite(fixed)){
     simMs = Date.now();
+  }
+  if (veille){
+    const turn = dt * 0.04;
+    rot -= turn; tRot -= turn;
   }
   sun = sunPosition(simMs);
   updateClock();
@@ -543,6 +548,14 @@ document.querySelector("#zoom-in").addEventListener("click", () => { if (carte.i
 document.querySelector("#zoom-out").addEventListener("click", () => { if (carte.isOpen) carte.zoomBy(1 / 1.5); else setZoom(tZoom / 1.5); });
 
 aim(place, 1.3);
+if (veille){
+  document.body.classList.add("veille");
+  document.querySelector("#veille-hint").hidden = false;
+  tTilt = 0.42;
+  tZoom = 1.12;
+  const leave = () => location.replace("/");
+  setTimeout(() => { for (const type of ["pointerdown", "keydown"]) window.addEventListener(type, leave, { once: true }); }, 800);
+}
 rot = tRot;
 tilt = tTilt;
 zoom = tZoom;
