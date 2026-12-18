@@ -253,7 +253,8 @@ function draw(){
 }
 
 function showPhoto(){
-  const item = photos[place.id];
+  const base = photos[place.id];
+  const item = base && ((base.chapters && base.chapters[chapter.id]) || base);
   photo.hidden = !item;
   if (!item) return;
   if (photoImg.getAttribute("src") !== item.src) photoImg.src = item.src;

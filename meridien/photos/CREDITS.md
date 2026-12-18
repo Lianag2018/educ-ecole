@@ -14,3 +14,12 @@ Photos de Wikimedia Commons, recadrées et réduites (800×500) pour l'applicati
 - gizeh.jpg — Ricardo Liberato, CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg
 - acropole.jpg — A.Savin, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg
 - quebec.jpg — Gabriel Picard, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Vieux-Qu%C3%A9bec_-_Vue_a%C3%A9rienne_2024_(1).jpg
+- mexique.jpg — Comisión Mexicana de Filmaciones, CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Z%C3%B3calo,_Ciudad_de_M%C3%A9xico_(32846556446)_(cropped).jpg
+- mexique_merveilles.jpg — Jackhynes, domaine public — https://commons.wikimedia.org/wiki/File:View_from_Pyramide_de_la_luna.jpg
+- mexique_plages.jpg — Fabienne Tomaschewski, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Autre_partie_des_Ruines_de_Tulum.jpg
+- cuba.jpg — RenaatPeeters, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:DJI_0197_crp_wiki.jpg
+- cuba_merveilles.jpg — Dominique Michel, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Vi%C3%B1ales.jpg
+- cuba_plages.jpg — Laslovarga, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Aerial_photo_of_Varadero_16.JPG
+- dominicaine.jpg — Mariordo (Mario Roberto Durán Ortiz), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Fortaleza_Ozama_CCSD_11_2017_7145.jpg
+- dominicaine_merveilles.jpg — Anton Bielousov, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Los_Haitises_Park.jpeg
+- dominicaine_plages.jpg — Emmanuell Núñez Suriel, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Punta_Cana_29_april_2012.jpg
