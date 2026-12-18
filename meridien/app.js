@@ -111,7 +111,7 @@ let lastFrame = 0;
 const HOURS_PER_SECOND = 0.5;     // « voir un jour passer » : 24 h en 48 s
 
 // ---- Détail : tuiles NASA GIBS (domaine public) chargées autour de la zone regardée ----
-const GIBS = "https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/BlueMarble_ShadedRelief_Bathymetry/default/500m";
+const GIBS = "https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/BlueMarble_NextGeneration/default/2004-08-01/500m";
 const DS = 2048, MAXLV = 7, DET_MIN_ZOOM = 3.5;
 const D2R = Math.PI / 180;
 const detCanvas = document.createElement("canvas");

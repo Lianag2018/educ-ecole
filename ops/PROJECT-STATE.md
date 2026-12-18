@@ -1,3 +1,10 @@
+# Globe : Terre plus réaliste — 18 décembre 2026 (America/Toronto)
+- Constat du parent : « la résolution et le réalisme de la terre pas terrible ».
+- Livré (branche terre-realiste) : carte de base remplacée par NASA Blue Marble Next Generation (photographique, océans profonds; ancienne : relief ombré à océans bleu vif), même taille 4096×2048 (~1 Mo), détail NASA aux niveaux 4 à 7 pris sur la même couche; shader : océans enrichis en bleu, reflet du soleil sur la mer (du côté jour), atmosphère (liseré bleu sur le bord et halo autour du globe, plus fort du côté du soleil). Correction d'un défaut de la PR précédente : le bouton « Rues » avait une police trop grande (règle CSS plus spécifique ailleurs).
+- Preuves : suite complète 0 échec; Chromium avec vraie CSP : globe entier, zoom sur l'Italie avec 35 tuiles NASA, 0 erreur. NON testé : iPad/Safari réel.
+- Limite : la résolution native de cette couche NASA est ~500 m par pixel; pour voir plus fin que cela, utiliser « Rues » (satellite Esri). Essai de nuages réels abandonné (image du jour trop bruitée : bandes de capteur, glace prise pour des nuages).
+- Prochaine action : le parent regarde le rendu sur l'iPad; si encore insuffisant, préciser ce qui manque (couleurs, netteté en zoom moyen, nuages, relief).
+
 # Globe : belle voix de la narratrice — 18 décembre 2026 (America/Toronto)
 - Demande du parent : la voix du globe était moins belle qu'ailleurs; accord explicite « Oui » (≈ 1 $ de crédits OpenAI) pour générer les enregistrements.
 - Livré (branche voix-globe) : les 180 textes du globe (15 lieux × 6 chapitres × enfants/adultes, ≈ 51 000 caractères) ajoutés au catalogue de narration (`ops/narration-catalog.mjs`, voix Coral, consigne « narratrice de documentaire », débit .95); garde-fous relevés de 2300 à 2600 clips et de 150 000 à 200 000 caractères (`generate-narration.mjs` + 2 tests). Le globe lit le manifeste `/audio/manifest.json` et joue le MP3 du texte affiché; sinon retombe sur la voix de l'appareil. Aucune clé ni donnée d'enfant ajoutée; clés de cache des anciens clips inchangées (aucune régénération).

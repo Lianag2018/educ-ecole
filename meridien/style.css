@@ -268,7 +268,7 @@ body.photo-open #card > :not(#photo) { display: none; }
   cursor: grab;
 }
 #map[hidden] { display: none; }
-#street {
+#zoombar #street {
   width: 56px;
   height: 56px;
   border: 0;
