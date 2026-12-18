@@ -150,6 +150,48 @@ button[aria-pressed="true"], #list button[aria-current="true"] {
   touch-action: manipulation;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
 }
+#sunbar {
+  position: fixed;
+  z-index: 6;
+  left: max(14px, env(safe-area-inset-left));
+  bottom: max(28px, calc(env(safe-area-inset-bottom) + 22px));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: min(46vw, 420px);
+}
+#sunbar #clock {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(7, 16, 24, 0.72);
+  font-size: 0.85rem;
+}
+#sunbar button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 22px;
+  background: #f4c95d;
+  color: #1b1406;
+  font: 700 0.95rem/1 "Avenir Next", sans-serif;
+  touch-action: manipulation;
+}
+@media (max-width: 800px) {
+  #sunbar {
+    top: max(12px, env(safe-area-inset-top));
+    bottom: auto;
+    left: auto;
+    right: max(12px, env(safe-area-inset-right));
+    justify-content: flex-end;
+    max-width: 58vw;
+  }
+  #sunbar #clock { order: 2; text-align: right; }
+}
+#sunbar #sun-now { background: rgba(244, 201, 93, 0.22); color: #f4c95d; }
+#sunbar #sun-play[aria-pressed="true"] { background: #fff; }
 #credit {
   position: fixed;
   z-index: 3;

@@ -12,6 +12,8 @@ uniform vec2 uRes;
 uniform float uRot;
 uniform float uTilt;
 uniform float uZoom;
+uniform sampler2D uNight;
+uniform vec3 uSun;
 ${withDetail ? "uniform sampler2D uDet;\nuniform vec4 uBox;" : ""}
 void main(){
   float hs = min(uRes.x, uRes.y) * 0.5;
@@ -38,11 +40,19 @@ ${withDetail ? `
   float feather = smoothstep(0.0, 0.05, min(min(q.x, 1.0 - q.x), min(q.y, 1.0 - q.y)));
   col = mix(col, dt.rgb, dt.a * feather * inside);
 ` : ""}
-  float light = 0.62 + 0.55 * max(0.0, dot(v, normalize(vec3(-0.35, 0.45, 0.82))));
+  float sd = dot(n, normalize(uSun));
+  float dayK = smoothstep(-0.1, 0.14, sd);
+  float sunK = 0.5 + 0.62 * clamp(sd, 0.0, 1.0);
+  vec3 dayCol = col * sunK;
+  float dusk = 1.0 - smoothstep(0.0, 0.22, abs(sd + 0.02));
+  dayCol = dayCol + vec3(0.55, 0.22, 0.05) * dusk * 0.16 * dayK;
+  vec3 nl = texture2D(uNight, vec2(u, w)).rgb;
+  vec3 nightCol = nl * 1.9 + col * 0.045;
+  vec3 lit = mix(nightCol, dayCol, dayK);
   float edge = clamp((R - r) / (0.02 / uZoom), 0.0, 1.0);
   float tilted = 1.0 - v.z;
   float haze = 1.0 - 0.35 * tilted * tilted;
-  vec3 sphere = col * light * haze * edge;
+  vec3 sphere = lit * haze * edge;
   vec3 sky = vec3(0.027, 0.063, 0.094);
   gl_FragColor = vec4(r > R ? sky : sphere, 1.0);
 }
