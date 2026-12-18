@@ -1,0 +1,10 @@
+html, body { margin: 0; background: #071018; color: #e8eef4; font-family: "Avenir Next", "Segoe UI", sans-serif; }
+body { padding: 12px 16px 24px; }
+.back { display: inline-block; color: #071018; background: #f4c95d; text-decoration: none; font-weight: 700; border-radius: 999px; padding: 8px 14px; }
+h1 { margin: 10px 0 4px; font-size: 1.3rem; }
+p { margin: 0 0 10px; }
+#grid { display: flex; flex-wrap: wrap; gap: 12px; }
+figure { margin: 0; width: 300px; }
+figure canvas { display: block; width: 300px; height: 200px; background: #000; }
+figcaption { font-size: 0.85rem; margin-top: 3px; }
+#info { font-size: 0.8rem; white-space: pre-wrap; opacity: 0.85; }
