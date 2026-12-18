@@ -1,3 +1,10 @@
+# Globe : correction du grain sur iPad et photos en paysage — 18 décembre 2026 (America/Toronto)
+- Constat du parent (photo de l'iPad) : moitié droite du globe (à l'est du méridien de Greenwich) granuleuse et sombre, coupure nette au milieu; photo de la tour Eiffel (fond flou) moins belle que le globe.
+- Cause probable : l'astuce de dessin des dérivées (`fwidth`, couture de la carte) donne un calcul de netteté faux sur la puce de l'iPad, donc l'image la plus fine est échantillonnée sans lissage (grain). Non reproductible sur l'ordinateur de test (Chromium/SwiftShader).
+- Livré (branche globe-fix-ipad) : astuce `fwidth` retirée (reste une couture très fine à l'antiméridien, dans le Pacifique); plus de `return` anticipé dans le dessin; le détail NASA ne s'active qu'à partir de ×3,5 et seulement s'il est plus fin que la carte de base; photos de la tour Eiffel, de la Statue de la Liberté et du Christ remplacées par des photos en paysage (crédits à jour dans photos.js et CREDITS.md).
+- Preuves : suite complète 0 échec; Chromium : globe sans défaut, 12 photos chargées, 0 erreur. NON vérifié sur l'iPad : la correction du grain est une hypothèse raisonnée, à confirmer par le parent sur l'appareil.
+- Prochaine action : le parent rouvre le globe sur l'iPad (Europe, zoom moyen) et confirme que la moitié droite est nette; sinon envoyer une nouvelle photo.
+
 # Globe : une photo par lieu — 18 décembre 2026 (America/Toronto)
 - Demande du parent : montrer des images de l'histoire de façon simple.
 - Livré (branche globe-photos) : une photo réelle par lieu (12) en haut de la carte d'histoire; toucher la photo l'agrandit, retoucher (ou Échap) la referme; crédit auteur + licence affiché sous la photo. Photos de Wikimedia Commons (CC BY, CC BY-SA, CC0 ou domaine public), recadrées/réduites à 800×500 (~900 Ko en tout), hébergées avec l'app : aucune requête réseau de plus, `vercel.json` non modifié. Crédits détaillés et liens dans `meridien/photos/CREDITS.md`.

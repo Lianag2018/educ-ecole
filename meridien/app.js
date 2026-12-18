@@ -29,12 +29,11 @@ let gesture = null;
 let speaking = false;
 let timer = 0;
 
-const hasDeriv = !!gl.getExtension("OES_standard_derivatives");
 const vs = `
 attribute vec2 a;
 void main(){ gl_Position = vec4(a, 0.0, 1.0); }
 `;
-const fs = (hasDeriv ? "#extension GL_OES_standard_derivatives : enable\n" : "") + `
+const fs = `
 precision highp float;
 uniform sampler2D uTex;
 uniform vec2 uRes;
@@ -49,7 +48,6 @@ void main(){
   vec2 p = (gl_FragCoord.xy - uRes * 0.5) / hs / uZoom;
   float R = 0.78;
   float r = length(p);
-  if(r > R){ gl_FragColor = vec4(0.027, 0.063, 0.094, 1.0); return; }
   float z = sqrt(max(0.0, R*R - r*r));
   vec3 v = normalize(vec3(p, z));
   float ct = cos(uTilt), st = sin(uTilt);
@@ -58,8 +56,6 @@ void main(){
   n = vec3(c*n.x + s*n.z, n.y, -s*n.x + c*n.z);
   float u = 0.5 - atan(n.z, n.x) / 6.2831853;
   float w = 0.5 - asin(clamp(n.y, -1.0, 1.0)) / 3.1415926;
-  float u2 = fract(u + 0.5) - 0.5;
-` + (hasDeriv ? "  if(fwidth(u2) < fwidth(u)) u = u2;\n" : "") + `
   vec3 col = texture2D(uTex, vec2(u, w)).rgb;
   float lonR = -atan(n.z, n.x);
   float latR = asin(clamp(n.y, -1.0, 1.0));
@@ -73,7 +69,9 @@ void main(){
   float light = 0.62 + 0.55 * max(0.0, dot(v, normalize(vec3(-0.35, 0.45, 0.82))));
   float edge = smoothstep(R, R - 0.02 / uZoom, r);
   float haze = 1.0 - 0.35 * pow(1.0 - v.z, 2.0);
-  gl_FragColor = vec4(col * light * haze * edge, 1.0);
+  vec3 sphere = col * light * haze * edge;
+  vec3 sky = vec3(0.027, 0.063, 0.094);
+  gl_FragColor = vec4(r > R ? sky : sphere, 1.0);
 }
 `;
 
@@ -133,7 +131,7 @@ img.src = earthSrc;
 
 // ---- Détail : tuiles NASA GIBS (domaine public) chargées autour de la zone regardée ----
 const GIBS = "https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/BlueMarble_ShadedRelief_Bathymetry/default/500m";
-const DS = 2048, MAXLV = 7, DET_MIN_ZOOM = 2.2;
+const DS = 2048, MAXLV = 7, DET_MIN_ZOOM = 3.5;
 const D2R = Math.PI / 180;
 const detCanvas = document.createElement("canvas");
 detCanvas.width = detCanvas.height = DS;
@@ -240,7 +238,7 @@ function watchDetail(){
   calm = still ? calm + 1 : 0;
   if (calm !== 20) return;
   const b = wantedBox();
-  if (!b) return;
+  if (!b || chooseLevel(b) <= 3) return;
   const key = `${chooseLevel(b)}|${Math.round(b.lat)}|${Math.round(b.lon)}|${Math.round(b.lonSpan)}`;
   if (key !== detKey) refreshDetail(b);
 }

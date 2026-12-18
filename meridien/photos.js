@@ -1,11 +1,11 @@
 export const photos={
  "liberte": {
   "src": "/meridien/photos/liberte.jpg",
-  "credit": "Photo : Christian David · CC BY-SA 4.0"
+  "credit": "Photo : William Warby · CC BY 2.0"
  },
  "eiffel": {
   "src": "/meridien/photos/eiffel.jpg",
-  "credit": "Photo : Benh LIEU SONG · domaine public"
+  "credit": "Photo : Pedro Szekely · CC BY-SA 2.0"
  },
  "colisee": {
   "src": "/meridien/photos/colisee.jpg",
@@ -21,7 +21,7 @@ export const photos={
  },
  "christ": {
   "src": "/meridien/photos/christ.jpg",
-  "credit": "Photo : Arne Müseler · CC BY-SA 3.0 DE"
+  "credit": "Photo : Mucio Scorzelli · CC BY-SA 4.0"
  },
  "machu": {
   "src": "/meridien/photos/machu.jpg",
