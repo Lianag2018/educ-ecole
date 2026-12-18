@@ -1,3 +1,10 @@
+# Globe : Mexique, Cuba, République dominicaine — 18 décembre 2026 (America/Toronto)
+- Demande du parent : l'histoire de ces trois pays, leurs merveilles et leurs plages.
+- Livré (branche pays-caraibes) : 3 nouveaux lieux sur le globe (15 en tout), 6 chapitres chacun, version enfants et adultes, en français québécois : premiers peuples, arrivée des Espagnols, indépendance, culture, merveilles, plages. Une photo par chapitre « Les merveilles » et « Les plages » en plus de la photo principale (`photos.js` accepte `chapters`; `showPhoto` choisit selon le chapitre). 9 photos Wikimedia Commons (CC BY-SA ou domaine public), 800×500, crédits dans `meridien/photos/CREDITS.md`. Aucun réseau ajouté.
+- Preuves : suite complète 0 échec; build OK; Chromium : photos par chapitre chargées avec le bon crédit (Cuba, Mexique), 0 erreur. Non testé : iPad/Safari réel. Faits historiques écrits de mémoire (dates principales); à relire par un adulte.
+- Limite : la photo « plages » du Mexique montre les ruines de Tulum au bord de la mer, pas une plage de sable seule.
+- Prochaine action : PR B (soleil réel, jour/nuit avec lumières NASA) puis PR C (zoom jusqu'aux rues par carte satellite).
+
 # Globe : grain persistant sur iPad (moitié est) — 18 décembre 2026 (America/Toronto)
 - Constat du parent (2e photo de l'iPad, après la PR 205) : la moitié du globe à l'est du méridien de Greenwich reste granuleuse et sombre (points noirs sur les zones claires), coupure nette à Greenwich. L'hypothèse précédente (`fwidth`) est donc fausse ou incomplète. Non reproductible sur l'ordinateur de test (Chromium/SwiftShader). Cause réelle INCONNUE.
 - Livré (branche globe-fix-grain) : dessin du globe déplacé dans `meridien/shaders.js` en deux variantes (de base sans code de détail; avec détail seulement une fois les tuiles NASA chargées et au zoom ≥ ×3,15); `pow` remplacé par un produit; normalisation protégée; page de test `meridien/diag.html` (5 carrés A à E : zone est de Greenwich en 4096 adouci / sans adoucissement / 2048, zone ouest (témoin), globe normal) qui affiche aussi taille max de texture, précision et puce de l'appareil.

@@ -46,5 +46,29 @@ export const photos={
  "quebec": {
   "src": "/meridien/photos/quebec.jpg",
   "credit": "Photo : Gabriel Picard · CC BY-SA 4.0"
+ },
+ "mexique": {
+  "src": "/meridien/photos/mexique.jpg",
+  "credit": "Photo : Comisión Mexicana de Filmaciones · CC BY-SA 2.0 (Zócalo, Mexico)",
+  "chapters": {
+   "merveilles": {"src": "/meridien/photos/mexique_merveilles.jpg", "credit": "Photo : Jackhynes · domaine public (Teotihuacan)"},
+   "plages": {"src": "/meridien/photos/mexique_plages.jpg", "credit": "Photo : Fabienne Tomaschewski · CC BY-SA 4.0 (Tulum)"}
+  }
+ },
+ "cuba": {
+  "src": "/meridien/photos/cuba.jpg",
+  "credit": "Photo : RenaatPeeters · CC BY-SA 4.0 (La Havane)",
+  "chapters": {
+   "merveilles": {"src": "/meridien/photos/cuba_merveilles.jpg", "credit": "Photo : Dominique Michel · CC BY-SA 3.0 (vallée de Viñales)"},
+   "plages": {"src": "/meridien/photos/cuba_plages.jpg", "credit": "Photo : Laslovarga · CC BY-SA 3.0 (Varadero)"}
+  }
+ },
+ "dominicaine": {
+  "src": "/meridien/photos/dominicaine.jpg",
+  "credit": "Photo : Mariordo · CC BY-SA 4.0 (forteresse Ozama, Saint-Domingue)",
+  "chapters": {
+   "merveilles": {"src": "/meridien/photos/dominicaine_merveilles.jpg", "credit": "Photo : Anton Bielousov · CC BY-SA 3.0 (Los Haitises)"},
+   "plages": {"src": "/meridien/photos/dominicaine_plages.jpg", "credit": "Photo : Emmanuell Núñez Suriel · CC BY-SA 3.0 (Punta Cana)"}
+  }
  }
 };
