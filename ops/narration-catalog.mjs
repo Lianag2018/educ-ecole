@@ -12,6 +12,7 @@ import {soundCards} from '../src/sound-cards.js';
 import {soundStoryNarrationTexts,STORY_TRY_AGAIN} from '../src/sound-stories.js';
 import {ruleNarrationTexts} from '../src/spelling-lab.js';
 import {createHash} from 'node:crypto';
+import {places as globePlaces} from '../meridien/stories.js';
 import {bank} from '../src/content.js';
 import {olderReading,mathsFor,socialFor,storyCards} from '../src/learning.js';
 import {oralQuestion,oralFeedback,choiceSpeech,wordLesson,isFrenchWordModel,syllables} from '../src/oral-learning.js';
@@ -31,6 +32,9 @@ export const storyCue=text=>[
  /!/.test(text)?' Les exclamations sont pleines d’enthousiasme.':'',
  /\b(plouf|gloups|tic|tac|zou|chut|miam|hou|rrr|ah|oh)\b/i.test(text)?' Joue les bruits et les petits cris avec beaucoup d’amusement.':''
 ].join('');
+// Le globe : histoires des lieux lues par la même narratrice douce (enfants et adultes), débit un peu plus posé qu'une conversation.
+export const GLOBE_INSTRUCTIONS='Tu es une narratrice de documentaire pour la famille : voix féminine douce, chaleureuse et posée, en français québécois naturel, sans exagérer l’accent. Raconte avec calme et curiosité, avec de vraies pauses aux fins de phrases. Prononce les noms de lieux et de personnes avec soin. Ne lis pas de titres, n’ajoute aucun commentaire.';
+export const globeTexts=globePlaces.flatMap(p=>p.chapters.flatMap(c=>[c.kid,c.adult]));
 export const NATURAL_INSTRUCTIONS=INSTRUCTIONS.replace('Lis lentement et articule clairement', 'Lis à un rythme naturel et fluide, avec une articulation claire, sans étirer les syllabes');
 export function narrationCatalog(){
  // Alignment uses the activity's source collection, not number/operator words
@@ -75,6 +79,7 @@ export function narrationCatalog(){
  // (2300 clips) ne laisse pas de place pour ~330 clips de plus sans décision du parent.
 
  for(const text of rmsNarrationTexts)texts.add(text);
+ const globeSet=new Set(globeTexts);for(const text of globeSet)texts.add(text);
  // Fixed oral feedback and whole-word models contain no child recording.
  for(const text of [...Object.values(ORAL_FEEDBACK),...ORAL_WORD_TEXTS])texts.add(text);
  // Introduce older activities by their instruction, leaving the reading model optional.
@@ -107,10 +112,11 @@ export function narrationCatalog(){
  const natural=phonics.has(text)||isFrenchWordModel(text)||wordModels.has(text)||blends.has(text)||socialTexts.has(text);
  let instructions=natural?'Lis exclusivement en français, avec une prononciation française du Québec claire et usuelle, une voix féminine douce et un débit naturel. Garde chaque mot entier et ses sons liés. Ne chante pas, ne scande pas et n’étire aucune voyelle. Ne rajoute pas de e final ni de nom de lettre. Fais seulement une courte pause entre les phrases. Lis uniquement le texte fourni.':(naturalTexts.has(text)?NATURAL_INSTRUCTIONS:INSTRUCTIONS);
  if(storyTexts.has(text))instructions=STORY_INSTRUCTIONS+storyCue(text);
+ if(globeSet.has(text)&&!baseTexts.has(text)&&!storyTexts.has(text))instructions=GLOBE_INSTRUCTIONS;
  if(natural)instructions+=' Ne bascule jamais en anglais, même pour un mot court. Le u de lune et de lecture est différent du ou de loup. Pain, main et pin ont une voyelle nasale française. Dans choisis, le s entre voyelles se prononce comme z. Dans rapporte, les deux p écrits ne donnent qu’un seul son p. Dans bibliothèque, th se prononce t et que se prononce k. Dans après, le s final est muet et è est une voyelle ouverte.';
  if(text==='Un bateau.')instructions+=' Prononce les deux mots complets : le déterminant « un » puis « bateau ». Fais entendre clairement le déterminant dès le début, sans ajouter de commentaire ni répéter la phrase.';
  if(numericTexts.has(text))instructions+=numericInstructions;
- const speed=storyTexts.has(text)?.92:natural||naturalTexts.has(text)?1:.85;
+ const speed=storyTexts.has(text)?.92:globeSet.has(text)&&instructions===GLOBE_INSTRUCTIONS?.95:natural||naturalTexts.has(text)?1:.85;
  // Preserve all unrelated cache keys. Revised phonics use a new key including
  // their natural generation speed, so old defective clips cannot be reused.
  const key=MODEL+'|'+VOICE+'|'+instructions+'|'+text+(natural?'|speed='+speed:'')+(storyTexts.has(text)?'|story|speed='+speed:'');

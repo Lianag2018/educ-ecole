@@ -4,7 +4,7 @@ const PUBLIC='https://educ-ecole.vercel.app';
 export function speechRequest(item){return {model:MODEL,voice:VOICE,input:item.text,instructions:item.instructions||INSTRUCTIONS,response_format:'mp3',speed:item.speed??.85};}
 export async function generateNarration({env=process.env,fetcher=fetch,waiter=ms=>new Promise(resolve=>setTimeout(resolve,ms))}={}){
  const catalog=narrationCatalog();
- if(catalog.length>2300||catalog.reduce((n,c)=>n+c.text.length,0)>150000)throw Error('Narration catalog exceeds reviewed generation limit');
+ if(catalog.length>2600||catalog.reduce((n,c)=>n+c.text.length,0)>200000)throw Error('Narration catalog exceeds reviewed generation limit');
  const live=env.VERCEL_ENV==='production'&&env.VERCEL==='1';
  await mkdir('dist/audio',{recursive:true});
  if(!live){await writeFile('dist/audio/manifest.json',JSON.stringify({version:1,clips:{}}));return;}

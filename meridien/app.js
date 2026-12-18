@@ -440,7 +440,14 @@ function choose(next){
   if (speaking) speak();
 }
 
+// Belle voix : enregistrements de la narratrice (même manifeste que le reste de l'app); sinon voix de l'appareil.
+let clips = {};
+fetch("/audio/manifest.json").then((r) => r.ok ? r.json() : null).then((m) => { if (m && m.clips) clips = m.clips; }).catch(() => {});
+const player = new Audio();
+player.preload = "auto";
+player.addEventListener("ended", () => { speaking = false; listen.textContent = "Écouter l'histoire"; });
 function stop(){
+  player.pause();
   speaking = false;
   listen.textContent = "Écouter l'histoire";
   if (timer){ clearInterval(timer); timer = 0; }
@@ -450,6 +457,16 @@ function speak(){
   const synth = speechSynthesis;
   const line = mode === "enfant" ? chapter.kid : chapter.adult;
   synth.cancel();
+  player.pause();
+  const file = clips[line];
+  if (file && /^[a-f0-9]{64}\.mp3$/.test(file)){
+    if (timer){ clearInterval(timer); timer = 0; }
+    player.src = "/audio/" + file;
+    speaking = true;
+    listen.textContent = "Stop";
+    player.play().catch(() => { speaking = false; listen.textContent = "Écouter l'histoire"; });
+    return;
+  }
   const utter = new SpeechSynthesisUtterance(line);
   utter.lang = "fr-CA";
   const voices = synth.getVoices();

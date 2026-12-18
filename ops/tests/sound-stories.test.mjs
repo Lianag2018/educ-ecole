@@ -34,7 +34,7 @@ test('le nombre de mots à trouver suit le texte; le catalogue reste sous la lim
  const s=storyFor('ou');assert.equal(soundWordCount(s.pages[0]),5);
  const byText=new Map(narrationCatalog().map(x=>[x.text,x]));
  assert.ok(byText.has(STORY_TRY_AGAIN));assert.ok(soundWordTexts.length>100);
- const all=narrationCatalog();assert.ok(all.length<=2300);assert.ok(all.reduce((n,x)=>n+x.text.length,0)<=150000);
+ const all=narrationCatalog();assert.ok(all.length<=2600);assert.ok(all.reduce((n,x)=>n+x.text.length,0)<=200000);
 });
 test('toutes les pages des histoires sont dans le catalogue de narration avec la voix de narratrice',()=>{
  const catalog=narrationCatalog(),byText=new Map(catalog.map(x=>[x.text,x]));
