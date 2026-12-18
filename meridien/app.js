@@ -1,5 +1,6 @@
 import { places } from "./stories.js";
 import { earthSrc } from "./earth.js";
+import { photos } from "./photos.js";
 
 const canvas = document.querySelector("#view");
 const dots = document.querySelector("#dots");
@@ -9,6 +10,9 @@ const where = document.querySelector("#where");
 const text = document.querySelector("#text");
 const chapters = document.querySelector("#chapters");
 const list = document.querySelector("#list");
+const photo = document.querySelector("#photo");
+const photoImg = document.querySelector("#photo-img");
+const photoCredit = document.querySelector("#photo-credit");
 const kidBtn = document.querySelector("#kid");
 const adultBtn = document.querySelector("#adult");
 
@@ -295,7 +299,23 @@ function draw(){
   requestAnimationFrame(draw);
 }
 
+function showPhoto(){
+  const item = photos[place.id];
+  photo.hidden = !item;
+  if (!item) return;
+  if (photoImg.getAttribute("src") !== item.src) photoImg.src = item.src;
+  photoImg.alt = place.name;
+  photoCredit.textContent = item.credit;
+}
+function togglePhoto(open){
+  photo.classList.toggle("big", open);
+  document.body.classList.toggle("photo-open", open);
+}
+photo.addEventListener("click", () => togglePhoto(!photo.classList.contains("big")));
+window.addEventListener("keydown", (event) => { if (event.key === "Escape") togglePhoto(false); });
+
 function show(){
+  showPhoto();
   where.textContent = place.region;
   title.textContent = place.name;
   text.textContent = mode === "enfant" ? chapter.kid : chapter.adult;

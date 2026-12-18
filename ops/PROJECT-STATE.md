@@ -1,3 +1,10 @@
+# Globe : une photo par lieu — 18 décembre 2026 (America/Toronto)
+- Demande du parent : montrer des images de l'histoire de façon simple.
+- Livré (branche globe-photos) : une photo réelle par lieu (12) en haut de la carte d'histoire; toucher la photo l'agrandit, retoucher (ou Échap) la referme; crédit auteur + licence affiché sous la photo. Photos de Wikimedia Commons (CC BY, CC BY-SA, CC0 ou domaine public), recadrées/réduites à 800×500 (~900 Ko en tout), hébergées avec l'app : aucune requête réseau de plus, `vercel.json` non modifié. Crédits détaillés et liens dans `meridien/photos/CREDITS.md`.
+- Preuves : suite complète 0 échec; Chromium headless : les 12 photos se chargent avec le bon crédit, agrandissement et fermeture OK, paysage et portrait, 0 erreur (CSP réelle).
+- Limite : une seule photo par lieu (pas une image par chapitre); images actuelles des lieux, pas des documents d'époque. Non testé : iPad/Safari réel.
+- Prochaine action : vérifier la version en ligne; si souhaité, ajouter des images d'époque (domaine public) pour « Le chantier » et « D'où ça vient ».
+
 # Globe : détail fin au zoom (tuiles NASA) — 18 décembre 2026 (America/Toronto)
 - Demande du parent : « pas assez de zoom » (photo de l'iPad à ×4 : image floue). Réseau déjà permis par le parent.
 - Livré (branche globe-detail) : zoom jusqu'à ×20; au-delà de ×2,2 la page charge des tuiles NASA GIBS (Blue Marble relief et fonds marins, niveaux 3 à 7, domaine public) autour de la zone regardée, les assemble en une texture de détail et la fond sur la carte de base; rechargement quand la vue s'arrête ailleurs ou plus près; cache de 300 tuiles; hors réseau, la carte de base reste. `vercel.json` : seul ajout `https://gibs.earthdata.nasa.gov` dans `img-src` (rien d'autre, aucun script ni connexion ajoutés). Requêtes d'images sans identifiant ni référent (Referrer-Policy no-referrer); NASA voit l'adresse IP de l'appareil.
