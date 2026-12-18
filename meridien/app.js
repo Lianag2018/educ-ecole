@@ -2,6 +2,7 @@ import { places } from "./stories.js";
 import { earthSrc } from "./earth.js";
 import { photos } from "./photos.js";
 import { vertexSource, fragmentSource } from "./shaders.js";
+import { sunPosition } from "./sun.js";
 
 const canvas = document.querySelector("#view");
 const dots = document.querySelector("#dots");
@@ -43,7 +44,7 @@ function link(withDetail){
   gl.bindAttribLocation(prog, 0, "a");
   gl.linkProgram(prog);
   const at = (name) => gl.getUniformLocation(prog, name);
-  return { prog, uTex: at("uTex"), uRes: at("uRes"), uRot: at("uRot"), uTilt: at("uTilt"), uZoom: at("uZoom"), uDet: at("uDet"), uBox: at("uBox") };
+  return { prog, uTex: at("uTex"), uRes: at("uRes"), uRot: at("uRot"), uTilt: at("uTilt"), uZoom: at("uZoom"), uDet: at("uDet"), uBox: at("uBox"), uNight: at("uNight"), uSun: at("uSun") };
 }
 const plain = link(false);
 const detailed = link(true);
@@ -80,6 +81,33 @@ img.onload = () => {
 };
 img.src = earthSrc;
 
+// ---- Nuit : lumières des villes (NASA Black Marble, domaine public), texture 2048 × 1024 ----
+const nightTex = gl.createTexture();
+gl.activeTexture(gl.TEXTURE2);
+gl.bindTexture(gl.TEXTURE_2D, nightTex);
+gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([4, 4, 14, 255]));
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+gl.activeTexture(gl.TEXTURE0);
+const nightImg = new Image();
+nightImg.onload = () => {
+  gl.activeTexture(gl.TEXTURE2);
+  gl.bindTexture(gl.TEXTURE_2D, nightTex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, nightImg);
+  gl.activeTexture(gl.TEXTURE0);
+};
+nightImg.src = "/meridien/night.jpg";
+
+// ---- Soleil : position réelle selon la date et l'heure (UTC) ----
+const params = new URLSearchParams(location.search);
+const fixed = Date.parse(params.get("heure") || "");
+let simMs = Number.isFinite(fixed) ? fixed : Date.now();
+let playing = false;
+let lastFrame = 0;
+const HOURS_PER_SECOND = 0.5;     // « voir un jour passer » : 24 h en 48 s
 
 // ---- Détail : tuiles NASA GIBS (domaine public) chargées autour de la zone regardée ----
 const GIBS = "https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/BlueMarble_ShadedRelief_Bathymetry/default/500m";
@@ -221,7 +249,51 @@ resize();
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 function setZoom(z){ tZoom = clamp(z, ZMIN, ZMAX); }
 
+function stepSun(){
+  const now = performance.now();
+  const dt = lastFrame ? Math.min(0.1, (now - lastFrame) / 1000) : 0;
+  lastFrame = now;
+  if (playing){
+    const hours = dt * HOURS_PER_SECOND;
+    simMs += hours * 3600000;
+    // Globe entier : la Terre tourne vers l'est sous le soleil; en gros plan, la vue reste sur le lieu.
+    if (zoom < 2.5){
+      const turn = hours * 15 * D2R;
+      rot -= turn; tRot -= turn;
+    }
+  } else if (!Number.isFinite(fixed)){
+    simMs = Date.now();
+  }
+  sun = sunPosition(simMs);
+  updateClock();
+}
+
+let sun = sunPosition(simMs);
+const clockEl = document.querySelector("#clock");
+const playBtn = document.querySelector("#sun-play");
+const nowBtn = document.querySelector("#sun-now");
+let clockText = "";
+function updateClock(){
+  const d = new Date(simMs);
+  const heure = d.toLocaleTimeString("fr-CA", { timeZone: "America/Toronto", hour: "2-digit", minute: "2-digit" });
+  const jour = d.toLocaleDateString("fr-CA", { timeZone: "America/Toronto", day: "numeric", month: "long" });
+  // Le lieu choisi est-il dans le jour ou dans la nuit ?
+  const la = place.lat * D2R, lo = place.lon * D2R;
+  const up = Math.cos(la) * Math.cos(lo) * sun.vec[0] + Math.sin(la) * sun.vec[1] - Math.cos(la) * Math.sin(lo) * sun.vec[2];
+  const etat = up > 0.04 ? "jour" : up < -0.04 ? "nuit" : "crépuscule";
+  const t = `Au Québec : ${jour}, ${heure} · ${place.name} : ${etat}`;
+  if (t !== clockText){ clockText = t; clockEl.textContent = t; }
+}
+function setPlaying(on){
+  playing = on;
+  playBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  playBtn.textContent = on ? "Pause" : "Voir un jour passer";
+}
+playBtn.addEventListener("click", () => setPlaying(!playing));
+nowBtn.addEventListener("click", () => { setPlaying(false); simMs = Date.now(); });
+
 function draw(){
+  stepSun();
   rot += (tRot - rot) * 0.14;
   tilt += (tTilt - tilt) * 0.14;
   zoom += (tZoom - zoom) * 0.16;
@@ -233,6 +305,8 @@ function draw(){
   gl.uniform1f(P.uTilt, tilt);
   gl.uniform1f(P.uZoom, zoom);
   gl.uniform1i(P.uTex, 0);
+  gl.uniform1i(P.uNight, 2);
+  gl.uniform3f(P.uSun, sun.vec[0], sun.vec[1], sun.vec[2]);
   if (useDetail){
     gl.uniform1i(P.uDet, 1);
     gl.uniform4f(P.uBox, detBox.lon, detBox.lat, detBox.lonSpan, detBox.latSpan);
