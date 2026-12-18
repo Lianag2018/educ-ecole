@@ -19,7 +19,7 @@ let chapter = place.chapters[0];
 // Vue : rot/tilt/zoom sont les valeurs affichées, t* les cibles (animation douce).
 let rot = 0, tilt = 0, zoom = 1.3;
 let tRot = 0, tTilt = 0, tZoom = 1.3;
-const ZMIN = 1, ZMAX = 4;
+const ZMIN = 1, ZMAX = 20;
 const pointers = new Map();
 let gesture = null;
 let speaking = false;
@@ -37,6 +37,9 @@ uniform vec2 uRes;
 uniform float uRot;
 uniform float uTilt;
 uniform float uZoom;
+uniform sampler2D uDet;
+uniform vec4 uBox;
+uniform float uDetOn;
 void main(){
   float hs = min(uRes.x, uRes.y) * 0.5;
   vec2 p = (gl_FragCoord.xy - uRes * 0.5) / hs / uZoom;
@@ -54,6 +57,15 @@ void main(){
   float u2 = fract(u + 0.5) - 0.5;
 ` + (hasDeriv ? "  if(fwidth(u2) < fwidth(u)) u = u2;\n" : "") + `
   vec3 col = texture2D(uTex, vec2(u, w)).rgb;
+  float lonR = -atan(n.z, n.x);
+  float latR = asin(clamp(n.y, -1.0, 1.0));
+  float dl = lonR - uBox.x;
+  dl = dl - 6.2831853 * floor((dl + 3.1415926) / 6.2831853);
+  vec2 q = vec2(dl / uBox.z + 0.5, 0.5 - (latR - uBox.y) / uBox.w);
+  vec4 dt = texture2D(uDet, clamp(q, 0.002, 0.998));
+  float inside = step(0.0, q.x) * step(q.x, 1.0) * step(0.0, q.y) * step(q.y, 1.0);
+  float feather = smoothstep(0.0, 0.05, min(min(q.x, 1.0 - q.x), min(q.y, 1.0 - q.y)));
+  col = mix(col, dt.rgb, dt.a * feather * inside * uDetOn);
   float light = 0.62 + 0.55 * max(0.0, dot(v, normalize(vec3(-0.35, 0.45, 0.82))));
   float edge = smoothstep(R, R - 0.02 / uZoom, r);
   float haze = 1.0 - 0.35 * pow(1.0 - v.z, 2.0);
@@ -83,6 +95,9 @@ const uRes = gl.getUniformLocation(prog, "uRes");
 const uRot = gl.getUniformLocation(prog, "uRot");
 const uTilt = gl.getUniformLocation(prog, "uTilt");
 const uZoom = gl.getUniformLocation(prog, "uZoom");
+const uDet = gl.getUniformLocation(prog, "uDet");
+const uBox = gl.getUniformLocation(prog, "uBox");
+const uDetOn = gl.getUniformLocation(prog, "uDetOn");
 
 const tex = gl.createTexture();
 gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -110,6 +125,121 @@ img.onload = () => {
   if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
 };
 img.src = earthSrc;
+
+
+// ---- Détail : tuiles NASA GIBS (domaine public) chargées autour de la zone regardée ----
+const GIBS = "https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/BlueMarble_ShadedRelief_Bathymetry/default/500m";
+const DS = 2048, MAXLV = 7, DET_MIN_ZOOM = 2.2;
+const D2R = Math.PI / 180;
+const detCanvas = document.createElement("canvas");
+detCanvas.width = detCanvas.height = DS;
+const detCtx = detCanvas.getContext("2d");
+const detTex = gl.createTexture();
+gl.activeTexture(gl.TEXTURE1);
+gl.bindTexture(gl.TEXTURE_2D, detTex);
+gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0]));
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+gl.activeTexture(gl.TEXTURE0);
+let detBox = null;       // zone couverte par la texture de détail (radians)
+let detSeq = 0;
+let detKey = "";
+let calm = 0;
+const tiles = new Map();
+
+function loadTile(url){
+  if (tiles.has(url)){
+    const p = tiles.get(url);
+    tiles.delete(url);
+    tiles.set(url, p);
+    return p;
+  }
+  const p = new Promise((resolve) => {
+    const im = new Image();
+    im.crossOrigin = "anonymous";
+    im.onload = () => resolve(im);
+    im.onerror = () => resolve(null);
+    im.src = url;
+  });
+  tiles.set(url, p);
+  if (tiles.size > 300) tiles.delete(tiles.keys().next().value);
+  return p;
+}
+
+// Zone à couvrir pour la vue actuelle (degrés), ou null si le détail n'est pas utile.
+function wantedBox(){
+  if (tZoom < DET_MIN_ZOOM) return null;
+  const lat = tTilt / D2R;
+  if (Math.abs(lat) > 75) return null;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const dmax = Math.hypot(w, h) / Math.min(w, h);
+  const a = Math.asin(Math.min(1, dmax / (0.78 * tZoom))) / D2R;
+  const latHalf = Math.min(a, 80);
+  const lonHalf = Math.min(a / Math.max(0.25, Math.cos(lat * D2R)), 85);
+  let lon = (tRot - Math.PI / 2) / D2R;
+  lon = ((lon + 540) % 360) - 180;
+  return { lat, lon, lonSpan: lonHalf * 2, latSpan: latHalf * 2 };
+}
+
+function chooseLevel(b){
+  const need = Math.max(DS / b.lonSpan, DS / b.latSpan);
+  let lv = clamp(Math.ceil(Math.log2(need / 1.78)), 3, MAXLV);
+  while (lv > 3){
+    const size = 288 / 2 ** lv;
+    if ((b.lonSpan / size + 2) * (b.latSpan / size + 2) <= 64) break;
+    lv--;
+  }
+  return lv;
+}
+
+async function refreshDetail(b){
+  const lv = chooseLevel(b);
+  const size = 288 / 2 ** lv;
+  const cols = 10 * 2 ** (lv - 3), rows = 5 * 2 ** (lv - 3);
+  const lonMin = b.lon - b.lonSpan / 2, lonMax = b.lon + b.lonSpan / 2;
+  const latMin = b.lat - b.latSpan / 2, latMax = b.lat + b.latSpan / 2;
+  const seq = ++detSeq;
+  const jobs = [];
+  for (let k = Math.floor((lonMin + 180) / size); k <= Math.floor((lonMax + 180) / size); k++){
+    for (let r = Math.max(0, Math.floor((90 - latMax) / size)); r <= Math.min(rows - 1, Math.floor((90 - latMin) / size)); r++){
+      const c = ((k % cols) + cols) % cols;
+      const x = (-180 + k * size - lonMin) / b.lonSpan * DS;
+      const y = (latMax - (90 - r * size)) / b.latSpan * DS;
+      jobs.push(loadTile(`${GIBS}/${lv}/${r}/${c}.jpeg`).then((im) => ({ im, x, y })));
+    }
+  }
+  const done = await Promise.all(jobs);
+  if (seq !== detSeq) return;
+  detCtx.clearRect(0, 0, DS, DS);
+  const tw = size / b.lonSpan * DS + 1, th = size / b.latSpan * DS + 1;
+  let drawn = 0;
+  for (const t of done){ if (t.im){ detCtx.drawImage(t.im, t.x, t.y, tw, th); drawn++; } }
+  if (!drawn) return;
+  gl.activeTexture(gl.TEXTURE1);
+  gl.bindTexture(gl.TEXTURE_2D, detTex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, detCanvas);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  const aniso = gl.getExtension("EXT_texture_filter_anisotropic");
+  if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+  gl.activeTexture(gl.TEXTURE0);
+  detBox = { lon: b.lon * D2R, lat: b.lat * D2R, lonSpan: b.lonSpan * D2R, latSpan: b.latSpan * D2R };
+  detKey = `${lv}|${Math.round(b.lat)}|${Math.round(b.lon)}|${Math.round(b.lonSpan)}`;
+}
+
+// Quand la vue est stable, on (re)charge le détail si la zone ou le niveau ont changé.
+function watchDetail(){
+  const still = pointers.size === 0 && Math.abs(tRot - rot) < 0.0005 && Math.abs(tTilt - tilt) < 0.0005 && Math.abs(tZoom - zoom) < 0.002;
+  calm = still ? calm + 1 : 0;
+  if (calm !== 20) return;
+  const b = wantedBox();
+  if (!b) return;
+  const key = `${chooseLevel(b)}|${Math.round(b.lat)}|${Math.round(b.lon)}|${Math.round(b.lonSpan)}`;
+  if (key !== detKey) refreshDetail(b);
+}
 
 // Point (lat, lon réels) -> repère de l'écran (x droite, y haut, z vers nous).
 function project(lat, lon){
@@ -146,6 +276,10 @@ function draw(){
   gl.uniform1f(uTilt, tilt);
   gl.uniform1f(uZoom, zoom);
   gl.uniform1i(uTex, 0);
+  gl.uniform1i(uDet, 1);
+  gl.uniform1f(uDetOn, detBox && zoom >= DET_MIN_ZOOM * 0.9 ? 1 : 0);
+  if (detBox) gl.uniform4f(uBox, detBox.lon, detBox.lat, detBox.lonSpan, detBox.latSpan);
+  else gl.uniform4f(uBox, 0, 0, 1, 1);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   const w = canvas.clientWidth, h = canvas.clientHeight;
   const rad = 0.78 * Math.min(w, h) * 0.5 * zoom;
@@ -157,6 +291,7 @@ function draw(){
     button.style.left = (cx + p.x * rad) + "px";
     button.style.top = (cy - p.y * rad) + "px";
   }
+  watchDetail();
   requestAnimationFrame(draw);
 }
 

@@ -1,3 +1,10 @@
+# Globe : détail fin au zoom (tuiles NASA) — 18 décembre 2026 (America/Toronto)
+- Demande du parent : « pas assez de zoom » (photo de l'iPad à ×4 : image floue). Réseau déjà permis par le parent.
+- Livré (branche globe-detail) : zoom jusqu'à ×20; au-delà de ×2,2 la page charge des tuiles NASA GIBS (Blue Marble relief et fonds marins, niveaux 3 à 7, domaine public) autour de la zone regardée, les assemble en une texture de détail et la fond sur la carte de base; rechargement quand la vue s'arrête ailleurs ou plus près; cache de 300 tuiles; hors réseau, la carte de base reste. `vercel.json` : seul ajout `https://gibs.earthdata.nasa.gov` dans `img-src` (rien d'autre, aucun script ni connexion ajoutés). Requêtes d'images sans identifiant ni référent (Referrer-Policy no-referrer); NASA voit l'adresse IP de l'appareil.
+- Preuves : suite complète 0 échec; Chromium headless avec la vraie politique CSP et de vraies tuiles NASA (30 à 54 tuiles, 0 erreur, côte de Rio nette, déplacement et rechargement OK). Non testé : iPad/Safari réel (WebGL, mémoire, fluidité du pincer, consommation de données).
+- Limite : résolution native ~500 m par pixel (côtes, relief, grandes villes); pas de rues ni de bâtiments (il faudrait une autre source d'images).
+- Prochaine action : essai sur l'iPad; vérifier la version en ligne et l'en-tête CSP.
+
 # Globe : image nette, zoom et centrage — 17 décembre 2026 (America/Toronto)
 - Demande du parent : améliorer la vision et le détail du globe en zoom (réseau Google Earth permis).
 - Constat : la Terre n'avait que 768×384 px et aucun zoom; le globe ne se tournait pas vers le lieu choisi; les points des lieux étaient mal placés; texte superposé au bouton de retour.
