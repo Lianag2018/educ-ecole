@@ -40,7 +40,11 @@ ${withDetail ? `
   float feather = smoothstep(0.0, 0.05, min(min(q.x, 1.0 - q.x), min(q.y, 1.0 - q.y)));
   col = mix(col, dt.rgb, dt.a * feather * inside);
 ` : ""}
-  float sd = dot(n, normalize(uSun));
+  float lum = dot(col, vec3(0.299, 0.587, 0.114));
+  float ocean = 1.0 - smoothstep(0.05, 0.2, lum);
+  col = mix(col, vec3(0.02, 0.08, 0.19) + col * 1.35, ocean * 0.75);
+  vec3 sunN = normalize(uSun);
+  float sd = dot(n, sunN);
   float dayK = smoothstep(-0.1, 0.14, sd);
   float sunK = 0.5 + 0.62 * clamp(sd, 0.0, 1.0);
   vec3 dayCol = col * sunK;
@@ -48,13 +52,28 @@ ${withDetail ? `
   dayCol = dayCol + vec3(0.55, 0.22, 0.05) * dusk * 0.16 * dayK;
   vec3 nl = texture2D(uNight, vec2(u, w)).rgb;
   vec3 nightCol = nl * 1.9 + col * 0.045;
+  vec3 viewW = vec3(s * ct, st, c * ct);
+  vec3 hv = normalize(sunN + viewW);
+  float sp = max(dot(n, hv), 0.0);
+  sp = sp * sp; sp = sp * sp; sp = sp * sp; sp = sp * sp; sp = sp * sp; sp = sp * sp;
+  dayCol = dayCol + vec3(1.0, 0.95, 0.85) * sp * ocean * 0.55 * dayK;
   vec3 lit = mix(nightCol, dayCol, dayK);
+  vec3 sv = vec3(c * sunN.x - s * sunN.z, sunN.y, s * sunN.x + c * sunN.z);
+  sv = vec3(sv.x, ct * sv.y - st * sv.z, st * sv.y + ct * sv.z);
+  float rim = 1.0 - v.z;
+  rim = rim * rim;
+  float sunSide = smoothstep(-0.35, 0.5, sv.z + 0.35 * rim);
+  lit = lit + vec3(0.28, 0.5, 1.0) * rim * (0.12 + 0.75 * sunSide);
   float edge = clamp((R - r) / (0.02 / uZoom), 0.0, 1.0);
   float tilted = 1.0 - v.z;
   float haze = 1.0 - 0.35 * tilted * tilted;
   vec3 sphere = lit * haze * edge;
   vec3 sky = vec3(0.027, 0.063, 0.094);
-  gl_FragColor = vec4(r > R ? sky : sphere, 1.0);
+  vec2 dir = p / max(r, 0.0001);
+  float halo = exp(-max(r - R, 0.0) / (0.045 * R));
+  float haloSide = 0.18 + 0.82 * smoothstep(-0.5, 0.6, dot(dir, normalize(sv.xy + vec2(0.0001))));
+  vec3 aura = vec3(0.25, 0.5, 1.0) * halo * haloSide * 0.55;
+  gl_FragColor = vec4(r > R ? sky + aura : sphere, 1.0);
 }
 `;
 }
