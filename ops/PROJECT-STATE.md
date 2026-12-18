@@ -1,3 +1,9 @@
+# Globe : grain persistant sur iPad (moitié est) — 18 décembre 2026 (America/Toronto)
+- Constat du parent (2e photo de l'iPad, après la PR 205) : la moitié du globe à l'est du méridien de Greenwich reste granuleuse et sombre (points noirs sur les zones claires), coupure nette à Greenwich. L'hypothèse précédente (`fwidth`) est donc fausse ou incomplète. Non reproductible sur l'ordinateur de test (Chromium/SwiftShader). Cause réelle INCONNUE.
+- Livré (branche globe-fix-grain) : dessin du globe déplacé dans `meridien/shaders.js` en deux variantes (de base sans code de détail; avec détail seulement une fois les tuiles NASA chargées et au zoom ≥ ×3,15); `pow` remplacé par un produit; normalisation protégée; page de test `meridien/diag.html` (5 carrés A à E : zone est de Greenwich en 4096 adouci / sans adoucissement / 2048, zone ouest (témoin), globe normal) qui affiche aussi taille max de texture, précision et puce de l'appareil.
+- Preuves : suite complète 0 échec; Chromium : globe, zoom avec détail NASA et page de test sans erreur. NON vérifié sur l'iPad.
+- Prochaine action : le parent rouvre le globe (fermer/rouvrir l'onglet); si le grain reste, ouvrir /meridien/diag.html et envoyer UNE photo de l'écran pour désigner le carré fautif (A/B = texture 4096; C = 2048; E = dessin).
+
 # Globe : correction du grain sur iPad et photos en paysage — 18 décembre 2026 (America/Toronto)
 - Constat du parent (photo de l'iPad) : moitié droite du globe (à l'est du méridien de Greenwich) granuleuse et sombre, coupure nette au milieu; photo de la tour Eiffel (fond flou) moins belle que le globe.
 - Cause probable : l'astuce de dessin des dérivées (`fwidth`, couture de la carte) donne un calcul de netteté faux sur la puce de l'iPad, donc l'image la plus fine est échantillonnée sans lissage (grain). Non reproductible sur l'ordinateur de test (Chromium/SwiftShader).

@@ -1,6 +1,7 @@
 import { places } from "./stories.js";
 import { earthSrc } from "./earth.js";
 import { photos } from "./photos.js";
+import { vertexSource, fragmentSource } from "./shaders.js";
 
 const canvas = document.querySelector("#view");
 const dots = document.querySelector("#dots");
@@ -29,77 +30,28 @@ let gesture = null;
 let speaking = false;
 let timer = 0;
 
-const vs = `
-attribute vec2 a;
-void main(){ gl_Position = vec4(a, 0.0, 1.0); }
-`;
-const fs = `
-precision highp float;
-uniform sampler2D uTex;
-uniform vec2 uRes;
-uniform float uRot;
-uniform float uTilt;
-uniform float uZoom;
-uniform sampler2D uDet;
-uniform vec4 uBox;
-uniform float uDetOn;
-void main(){
-  float hs = min(uRes.x, uRes.y) * 0.5;
-  vec2 p = (gl_FragCoord.xy - uRes * 0.5) / hs / uZoom;
-  float R = 0.78;
-  float r = length(p);
-  float z = sqrt(max(0.0, R*R - r*r));
-  vec3 v = normalize(vec3(p, z));
-  float ct = cos(uTilt), st = sin(uTilt);
-  vec3 n = vec3(v.x, ct*v.y + st*v.z, -st*v.y + ct*v.z);
-  float c = cos(uRot), s = sin(uRot);
-  n = vec3(c*n.x + s*n.z, n.y, -s*n.x + c*n.z);
-  float u = 0.5 - atan(n.z, n.x) / 6.2831853;
-  float w = 0.5 - asin(clamp(n.y, -1.0, 1.0)) / 3.1415926;
-  vec3 col = texture2D(uTex, vec2(u, w)).rgb;
-  float lonR = -atan(n.z, n.x);
-  float latR = asin(clamp(n.y, -1.0, 1.0));
-  float dl = lonR - uBox.x;
-  dl = dl - 6.2831853 * floor((dl + 3.1415926) / 6.2831853);
-  vec2 q = vec2(dl / uBox.z + 0.5, 0.5 - (latR - uBox.y) / uBox.w);
-  vec4 dt = texture2D(uDet, clamp(q, 0.002, 0.998));
-  float inside = step(0.0, q.x) * step(q.x, 1.0) * step(0.0, q.y) * step(q.y, 1.0);
-  float feather = smoothstep(0.0, 0.05, min(min(q.x, 1.0 - q.x), min(q.y, 1.0 - q.y)));
-  col = mix(col, dt.rgb, dt.a * feather * inside * uDetOn);
-  float light = 0.62 + 0.55 * max(0.0, dot(v, normalize(vec3(-0.35, 0.45, 0.82))));
-  float edge = smoothstep(R, R - 0.02 / uZoom, r);
-  float haze = 1.0 - 0.35 * pow(1.0 - v.z, 2.0);
-  vec3 sphere = col * light * haze * edge;
-  vec3 sky = vec3(0.027, 0.063, 0.094);
-  gl_FragColor = vec4(r > R ? sky : sphere, 1.0);
-}
-`;
-
 function shader(type, src){
   const sh = gl.createShader(type);
   gl.shaderSource(sh, src);
   gl.compileShader(sh);
   return sh;
 }
-const prog = gl.createProgram();
-gl.attachShader(prog, shader(gl.VERTEX_SHADER, vs));
-gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, fs));
-gl.linkProgram(prog);
-gl.useProgram(prog);
+function link(withDetail){
+  const prog = gl.createProgram();
+  gl.attachShader(prog, shader(gl.VERTEX_SHADER, vertexSource));
+  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, fragmentSource(withDetail)));
+  gl.bindAttribLocation(prog, 0, "a");
+  gl.linkProgram(prog);
+  const at = (name) => gl.getUniformLocation(prog, name);
+  return { prog, uTex: at("uTex"), uRes: at("uRes"), uRot: at("uRot"), uTilt: at("uTilt"), uZoom: at("uZoom"), uDet: at("uDet"), uBox: at("uBox") };
+}
+const plain = link(false);
+const detailed = link(true);
 const buf = gl.createBuffer();
 gl.bindBuffer(gl.ARRAY_BUFFER, buf);
 gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-const loc = gl.getAttribLocation(prog, "a");
-gl.enableVertexAttribArray(loc);
-gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-const uTex = gl.getUniformLocation(prog, "uTex");
-const uRes = gl.getUniformLocation(prog, "uRes");
-const uRot = gl.getUniformLocation(prog, "uRot");
-const uTilt = gl.getUniformLocation(prog, "uTilt");
-const uZoom = gl.getUniformLocation(prog, "uZoom");
-const uDet = gl.getUniformLocation(prog, "uDet");
-const uBox = gl.getUniformLocation(prog, "uBox");
-const uDetOn = gl.getUniformLocation(prog, "uDetOn");
+gl.enableVertexAttribArray(0);
+gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
 const tex = gl.createTexture();
 gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -273,15 +225,18 @@ function draw(){
   rot += (tRot - rot) * 0.14;
   tilt += (tTilt - tilt) * 0.14;
   zoom += (tZoom - zoom) * 0.16;
-  gl.uniform2f(uRes, canvas.width, canvas.height);
-  gl.uniform1f(uRot, rot);
-  gl.uniform1f(uTilt, tilt);
-  gl.uniform1f(uZoom, zoom);
-  gl.uniform1i(uTex, 0);
-  gl.uniform1i(uDet, 1);
-  gl.uniform1f(uDetOn, detBox && zoom >= DET_MIN_ZOOM * 0.9 ? 1 : 0);
-  if (detBox) gl.uniform4f(uBox, detBox.lon, detBox.lat, detBox.lonSpan, detBox.latSpan);
-  else gl.uniform4f(uBox, 0, 0, 1, 1);
+  const useDetail = !!detBox && zoom >= DET_MIN_ZOOM * 0.9;
+  const P = useDetail ? detailed : plain;
+  gl.useProgram(P.prog);
+  gl.uniform2f(P.uRes, canvas.width, canvas.height);
+  gl.uniform1f(P.uRot, rot);
+  gl.uniform1f(P.uTilt, tilt);
+  gl.uniform1f(P.uZoom, zoom);
+  gl.uniform1i(P.uTex, 0);
+  if (useDetail){
+    gl.uniform1i(P.uDet, 1);
+    gl.uniform4f(P.uBox, detBox.lon, detBox.lat, detBox.lonSpan, detBox.latSpan);
+  }
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   const w = canvas.clientWidth, h = canvas.clientHeight;
   const rad = 0.78 * Math.min(w, h) * 0.5 * zoom;
