@@ -154,7 +154,7 @@ button[aria-pressed="true"], #list button[aria-current="true"] {
   position: fixed;
   z-index: 6;
   left: max(14px, env(safe-area-inset-left));
-  bottom: max(28px, calc(env(safe-area-inset-bottom) + 22px));
+  bottom: max(36px, calc(env(safe-area-inset-bottom) + 30px));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -190,7 +190,7 @@ button[aria-pressed="true"], #list button[aria-current="true"] {
   }
   #sunbar #clock { order: 2; text-align: right; }
 }
-#sunbar #sun-now { background: rgba(244, 201, 93, 0.22); color: #f4c95d; }
+#sunbar #sun-now { background: rgba(7, 16, 24, 0.82); color: #f4c95d; }
 #sunbar #sun-play[aria-pressed="true"] { background: #fff; }
 #credit {
   position: fixed;
@@ -255,4 +255,85 @@ body.photo-open #card > :not(#photo) { display: none; }
 @media (max-width: 800px) {
   #photo img { height: 100px; }
   #card { max-height: 30dvh; }
+}
+
+/* Vue rues (carte satellite) */
+#map {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+#map[hidden] { display: none; }
+#street {
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #1b1406;
+  font: 700 0.85rem/1 "Avenir Next", sans-serif;
+  touch-action: manipulation;
+}
+body.map-open #view,
+body.map-open #dots,
+body.map-open #card,
+body.map-open #list,
+body.map-open #listen,
+body.map-open #street { display: none; }
+#map-exit {
+  position: fixed;
+  z-index: 6;
+  top: max(12px, env(safe-area-inset-top));
+  left: calc(max(12px, env(safe-area-inset-left)) + 118px);
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #071018;
+  font: 700 1rem/1 "Avenir Next", sans-serif;
+  touch-action: manipulation;
+}
+#map-exit[hidden], #map-layers[hidden], #map-note[hidden] { display: none; }
+#map-layers {
+  position: fixed;
+  z-index: 6;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+#map-layers button {
+  min-height: 52px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(7, 16, 24, 0.82);
+  color: #f4c95d;
+  font: 700 1rem/1 "Avenir Next", sans-serif;
+  touch-action: manipulation;
+}
+#map-layers button[aria-pressed="true"] { background: #f4c95d; color: #1b1406; }
+#map-note {
+  position: fixed;
+  z-index: 6;
+  left: 50%;
+  top: max(66px, calc(env(safe-area-inset-top) + 58px));
+  transform: translateX(-50%);
+  margin: 0;
+  max-width: min(520px, 90vw);
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: rgba(7, 16, 24, 0.82);
+  font-size: 0.85rem;
+  text-align: center;
+}
+@media (max-width: 800px) {
+  #map-layers { bottom: max(36px, calc(env(safe-area-inset-bottom) + 28px)); }
+  #map-note { top: auto; bottom: max(100px, calc(env(safe-area-inset-bottom) + 92px)); }
 }

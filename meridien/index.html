@@ -11,11 +11,19 @@
 <body>
 <a class="back" href="/">‹ L’atelier</a>
 <canvas id="view"></canvas>
+<canvas id="map" hidden></canvas>
 <div id="dots"></div>
 <div id="zoombar">
+  <button type="button" id="street" aria-label="Voir les rues de près">Rues</button>
   <button type="button" id="zoom-in" aria-label="Agrandir">+</button>
   <button type="button" id="zoom-out" aria-label="Réduire">−</button>
 </div>
+<button type="button" id="map-exit" hidden>‹ Le globe</button>
+<div id="map-layers" hidden>
+  <button type="button" id="layer-satellite" aria-pressed="true">Satellite</button>
+  <button type="button" id="layer-plan" aria-pressed="false">Plan des rues</button>
+</div>
+<p id="map-note" hidden>Il fait nuit ici. Les images satellite sont prises de jour : on ne voit pas les maisons éclairées.</p>
 <div id="sunbar">
   <p id="clock" aria-live="off"></p>
   <button type="button" id="sun-play" aria-pressed="false">Voir un jour passer</button>
