@@ -337,3 +337,28 @@ body.map-open #street { display: none; }
   #map-layers { bottom: max(36px, calc(env(safe-area-inset-bottom) + 28px)); }
   #map-note { top: auto; bottom: max(100px, calc(env(safe-area-inset-bottom) + 92px)); }
 }
+
+/* Écran de veille : la Terre seule, avec la date et l'heure */
+#veille-hint[hidden] { display: none; }
+#veille-hint {
+  position: fixed;
+  z-index: 8;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(7, 16, 24, 0.6);
+  font-size: 0.95rem;
+}
+body.veille .back,
+body.veille #dots,
+body.veille #zoombar,
+body.veille #listen,
+body.veille #card,
+body.veille #list,
+body.veille #credit,
+body.veille #sunbar button { display: none; }
+body.veille #sunbar { top: max(20px, env(safe-area-inset-top)); bottom: auto; left: 50%; right: auto; transform: translateX(-50%); justify-content: center; max-width: 90vw; }
+body.veille #sunbar #clock { background: none; font-size: 1.2rem; text-align: center; }
