@@ -1,3 +1,11 @@
+# Globe : 11 nouveaux lieux à découvrir — 29 décembre 2026 (America/Toronto)
+- Demande du parent : « tu as sûrement beaucoup plus de choses à découvrir dans le monde ».
+- Livré (branche lieux-monde) : 11 nouveaux lieux, chacun avec 4 chapitres (À quoi ça ressemble, Son histoire, Animaux et nature, Le saviez-vous?) en version enfants et adultes : Chutes Niagara, Grand Canyon, Mont Fuji, Uluru, Serengeti et Kilimandjaro, Îles Galápagos, Forêt amazonienne, Angkor Wat, Venise, Mont Everest, Nunavut et Arctique canadien. Le globe compte 36 lieux, 454 textes (≈ 162 000 caractères).
+- Narration : 88 nouveaux textes en voix de conteuse au prochain déploiement (≈ 0,6 $). Catalogue : 2 752 clips (limite 3 200 / 420 000 caractères).
+- Preuves : suite complète 0 échec. À VÉRIFIER après fusion : `/audio/status.json` (generated = 88). Faits écrits de mémoire; à relire par un adulte. Non testé : iPad.
+- EN ATTENTE : AUCUNE PHOTO pour ces 11 lieux (ni pour Maldives, Grace Bay, Îles de la Madeleine, chapitre Vikings) : l'API de Wikimedia répond 429 (limite de débit) depuis des heures sur cette machine; pages d'images déjà repérées pour 8 des 11 lieux (Niagara, Fuji, Uluru, Serengeti, Galápagos, Amazonie, Venise, Everest). Il faut récupérer auteur et licence avant publication (ne rien publier sans crédit).
+- Prochaine action : retenter la récupération des photos (une requête groupée espacée), ajouter les crédits, publier.
+
 # Globe : les 12 premiers lieux enrichis — 29 décembre 2026 (America/Toronto)
 - Demande du parent : améliorer les histoires déjà existantes et la narratrice, version enfants et adultes.
 - Livré (branche enrichir-12) : pour Statue de la Liberté, tour Eiffel, Colisée, Grande Muraille, Pétra, Christ Rédempteur, Machu Picchu, Chichén Itzá, Taj Mahal, Pyramides de Gizeh, Acropole, Vieux-Québec : une ou deux phrases ajoutées à la fin de chacun des 6 chapitres (enfants plus imagés, adultes plus précis) et 2 nouveaux chapitres (« Des gens célèbres », « Le saviez-vous? »). Textes de départ conservés. 366 textes au total au globe (≈ 133 000 caractères).
