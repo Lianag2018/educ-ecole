@@ -362,3 +362,7 @@ body.veille #credit,
 body.veille #sunbar button { display: none; }
 body.veille #sunbar { top: max(20px, env(safe-area-inset-top)); bottom: auto; left: 50%; right: auto; transform: translateX(-50%); justify-content: center; max-width: 90vw; }
 body.veille #sunbar #clock { background: none; font-size: 1.2rem; text-align: center; }
+
+/* Beaucoup de chapitres : boutons plus compacts, chapitres défilent avec le texte */
+#chapters { gap: 5px; }
+#chapters button { min-height: 32px; padding: 4px 9px; font-size: 0.82rem; }

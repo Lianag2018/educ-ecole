@@ -70,5 +70,13 @@ export const photos={
    "merveilles": {"src": "/meridien/photos/dominicaine_merveilles.jpg", "credit": "Photo : Anton Bielousov · CC BY-SA 3.0 (Los Haitises)"},
    "plages": {"src": "/meridien/photos/dominicaine_plages.jpg", "credit": "Photo : Emmanuell Núñez Suriel · CC BY-SA 3.0 (Punta Cana)"}
   }
+ },
+ "haiti": {
+  "src": "/meridien/photos/haiti.jpg",
+  "credit": "Photo : SPC Gibran Torres, armée des États-Unis · domaine public (Citadelle Laferrière)"
+ },
+ "notrepays": {
+  "src": "/meridien/photos/notrepays.jpg",
+  "credit": "Photo : Gilbert Bochenek · domaine public (Vieux-Port de Montréal)"
  }
 };
