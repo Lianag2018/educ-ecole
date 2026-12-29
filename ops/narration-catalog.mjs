@@ -32,8 +32,8 @@ export const storyCue=text=>[
  /!/.test(text)?' Les exclamations sont pleines d’enthousiasme.':'',
  /\b(plouf|gloups|tic|tac|zou|chut|miam|hou|rrr|ah|oh)\b/i.test(text)?' Joue les bruits et les petits cris avec beaucoup d’amusement.':''
 ].join('');
-// Le globe : histoires des lieux lues par la même narratrice douce (enfants et adultes), débit un peu plus posé qu'une conversation.
-export const GLOBE_INSTRUCTIONS='Tu es une narratrice de documentaire pour la famille : voix féminine douce, chaleureuse et posée, en français québécois naturel, sans exagérer l’accent. Raconte avec calme et curiosité, avec de vraies pauses aux fins de phrases. Prononce les noms de lieux et de personnes avec soin. Ne lis pas de titres, n’ajoute aucun commentaire.';
+// Le globe : histoires des lieux lues avec la voix de conteuse des histoires des sons (très douce, veloutée), même débit .92.
+export const GLOBE_INSTRUCTIONS=STORY_INSTRUCTIONS;
 export const globeTexts=globePlaces.flatMap(p=>p.chapters.flatMap(c=>[c.kid,c.adult]));
 export const NATURAL_INSTRUCTIONS=INSTRUCTIONS.replace('Lis lentement et articule clairement', 'Lis à un rythme naturel et fluide, avec une articulation claire, sans étirer les syllabes');
 export function narrationCatalog(){
@@ -116,7 +116,7 @@ export function narrationCatalog(){
  if(natural)instructions+=' Ne bascule jamais en anglais, même pour un mot court. Le u de lune et de lecture est différent du ou de loup. Pain, main et pin ont une voyelle nasale française. Dans choisis, le s entre voyelles se prononce comme z. Dans rapporte, les deux p écrits ne donnent qu’un seul son p. Dans bibliothèque, th se prononce t et que se prononce k. Dans après, le s final est muet et è est une voyelle ouverte.';
  if(text==='Un bateau.')instructions+=' Prononce les deux mots complets : le déterminant « un » puis « bateau ». Fais entendre clairement le déterminant dès le début, sans ajouter de commentaire ni répéter la phrase.';
  if(numericTexts.has(text))instructions+=numericInstructions;
- const speed=storyTexts.has(text)?.92:globeSet.has(text)&&instructions===GLOBE_INSTRUCTIONS?.95:natural||naturalTexts.has(text)?1:.85;
+ const speed=storyTexts.has(text)?.92:globeSet.has(text)&&instructions===GLOBE_INSTRUCTIONS?.92:natural||naturalTexts.has(text)?1:.85;
  // Preserve all unrelated cache keys. Revised phonics use a new key including
  // their natural generation speed, so old defective clips cannot be reused.
  const key=MODEL+'|'+VOICE+'|'+instructions+'|'+text+(natural?'|speed='+speed:'')+(storyTexts.has(text)?'|story|speed='+speed:'');

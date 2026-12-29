@@ -1,3 +1,8 @@
+# Globe : voix de conteuse douce — 21 décembre 2026 (America/Toronto)
+- Demande du parent : retrouver la voix douce déjà créée dans l'école (« conteuse de livres audio », très douce et veloutée) pour le globe.
+- Livré (branche voix-conteuse-globe) : les 180 histoires du globe utilisent maintenant `STORY_INSTRUCTIONS` (voix de conteuse des histoires des sons) à 0,92 au lieu de la consigne de documentaire à 0,95; mêmes 180 textes, catalogue inchangé (2 478 clips), clés des 2 298 autres clips inchangées. Les anciens enregistrements du globe restent publiés jusqu'à ce que les nouveaux soient prêts; coût estimé ≈ 1 $ (génération au déploiement de production).
+- À VÉRIFIER après fusion : `/audio/status.json` (`generated` = 180, `ready` = 2 478) puis écoute par le parent. Non testé : lecture sur iPad.
+
 # Accueil : Terre qui tourne et écran de veille — 18 décembre 2026 (America/Toronto)
 - Demande du parent : la vraie Terre qui tourne à l'accueil pour entrer dans le globe; et un écran de veille (n'existait pas : jamais créé avant).
 - Livré (branche terre-accueil) : (1) le bouton flottant « Le globe » de l'accueil est maintenant une vraie petite sphère (`src/earth-spin.js`, projection de la carte NASA `meridien/earth-mini.jpg` 1024×512, ~63 Ko, un tour en 48 s, 30 images/s, arrêt si l'onglet est caché, fixe si l'appareil demande moins d'animations); toucher ouvre le globe. (2) Écran de veille (`src/veille.js` + mode `/meridien/?veille=1`) : après 5 minutes sans toucher, seulement sur l'accueil, sans son/vidéo en cours, sans enregistrement ni fête de récompense, la Terre tourne lentement avec le vrai soleil, la nuit avec lumières des villes, date/heure du Québec; un toucher (après 0,8 s) ramène à l'accueil. Aucune donnée d'enfant, aucun réseau ajouté.
