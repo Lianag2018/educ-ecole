@@ -8,10 +8,11 @@ const CALQUES = {
     credit: "Images : Esri, Maxar, Earthstar Geographics",
   },
   plan: {
-    url: (z, x, y) => `https://basemaps.cartocdn.com/rastertiles/voyager/${z}/${x}/${y}.png`,
+    url: (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/${z}/${y}/${x}`,
     max: 19,
-    credit: "© les contributeurs d'OpenStreetMap · © CARTO",
+    credit: "Plan : Esri, HERE, Garmin, © contributeurs d'OpenStreetMap",
   },
+
 };
 const ZMIN = 5, ZMAX = 19;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -23,6 +24,7 @@ export function createMap(canvas, hooks){
   let layer = "satellite";
   let mx = 0.5, my = 0.5, z = 10;     // centre en coordonnées Mercator normalisées (0..1) et zoom fractionnaire
   let night = 0;                      // 0 = plein jour, 1 = nuit
+  let overlay = null;                 // dessin supplémentaire (ex. carte des nations)
   const pointers = new Map();
   let gesture = null;
 
@@ -95,14 +97,22 @@ export function createMap(canvas, hooks){
         }
       }
     }
+    if (overlay){
+      const px = (lat, lon) => ({ x: (toMx(lon) - mx) * world() + W / 2, y: (toMy(lat) - my) * world() + H / 2 });
+      const c = center();
+      const pxParKm = Math.pow(2, z) * 1000 / (156543.03 * Math.cos(c.lat * Math.PI / 180));
+      overlay(ctx, { W, H, proj: px, pxParKm });
+    }
     if (night > 0.01){
       ctx.fillStyle = `rgba(4, 8, 36, ${0.74 * night})`;
       ctx.fillRect(0, 0, W, H);
     }
-    // repère du lieu au centre
+    // repère du lieu au centre (sauf sur la carte des nations)
+    if (!overlay){
     ctx.strokeStyle = "rgba(244, 201, 93, 0.95)";
     ctx.lineWidth = 3;
     ctx.beginPath(); ctx.arc(W / 2, H / 2, 9, 0, Math.PI * 2); ctx.stroke();
+    }
     dirty = false;
   }
   function loop(){
@@ -164,6 +174,9 @@ export function createMap(canvas, hooks){
     center,
     zoomBy(factor){ setZoomAt(z + Math.log2(factor), canvas.clientWidth / 2, canvas.clientHeight / 2); },
     zoomWheel(deltaY, px, py){ setZoomAt(z - deltaY * 0.0015 / Math.LN2, px, py); },
+    panBy(dx, dy){ mx -= dx / world(); my = clamp(my - dy / world(), 0, 1); dirty = true; },
+    setOverlay(fn){ overlay = fn; dirty = true; },
+    redraw(){ dirty = true; },
     setLayer(name){ if (CALQUES[name]){ layer = name; dirty = true; } },
     setNight(v){ const k = clamp(v, 0, 1); if (Math.abs(k - night) > 0.005){ night = k; dirty = true; } },
     get zoom(){ return z; },

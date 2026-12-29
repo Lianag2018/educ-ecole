@@ -1,3 +1,11 @@
+# Globe : carte du temps des nations autochtones + correction du « Plan des rues » — 29 décembre 2026 (America/Toronto)
+- Demande du parent : cibler l'endroit avec une carte espace-temps des Algonquiens et des Iroquoiens.
+- Livré (branche carte-nations) : sur « Notre pays : le Québec », bouton « Carte du temps : les nations autochtones » : ouvre la carte (région du Saint-Laurent et des Grands Lacs) avec une ligne du temps à 6 époques (vers 1500, 1535 Cartier, 1608 Champlain, vers 1650 les guerres, 1701 Grande Paix de Montréal, aujourd'hui). Zones approximatives en orange (Algonquiens : Innus, Cris, Algonquins, Atikamekw, Mi'gmaq, Malécites, Abénakis, Anishinaabeg) et turquoise (Iroquoiens : Iroquoiens du Saint-Laurent, Hurons-Wendat, Haudenosaunee), communautés actuelles en points; lecture automatique; avertissement « carte approximative ». Données dans `meridien/nations.js`.
+- Correction d'un DÉFAUT de la livraison « Rues » (PR 209) : le fond « Plan des rues » (CARTO) affichait « API KEY REQUIRED » (le service exige maintenant une clé). Remplacé par Esri World Street Map (même hôte déjà autorisé); `basemaps.cartocdn.com` retiré de `img-src` dans `vercel.json`.
+- Preuves : suite complète 0 échec; Chromium avec vraie CSP : paysage et portrait, 6 époques, retour au globe, 0 erreur. NON testé : iPad/Safari. Les positions et rayons des zones sont des estimations pédagogiques (à relire par un adulte / à valider avec les nations concernées si on veut plus de précision).
+- Non fait : narration des textes de la carte; images d'époque.
+- Prochaine action : parent essaie; ajouter les photos manquantes dès que Wikimedia répond.
+
 # Globe : 11 nouveaux lieux à découvrir — 29 décembre 2026 (America/Toronto)
 - Demande du parent : « tu as sûrement beaucoup plus de choses à découvrir dans le monde ».
 - Livré (branche lieux-monde) : 11 nouveaux lieux, chacun avec 4 chapitres (À quoi ça ressemble, Son histoire, Animaux et nature, Le saviez-vous?) en version enfants et adultes : Chutes Niagara, Grand Canyon, Mont Fuji, Uluru, Serengeti et Kilimandjaro, Îles Galápagos, Forêt amazonienne, Angkor Wat, Venise, Mont Everest, Nunavut et Arctique canadien. Le globe compte 36 lieux, 454 textes (≈ 162 000 caractères).

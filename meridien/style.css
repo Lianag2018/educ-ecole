@@ -366,3 +366,39 @@ body.veille #sunbar #clock { background: none; font-size: 1.2rem; text-align: ce
 /* Beaucoup de chapitres : boutons plus compacts, chapitres défilent avec le texte */
 #chapters { gap: 5px; }
 #chapters button { min-height: 32px; padding: 4px 9px; font-size: 0.82rem; }
+
+/* Carte du temps des nations autochtones */
+#nations-btn { margin: 4px 0 8px; padding: 8px 12px; border: 0; border-radius: 12px; background: #1eaaa0; color: #04201e; font: 700 0.9rem/1.2 "Avenir Next", sans-serif; touch-action: manipulation; }
+#nations-btn[hidden], #nations[hidden] { display: none; }
+#nations {
+  position: fixed;
+  z-index: 6;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(104px, calc(env(safe-area-inset-bottom) + 96px));
+  width: min(640px, 92vw);
+  padding: 12px 16px 10px;
+  border-radius: 16px;
+  background: rgba(7, 16, 24, 0.9);
+}
+#nations h2 { margin: 0 0 4px; font-size: 1.1rem; color: #f4c95d; }
+#nations-texte { margin: 0 0 8px; font-size: 0.92rem; line-height: 1.4; max-height: 26vh; overflow-y: auto; }
+#nations-range { width: 100%; accent-color: #f4c95d; touch-action: pan-x; height: 32px; }
+#nations-reperes { display: flex; justify-content: space-between; font-size: 0.72rem; opacity: 0.8; gap: 2px; text-align: center; }
+#nations-reperes span { flex: 1; }
+#nations-legende { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 8px; font-size: 0.85rem; }
+#nations-legende .algo::before, #nations-legende .iro::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+#nations-legende .algo::before { background: rgb(232, 121, 58); }
+#nations-legende .iro::before { background: rgb(30, 170, 160); }
+#nations-play { margin-left: auto; min-height: 36px; padding: 0 14px; border: 0; border-radius: 18px; background: #f4c95d; color: #1b1406; font: 700 0.85rem/1 "Avenir Next", sans-serif; touch-action: manipulation; }
+#nations-note { margin: 6px 0 0; font-size: 0.72rem; opacity: 0.65; }
+body.map-open #nations-btn { display: none; }
+@media (max-width: 800px) { #nations { bottom: max(100px, calc(env(safe-area-inset-bottom) + 92px)); } #nations-texte { max-height: 22vh; } }
+
+/* Carte des nations : panneau à gauche en paysage, en bas en portrait */
+body.nations-open #sunbar, body.nations-open #map-note { display: none; }
+@media (min-width: 801px) {
+  #nations { left: max(14px, env(safe-area-inset-left)); transform: none; top: 76px; bottom: 100px; width: 340px; display: flex; flex-direction: column; overflow-y: auto; }
+  #nations-texte { max-height: none; flex: 1 1 auto; }
+}
+@media (max-width: 800px) { #nations-texte { font-size: 0.85rem; max-height: 20vh; } #nations { padding: 10px 14px 8px; } }

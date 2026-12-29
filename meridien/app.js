@@ -4,6 +4,7 @@ import { photos } from "./photos.js";
 import { vertexSource, fragmentSource } from "./shaders.js";
 import { sunPosition } from "./sun.js";
 import { createMap } from "./carte.js";
+import { periodes, dessiner, CENTRE } from "./nations.js";
 
 const canvas = document.querySelector("#view");
 const dots = document.querySelector("#dots");
@@ -284,8 +285,8 @@ function stepSun(){
     const la = c.lat * D2R, lo = c.lon * D2R;
     const up = Math.cos(la) * Math.cos(lo) * sun.vec[0] + Math.sin(la) * sun.vec[1] - Math.cos(la) * Math.sin(lo) * sun.vec[2];
     const nuit = clamp((0.06 - up) / 0.14, 0, 1);
-    carte.setNight(nuit);
-    mapNote.hidden = nuit < 0.6;
+    carte.setNight(nationsMode ? 0 : nuit);
+    mapNote.hidden = nationsMode || nuit < 0.6;
   }
 }
 
@@ -303,11 +304,54 @@ function setLayer(name){
   document.querySelector("#layer-plan").setAttribute("aria-pressed", name === "plan" ? "true" : "false");
   creditEl.textContent = carte.credit();
 }
-function openStreets(){
+const nationsBtn = document.querySelector("#nations-btn");
+const nationsEl = document.querySelector("#nations");
+const nationsRange = document.querySelector("#nations-range");
+const nationsPlay = document.querySelector("#nations-play");
+let nationsMode = false, nationsTimer = 0;
+function showNations(){
+  const p = periodes[Number(nationsRange.value)];
+  document.querySelector("#nations-titre").textContent = p.label;
+  document.querySelector("#nations-texte").textContent = p.texte;
+  carte.setOverlay((ctx, view) => dessiner(ctx, view, p));
+}
+function stopNationsPlay(){ clearInterval(nationsTimer); nationsTimer = 0; nationsPlay.textContent = "▶ Faire défiler le temps"; }
+function openNations(){
   if (carte.isOpen) return;
-  let lon = (tRot - Math.PI / 2) / D2R;
-  lon = lon - 360 * Math.floor((lon + 180) / 360);
-  carte.open(tTilt / D2R, lon, 9);
+  nationsMode = true;
+  nationsRange.max = String(periodes.length - 1);
+  nationsRange.value = "0";
+  document.querySelector("#nations-reperes").replaceChildren(...periodes.map((p) => { const s = document.createElement("span"); s.textContent = p.label; return s; }));
+  openStreets(CENTRE.lat, CENTRE.lon, CENTRE.zoom);
+  carte.setLayer("plan");
+  setLayer("plan");
+  document.body.classList.add("nations-open");
+  nationsEl.hidden = false;
+  if (window.innerWidth > 800) carte.panBy(Math.min(190, window.innerWidth * 0.18), 0); else carte.panBy(0, -Math.min(150, window.innerHeight * 0.14));
+  showNations();
+}
+nationsBtn.addEventListener("click", openNations);
+nationsRange.addEventListener("input", () => { stopNationsPlay(); showNations(); });
+nationsPlay.addEventListener("click", () => {
+  if (nationsTimer){ stopNationsPlay(); return; }
+  if (Number(nationsRange.value) >= periodes.length - 1) nationsRange.value = "0";
+  showNations();
+  nationsPlay.textContent = "❚❚ Pause";
+  nationsTimer = setInterval(() => {
+    const i = Number(nationsRange.value) + 1;
+    if (i >= periodes.length){ stopNationsPlay(); return; }
+    nationsRange.value = String(i);
+    showNations();
+  }, 4500);
+});
+function openStreets(lat, lon, zoomMap){
+  if (carte.isOpen) return;
+  if (typeof lat !== "number"){
+    lon = (tRot - Math.PI / 2) / D2R;
+    lon = lon - 360 * Math.floor((lon + 180) / 360);
+    lat = tTilt / D2R; zoomMap = 9;
+  }
+  carte.open(lat, lon, zoomMap);
   document.body.classList.add("map-open");
   mapExit.hidden = false;
   mapLayers.hidden = false;
@@ -318,6 +362,11 @@ function openStreets(){
 function closeStreets(){
   if (!carte.isOpen) return;
   const c = carte.close();
+  carte.setOverlay(null);
+  nationsMode = false;
+  document.body.classList.remove("nations-open");
+  stopNationsPlay();
+  nationsEl.hidden = true;
   document.body.classList.remove("map-open");
   mapExit.hidden = true;
   mapLayers.hidden = true;
@@ -327,7 +376,7 @@ function closeStreets(){
   aim({ lat: c.lat, lon: c.lon }, 8);
   rot = tRot; tilt = tTilt;
 }
-document.querySelector("#street").addEventListener("click", openStreets);
+document.querySelector("#street").addEventListener("click", () => openStreets());
 mapExit.addEventListener("click", closeStreets);
 document.querySelector("#layer-satellite").addEventListener("click", () => setLayer("satellite"));
 document.querySelector("#layer-plan").addEventListener("click", () => setLayer("plan"));
@@ -409,6 +458,7 @@ window.addEventListener("keydown", (event) => { if (event.key === "Escape"){ tog
 
 function show(){
   showPhoto();
+  nationsBtn.hidden = place.id !== "notrepays";
   where.textContent = place.region;
   title.textContent = place.name;
   text.textContent = mode === "enfant" ? chapter.kid : chapter.adult;
