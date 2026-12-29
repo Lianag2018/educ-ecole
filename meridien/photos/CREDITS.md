@@ -23,3 +23,5 @@ Photos de Wikimedia Commons, recadrées et réduites (800×500) pour l'applicati
 - dominicaine.jpg — Mariordo (Mario Roberto Durán Ortiz), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Fortaleza_Ozama_CCSD_11_2017_7145.jpg
 - dominicaine_merveilles.jpg — Anton Bielousov, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Los_Haitises_Park.jpeg
 - dominicaine_plages.jpg — Emmanuell Núñez Suriel, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Punta_Cana_29_april_2012.jpg
+- haiti.jpg — SPC Gibran Torres (armée des États-Unis), domaine public — https://commons.wikimedia.org/wiki/File:Citadelle_Laferri%C3%A8re_Aerial_View.jpg
+- notrepays.jpg — Gilbert Bochenek, domaine public — https://commons.wikimedia.org/wiki/File:Vieux-Port,_Montr%C3%A9al.JPG
