@@ -25,3 +25,11 @@ Photos de Wikimedia Commons, recadrées et réduites (800×500) pour l'applicati
 - dominicaine_plages.jpg — Emmanuell Núñez Suriel, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Punta_Cana_29_april_2012.jpg
 - haiti.jpg — SPC Gibran Torres (armée des États-Unis), domaine public — https://commons.wikimedia.org/wiki/File:Citadelle_Laferri%C3%A8re_Aerial_View.jpg
 - notrepays.jpg — Gilbert Bochenek, domaine public — https://commons.wikimedia.org/wiki/File:Vieux-Port,_Montr%C3%A9al.JPG
+- pl_seychelles.jpg — A.Savin, Licence Art Libre — https://commons.wikimedia.org/wiki/File:La_Digue_asv2024-10_img22_Union_Estate.jpg
+- pl_whitehaven.jpg — Slug69, CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Whitehaven_Beach,_Whitsunday_Island,_Queensland.jpg
+- pl_borabora.jpg — NASA / Johnson Space Center, domaine public — https://commons.wikimedia.org/wiki/File:Bora_Bora_ISS006.jpg
+- pl_navagio.jpg — Wilnel José Verdú Guerrero, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Navagio,_Zante_01.jpg
+- pl_noronha.jpg — Eduardo Muruci, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:EDUARDO_MURUCI_-_BAIA_DOS_PORCOS-(recorte).jpg
+- pl_sortes.jpg — Pofortin, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Place_de_la_nation_huronne-wendat.jpg
+- pl_colonisation.jpg — Jules-Isaïe Benoît, domaine public — https://commons.wikimedia.org/wiki/File:Habitation_de_Qu%C3%A9bec_1908.jpg
+- pl_ouest.jpg — Ross, Alexander, Best & Co., domaine public — https://commons.wikimedia.org/wiki/File:LastSpike_Craigellachie_BC_Canada.jpg
