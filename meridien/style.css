@@ -85,9 +85,17 @@ h1 {
   font-size: 1.45rem;
 }
 #text {
-  font-size: 1.05rem;
-  line-height: 1.4;
+  font-size: 1.06rem;
+  line-height: 1.5;
 }
+#text p { margin: 0 0 0.7em; }
+#chapters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+#chapters button { flex: 0 0 auto; white-space: nowrap; }
+#chapter-nav { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; }
+#chapter-nav button { min-height: 38px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.25); background: rgba(7,16,24,0.55); color: #e8eef4; touch-action: manipulation; }
+#chapter-nav button:disabled { opacity: 0.35; }
+.voice[hidden] { display: none; }
+body.photo-open #chapter-nav { display: none; }
 #chapters, .voice, #list {
   display: flex;
   flex-wrap: wrap;
@@ -402,3 +410,9 @@ body.nations-open #sunbar, body.nations-open #map-note { display: none; }
   #nations-texte { max-height: none; flex: 1 1 auto; }
 }
 @media (max-width: 800px) { #nations-texte { font-size: 0.85rem; max-height: 20vh; } #nations { padding: 10px 14px 8px; } }
+
+/* Lecture plus confortable : une seule rangée de chapitres, plus de place pour le texte */
+#chapters { flex-wrap: nowrap; overflow-x: auto; }
+@media (min-width: 801px) { #card { max-height: 62dvh; } #photo img { height: 140px; } }
+@media (max-width: 800px) { #card { max-height: 42dvh; } #photo img { height: 90px; } }
+#chapter-nav { position: sticky; bottom: -1px; padding: 6px 0 2px; background: linear-gradient(to top, rgba(7, 16, 24, 0.95) 70%, rgba(7, 16, 24, 0)); }
