@@ -1,3 +1,9 @@
+# Globe : recherche web (2e partie : Uluru, Everest, Arctique, Grand Canyon) — 30 décembre 2026 (America/Toronto)
+- Livré (branche recherche-monde2) : 4 textes revus après recherche : Uluru (restitution aux Anangu le 26 octobre 1985, double nom depuis 1993, ascension interdite le 26 octobre 2019), Everest (8 848,86 m, mesure officielle annoncée le 8 décembre 2020), Arctique (expédition Franklin de 129 hommes, Louie Kamookak, épaves retrouvées grâce aux récits inuits), Grand Canyon (Hopi, Cárdenas en 1540, Powell avec neuf hommes et quatre bateaux).
+- Recherches faites mais sans changement de texte : Serengeti (migration 1,3 à 1,5 million de gnous; Olduvai est dans la zone de conservation du Ngorongoro; Leakey 1959 non reconfirmé par la recherche), Amazonie (Brésil ≈ 58 à 60 %; date de 1896 du théâtre de Manaus non reconfirmée), Whitehaven (silice ≈ 98 %; Cook non reconfirmé).
+- Toujours NON recherchés : Seychelles, Bora Bora, Maldives, Grace Bay, Madeleine, Fuji, détails de Whitehaven. À relire par un adulte.
+- Preuves : suite complète 0 échec. Voix à régénérer (≈ 0,1 $).
+
 # Globe : recherche web sur les pays, plages et lieux du monde (1re partie) — 30 décembre 2026 (America/Toronto)
 - Demande du parent : exemplaire professeur d'histoire, recherches web, chaque histoire fascinante.
 - Livré (branche recherche-monde) : 11 textes revus après recherche pour Mexique (chinampas, cacao comme monnaie, Mictlán et cempasúchil), Cuba (campagne d'alphabétisation de 1961 : plus de 700 000 adultes, ≈ 96 %; colibri 5 à 6 cm), République dominicaine (Alcázar de Colón 1510-1514, cathédrale consacrée en 1511), Haïti (Bois-Caïman 14 août 1791, Toussaint mort au fort de Joux, indemnité de 150 millions de francs-or en 1825), Navagio, Niagara, Angkor, Venise, Galápagos. 
