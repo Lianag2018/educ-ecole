@@ -33,3 +33,23 @@ Photos de Wikimedia Commons, recadrées et réduites (800×500) pour l'applicati
 - pl_sortes.jpg — Pofortin, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Place_de_la_nation_huronne-wendat.jpg
 - pl_colonisation.jpg — Jules-Isaïe Benoît, domaine public — https://commons.wikimedia.org/wiki/File:Habitation_de_Qu%C3%A9bec_1908.jpg
 - pl_ouest.jpg — Ross, Alexander, Best & Co., domaine public — https://commons.wikimedia.org/wiki/File:LastSpike_Craigellachie_BC_Canada.jpg
+- w_niagara.jpg — Saffron Blaze, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:3Falls_Niagara.jpg
+- w_fuji.jpg — Suicasmo, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_Ōwakudani_20211202.jpg
+- w_uluru.jpg — Ek2030372672, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:ULURU.jpg
+- w_serengeti.jpg — Bjørn Christian Tørrissen, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Serengeti-Landscape-2012.JPG
+- w_galapagos.jpg — Diego Delso, delso.photo, CC BY-SA — https://commons.wikimedia.org/wiki/File:Lobo_marino_(Zalophus_californianus_wollebaeki),_Punta_Pitt,_isla_de_San_Cristóbal,_islas_Galápagos,_Ecuador,_2015-07-24,_DD_11.JPG
+- w_amazonie.jpg — CIAT, CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Amazon17_(5641020319).jpg
+- w_angkor.jpg — Bjørn Christian Tørrissen, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Angkor_Wat.jpg
+- w_venise.jpg — kallerna, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Venezia_aerial_view.jpg
+- w_everest.jpg — Rdevany, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Mt._Everest_from_Gokyo_Ri_November_5,_2012.jpg
+- w_grandcanyon.jpg — Lennart Sikkema, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Canyon_River_Tree_(165872763).jpeg
+- w_gaspe.jpg — Hayden Soloviev, CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Gaspé,_Quebec,_Canada.jpg
+- w_tadoussac.jpg — Hayden Soloviev, CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Tadoussac,_QC_-_2026.jpg
+- w_grosseile.jpg — Sébastien Champoux, domaine public — https://commons.wikimedia.org/wiki/File:Croix-memoriale-grosse-ile.JPG
+- w_meadows.jpg — Clinton Pierce, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:LanseAuxMeadows_LargeBuilding.JPG
+- w_madeleine.jpg — Nichole Ouellette, CC BY 4.0 — https://commons.wikimedia.org/wiki/File:960616_14_Cap_Meules.jpg
+- w_arctique.jpg — Harrison Keely, CC BY 4.0 — https://commons.wikimedia.org/wiki/File:An_aerial_photo_of_Nunavut_near_the_Roes_Welcome_Sound_on_April_22,_2017.jpg
+- w_maldives.jpg — Frédéric Ducarme, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Landaa_Giraavaru_vue_du_ciel.JPG
+- w_gracebay.jpg — Tim Sackton, CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Turtle_Cove_Providenciales_Beach.jpg
+- w_gaspe_nature.jpg — Hayden Soloviev, CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Percé,_Quebec,_Canada_2.jpg
+- Wendake et le chapitre « Les nations autochtones » : pl_sortes.jpg (voir plus haut).
