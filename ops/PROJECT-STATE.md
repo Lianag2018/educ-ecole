@@ -1,3 +1,10 @@
+# Globe : une ligne du temps pour les 41 lieux — 30 décembre 2026 (America/Toronto)
+- Demande du parent : « fais pareil pour toutes les lignes du temps ».
+- Livré (branche lignes-pour-tous) : les 24 lieux qui n'avaient pas de ligne du temps en ont une (plages : Seychelles, Whitehaven, Bora Bora, Maldives, Navagio, Noronha, Grace Bay, Madeleine; nature : Niagara, Grand Canyon, Fuji, Uluru, Serengeti, Galápagos, Amazonie, Everest, Arctique, Angkor, Venise; Québec : Gaspé, Tadoussac, Grosse-Île, L'Anse aux Meadows, Wendake) : 101 événements de plus, 241 au total, tous avec défilement automatique, voix, bouton de vitesse; 232 ont une image (photo du lieu sinon). Faits repris des textes déjà vérifiés par recherche.
+- Non confirmé par la recherche (repris du texte précédent) : Seychelles (1770, 1814, 1976, granit de 750 millions d'années), Maldives (islam en 1153), Whitehaven (Cook le 3 juin 1770), Niagara (centrale Adam Beck, 1922), Venise (carnaval relancé en 1979).
+- Narration : 101 nouveaux clips (≈ 14 000 caractères, ≈ 0,2 $); catalogue 2 974 clips, 331 598 caractères (limites 3 200 / 420 000). À VÉRIFIER après fusion : `/audio/status.json` (generated ≈ 101).
+- Preuves : suite complète 0 échec; Chromium : 41 lieux, 241 événements, aucune image cassée, 0 erreur.
+
 # Globe : vitesse de lecture réglable (1×, 1,2×, 1,4×, 1,6×) — 30 décembre 2026 (America/Toronto)
 - Demande du parent : « ta lecture est trop lente, pas assez naturelle ».
 - Livré (branche vitesse-lecture) : bouton « ⏩ 1,2× » dans la carte du lieu (entre « Chapitre précédent » et « Chapitre suivant ») et dans la ligne du temps : change la vitesse de TOUTES les lectures (chapitres, événements, carte des nations) sans changer la hauteur de la voix; défaut 1,2×, choix gardé sur l'appareil (localStorage « globe-vitesse »); la voix de l'appareil suit la même vitesse. Aucun coût.
