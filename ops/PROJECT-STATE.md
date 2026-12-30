@@ -1,3 +1,11 @@
+# Globe : textes réécrits pour être racontés à voix haute — 30 décembre 2026 (America/Toronto)
+- Demande du parent : rendre les histoires plus fascinantes à écouter (accord pour ≈ 1,5 à 2 $ de voix).
+- Livré (branche recit-oral) : les 227 textes adultes des 36 lieux réécrits comme un récit oral : accroche au début, phrases courtes et longues mélangées, détails concrets, mots simples, nombres écrits en lettres, aucune phrase de résumé; faits conservés (dates et chiffres repris des textes précédents). Longueur 257 à 669 caractères (≈ 97 000 en tout). Les textes « enfants » sont inchangés et inutilisés.
+- Méthode : principes d'écriture seulement (l'outil humanizer-kit sert à contourner des détecteurs d'IA et n'a pas été appliqué tel quel).
+- Narration : les 227 textes sont régénérés au prochain déploiement en voix de conteuse (≈ 1,5 $). À VÉRIFIER après fusion : `/audio/status.json` (generated ≈ 227).
+- Preuves : suite complète 0 échec. Faits écrits de mémoire; à relire par un adulte. Non testé : écoute sur iPad.
+- Prochaine action : le parent écoute 2 ou 3 histoires et dit si le ton lui plaît; photos manquantes à ajouter dès que Wikimedia répond.
+
 # Globe : un seul mode (adulte) et lecture plus claire — 30 décembre 2026 (America/Toronto)
 - Demande du parent : revoir l'apparence éducative et n'avoir qu'un seul mode pour les histoires, le mode adulte.
 - Livré (branche mode-unique) : plus de bascule Enfants/Adultes : le globe affiche et lit uniquement le texte « adulte » (les textes « enfants » restent dans `stories.js` mais ne sont plus affichés; leurs enregistrements restent publiés et inutilisés). Texte découpé en petits paragraphes de 2 à 3 phrases; boutons « Chapitre précédent / suivant » (collés en bas de la carte); chapitres sur une seule rangée défilante (13 chapitres tiennent); carte plus haute (62 % de l'écran en paysage, 42 % en portrait) pour plus de texte; ouverture d'un lieu au premier chapitre (avant : « Découverte » pour les 12 premiers lieux); voix de secours de l'appareil plus lente (0,92).
