@@ -54,6 +54,18 @@ export const photos={
    "colonisation": {
     "src": "/meridien/photos/h_wolfe.jpg",
     "credit": "Benjamin West, « La mort du général Wolfe » (1770) · domaine public"
+   },
+   "portes": {
+    "src": "/meridien/photos/q_portes_demolition.jpg",
+    "credit": "L’Opinion publique, 11 septembre 1871 : destruction de la porte Saint-Louis · domaine public"
+   },
+   "defense": {
+    "src": "/meridien/photos/q_citadelle.jpg",
+    "credit": "Photo : Musée Royal 22e Régiment · domaine public (la Citadelle vue du ciel)"
+   },
+   "decouvrir": {
+    "src": "/meridien/photos/q_porte_stjean.jpg",
+    "credit": "Photo : Eric Fortin · CC BY-SA 3.0 (porte Saint-Jean, érigée en 1939)"
    }
   }
  },
