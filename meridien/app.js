@@ -15,13 +15,12 @@ const text = document.querySelector("#text");
 const chapters = document.querySelector("#chapters");
 const list = document.querySelector("#list");
 const photo = document.querySelector("#photo");
+const card = document.querySelector("#card");
 const photoImg = document.querySelector("#photo-img");
 const photoCredit = document.querySelector("#photo-credit");
-const kidBtn = document.querySelector("#kid");
-const adultBtn = document.querySelector("#adult");
 
 const gl = canvas.getContext("webgl", { antialias: true, alpha: false });
-let mode = "enfant";
+let mode = "adulte";   // un seul mode : le texte adulte (le texte enfants reste dans les données)
 let place = places[0];
 let chapter = place.chapters[0];
 // Vue : rot/tilt/zoom sont les valeurs affichées, t* les cibles (animation douce).
@@ -456,25 +455,50 @@ function togglePhoto(open){
 photo.addEventListener("click", () => togglePhoto(!photo.classList.contains("big")));
 window.addEventListener("keydown", (event) => { if (event.key === "Escape"){ togglePhoto(false); closeStreets(); } });
 
+const prevBtn = document.querySelector("#prev");
+const nextBtn = document.querySelector("#next");
+// Texte en petits paragraphes (2 à 3 phrases) pour mieux lire.
+function renderText(line){
+  const sentences = line.split(/(?<=[.!?])\s+/);
+  const paras = [];
+  let cur = "";
+  for (const s of sentences){
+    if (cur && (cur + " " + s).length > 240){ paras.push(cur); cur = s; } else cur = cur ? cur + " " + s : s;
+  }
+  if (cur) paras.push(cur);
+  text.replaceChildren(...paras.map((p) => { const el = document.createElement("p"); el.textContent = p; return el; }));
+}
+function go(step){
+  const i = place.chapters.indexOf(chapter) + step;
+  if (i < 0 || i >= place.chapters.length) return;
+  chapter = place.chapters[i];
+  show();
+  card.scrollTop = 0;
+  if (speaking) speak();
+}
+prevBtn.addEventListener("click", () => go(-1));
+nextBtn.addEventListener("click", () => go(1));
 function show(){
   showPhoto();
   nationsBtn.hidden = place.id !== "notrepays";
   where.textContent = place.region;
   title.textContent = place.name;
-  text.textContent = mode === "enfant" ? chapter.kid : chapter.adult;
+  renderText(mode === "enfant" ? chapter.kid : chapter.adult);
+  const idx = place.chapters.indexOf(chapter);
+  prevBtn.disabled = idx <= 0;
+  nextBtn.disabled = idx >= place.chapters.length - 1;
   chapters.replaceChildren();
   for (const item of place.chapters){
     const b = document.createElement("button");
     b.type = "button";
     b.textContent = item.title;
     b.setAttribute("aria-pressed", item.id === chapter.id ? "true" : "false");
+    if (item.id === chapter.id) queueMicrotask(() => chapters.scrollTo({ left: Math.max(0, b.offsetLeft - 40), behavior: "auto" }));
     b.addEventListener("click", () => { chapter = item; show(); if (speaking) speak(); });
     chapters.append(b);
   }
   for (const button of dots.children) button.setAttribute("aria-current", button.dataset.id === place.id ? "true" : "false");
   for (const button of list.children) button.setAttribute("aria-current", button.dataset.id === place.id ? "true" : "false");
-  kidBtn.setAttribute("aria-pressed", mode === "enfant" ? "true" : "false");
-  adultBtn.setAttribute("aria-pressed", mode === "adulte" ? "true" : "false");
 }
 
 function aim(item, z){
@@ -489,7 +513,7 @@ function aim(item, z){
 
 function choose(next){
   place = next;
-  chapter = next.chapters.find((item) => item.id === "decouverte") || next.chapters[0];
+  chapter = next.chapters[0];
   aim(next, Math.max(tZoom, 1.7));
   show();
   if (speaking) speak();
@@ -526,7 +550,7 @@ function speak(){
   utter.lang = "fr-CA";
   const voices = synth.getVoices();
   utter.voice = voices.find((v) => v.lang.toLowerCase() === "fr-ca") || voices.find((v) => v.lang.toLowerCase().startsWith("fr")) || null;
-  utter.rate = mode === "enfant" ? 0.9 : 0.98;
+  utter.rate = 0.92;
   utter.onend = () => { speaking = false; listen.textContent = "Écouter l'histoire"; if (timer){ clearInterval(timer); timer = 0; } };
   speaking = true;
   listen.textContent = "Stop";
@@ -536,8 +560,6 @@ function speak(){
 }
 
 listen.addEventListener("click", () => speaking ? stop() : speak());
-kidBtn.addEventListener("click", () => { mode = "enfant"; show(); if (speaking) speak(); });
-adultBtn.addEventListener("click", () => { mode = "adulte"; show(); if (speaking) speak(); });
 
 for (const item of places){
   const dot = document.createElement("button");
