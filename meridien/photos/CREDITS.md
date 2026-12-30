@@ -53,3 +53,11 @@ Photos de Wikimedia Commons, recadrées et réduites (800×500) pour l'applicati
 - w_gracebay.jpg — Tim Sackton, CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Turtle_Cove_Providenciales_Beach.jpg
 - w_gaspe_nature.jpg — Hayden Soloviev, CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Percé,_Quebec,_Canada_2.jpg
 - Wendake et le chapitre « Les nations autochtones » : pl_sortes.jpg (voir plus haut).
+- h_champlain.jpg — George Agnew Reid, « Champlain arrive à Québec » (1909) · domaine public — https://commons.wikimedia.org/wiki/File:Samuel_de_Champlain_arrive_à_Québec_-_George_Agnew_Reid_-_1909.jpg
+- h_filles.jpg — Charles W. Jefferys, « L’arrivée des filles du roi à Québec, 1667 » · domaine public — https://commons.wikimedia.org/wiki/File:The_Arrival_of_the_French_Girls_at_Quebec,_1667_-_C.W._Jefferys.jpg
+- h_paix.jpg — Traité de la Grande Paix de Montréal, 1701 (signatures des nations par pictogrammes) · domaine public — https://commons.wikimedia.org/wiki/File:Grande_Paix_Montreal.jpg
+- h_acadie.jpg — George Craig, « La déportation des Acadiens à Grand-Pré » · domaine public — https://commons.wikimedia.org/wiki/File:Deportation_Grand-Pré.jpg
+- h_wolfe.jpg — Benjamin West, « La mort du général Wolfe » (1770) · domaine public — https://commons.wikimedia.org/wiki/File:Benjamin_West_005.jpg
+- h_peres.jpg — Robert Harris, « Les Pères de la Confédération » (1884), photographié par James Ashfield · Bibliothèque et Archives Canada · domaine public — https://commons.wikimedia.org/wiki/File:Fathers_of_Confederation_LAC_c001855.jpg
+- h_cortes.jpg — Auteur inconnu, « Conquête de Mexico » (XVIIe siècle) · domaine public — https://commons.wikimedia.org/wiki/File:Conquista-de-México-por-Cortés-Tenochtitlan-Painting.png
+- h_toussaint.jpg — Alexandre-François-Louis, comte de Girardin, portrait de Toussaint Louverture · domaine public — https://commons.wikimedia.org/wiki/File:Toussaint_Louverture_-_Girardin.jpg

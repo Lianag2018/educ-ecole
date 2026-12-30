@@ -19,6 +19,15 @@ export const sources = {
     S("Ville de Montréal (MEM) : Expo 67", "https://ville.montreal.qc.ca/memoiresdesmontrealais/expo-67-denis-taillefer-denis-au-pays-des-iles-enchantees"),
     PC("L’Anse aux Meadows", "https://parks.canada.ca/lhn-nhs/nl/meadows/culture"),
   ],
+  wendake: [
+    EC("Hurons-Wendat de Wendake", "en/article/hurons-wendat-of-wendake"),
+    PC("la dispersion des Hurons-Wendat de la Huronie", "https://pc.gc.ca/apps/dfhd/page_nhs_eng.aspx?id=1798"),
+  ],
+  noronha: [
+    S("EBSCO : archipel de Fernando de Noronha", "https://www.ebsco.com/research-starters/zoology/fernando-de-noronha-archipelago"),
+    S("New World Encyclopedia : Fernando de Noronha", "https://www.newworldencyclopedia.org/entry/Fernando_de_Noronha"),
+    S("Wikipédia : Fernando de Noronha", "https://en.wikipedia.org/wiki/Fernando_de_Noronha"),
+  ],
   quebec: [
     S("UNESCO : arrondissement historique du Vieux-Québec", "https://whc.unesco.org/en/list/300/"),
     PC("l’arrondissement historique du Vieux-Québec", "https://parcs.canada.ca/culture/spm-whs/sites-canada/sec02i"),
