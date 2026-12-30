@@ -441,3 +441,13 @@ body.nations-open #sunbar, body.nations-open #map-note { display: none; }
 #timeline-nav button:disabled { opacity: 0.35; }
 #timeline-play { background: #f4c95d !important; color: #1b1406 !important; }
 body.map-open #timeline-btn, body.photo-open #timeline-btn { display: none; }
+
+/* Sources historiques */
+#sources-btn { margin: 4px 6px 8px 0; padding: 8px 12px; border: 1px solid rgba(255,255,255,0.3); border-radius: 12px; background: rgba(255,255,255,0.08); color: #e8eef4; font: 600 0.85rem/1.2 "Avenir Next", sans-serif; touch-action: manipulation; }
+#sources-btn[hidden], #sources[hidden] { display: none; }
+#sources { margin: 0 0 8px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.06); font-size: 0.82rem; line-height: 1.4; }
+#sources p { margin: 0 0 6px; opacity: 0.8; }
+#sources ul { margin: 0; padding-left: 18px; }
+#sources li { margin: 0 0 4px; }
+#sources a { color: #9fd3ff; word-break: break-word; }
+body.photo-open #sources-btn, body.photo-open #sources, body.map-open #sources-btn, body.map-open #sources { display: none; }

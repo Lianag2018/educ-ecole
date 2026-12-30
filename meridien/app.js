@@ -6,6 +6,7 @@ import { sunPosition } from "./sun.js";
 import { createMap } from "./carte.js";
 import { periodes, dessiner, CENTRE } from "./nations.js";
 import { lignes } from "./lignes.js";
+import { sources } from "./sources.js";
 
 const canvas = document.querySelector("#view");
 const dots = document.querySelector("#dots");
@@ -479,6 +480,31 @@ function go(step){
 }
 prevBtn.addEventListener("click", () => go(-1));
 nextBtn.addEventListener("click", () => go(1));
+// ---- Sources historiques du lieu (liens externes, pour un adulte) ----
+const srcBtn = document.querySelector("#sources-btn");
+const srcBox = document.querySelector("#sources");
+function renderSources(){
+  const list = sources[place.id] || [];
+  srcBtn.hidden = !list.length;
+  srcBox.hidden = true;
+  srcBtn.setAttribute("aria-expanded", "false");
+  const intro = document.createElement("p");
+  intro.textContent = "Pages consultées pour écrire cette histoire. À lire avec un adulte : ce sont des ouvrages de référence et des sites officiels, qui ne disent pas toujours la même chose.";
+  const ul = document.createElement("ul");
+  for (const s of list){
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = s.url; a.textContent = s.titre; a.target = "_blank"; a.rel = "noopener noreferrer";
+    li.append(a);
+    ul.append(li);
+  }
+  srcBox.replaceChildren(intro, ul);
+}
+srcBtn.addEventListener("click", () => {
+  srcBox.hidden = !srcBox.hidden;
+  srcBtn.setAttribute("aria-expanded", srcBox.hidden ? "false" : "true");
+  if (!srcBox.hidden) srcBox.scrollIntoView({ block: "nearest" });
+});
 // ---- Ligne du temps : années importantes du lieu, le globe se tourne vers l'endroit ----
 const tlBtn = document.querySelector("#timeline-btn");
 const tlEl = document.querySelector("#timeline");
@@ -526,6 +552,7 @@ function show(){
   showPhoto();
   nationsBtn.hidden = place.id !== "notrepays";
   tlBtn.hidden = !(lignes[place.id] && lignes[place.id].length);
+  renderSources();
   if (!tlEl.hidden){ tlClose(); }
   where.textContent = place.region;
   title.textContent = place.name;
