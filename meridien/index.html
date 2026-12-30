@@ -23,6 +23,13 @@
   <button type="button" id="layer-satellite" aria-pressed="true">Satellite</button>
   <button type="button" id="layer-plan" aria-pressed="false">Plan des rues</button>
 </div>
+<section id="timeline" hidden aria-label="Ligne du temps">
+  <div id="timeline-head"><h2 id="timeline-lieu"></h2><button type="button" id="timeline-close" aria-label="Fermer">✕</button></div>
+  <div id="timeline-years" role="tablist"></div>
+  <h3 id="timeline-titre"></h3>
+  <p id="timeline-texte"></p>
+  <div id="timeline-nav"><button type="button" id="timeline-prev">‹ Avant</button><button type="button" id="timeline-play">▶ Faire défiler</button><button type="button" id="timeline-next">Après ›</button></div>
+</section>
 <section id="nations" hidden aria-label="Carte du temps des nations autochtones">
   <h2 id="nations-titre"></h2>
   <p id="nations-texte"></p>
@@ -45,6 +52,7 @@
   <p id="where"></p>
   <h1 id="title"></h1>
   <div id="chapters"></div>
+  <button type="button" id="timeline-btn" hidden>⏳ Ligne du temps</button>
   <button type="button" id="nations-btn" hidden>🗺️ Carte du temps : les nations autochtones</button>
   <div id="text"></div>
   <div id="chapter-nav"><button type="button" id="prev">‹ Chapitre précédent</button><button type="button" id="next">Chapitre suivant ›</button></div>
