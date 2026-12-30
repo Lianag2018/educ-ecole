@@ -43,6 +43,8 @@ export const periodes = [
       P("Uashat", "algonquien", 50.2, -66.4), P("Listuguj", "algonquien", 48.0, -66.75), P("Odanak", "algonquien", 46.0667, -72.8167), P("Chisasibi", "algonquien", 53.79, -78.9),
     ] },
 ];
+// Texte lu à voix haute pour une époque de la carte du temps.
+export const texteEpoque = (p) => `${p.label.replace(" · ", " : ")}. ${p.texte}`;
 export const CENTRE = { lat: 47.0, lon: -74.0, zoom: 4.8 };
 
 // Dessin sur la carte (ctx en pixels CSS). proj(lat, lon) -> {x, y}; pxParKm selon la latitude du centre.
