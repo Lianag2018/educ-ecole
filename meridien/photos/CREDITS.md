@@ -61,3 +61,6 @@ Photos de Wikimedia Commons, recadrées et réduites (800×500) pour l'applicati
 - h_peres.jpg — Robert Harris, « Les Pères de la Confédération » (1884), photographié par James Ashfield · Bibliothèque et Archives Canada · domaine public — https://commons.wikimedia.org/wiki/File:Fathers_of_Confederation_LAC_c001855.jpg
 - h_cortes.jpg — Auteur inconnu, « Conquête de Mexico » (XVIIe siècle) · domaine public — https://commons.wikimedia.org/wiki/File:Conquista-de-México-por-Cortés-Tenochtitlan-Painting.png
 - h_toussaint.jpg — Alexandre-François-Louis, comte de Girardin, portrait de Toussaint Louverture · domaine public — https://commons.wikimedia.org/wiki/File:Toussaint_Louverture_-_Girardin.jpg
+- q_portes_demolition.jpg — L’Opinion publique, 11 septembre 1871 : destruction de la porte Saint-Louis · domaine public — https://commons.wikimedia.org/wiki/File:Destruction_de_la_porte_Saint-Louis_-_L_Opinion_publique_11_septembre_1871.jpg
+- q_citadelle.jpg — Photo : Musée Royal 22e Régiment · domaine public (la Citadelle vue du ciel) — https://commons.wikimedia.org/wiki/File:La_Citadelle_de_Québec,_vue_du_ciel.JPG
+- q_porte_stjean.jpg — Photo : Eric Fortin · CC BY-SA 3.0 (porte Saint-Jean, érigée en 1939) — https://commons.wikimedia.org/wiki/File:La_Porte_St-Jean_-_Vieux_Québec.jpg
