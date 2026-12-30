@@ -416,3 +416,28 @@ body.nations-open #sunbar, body.nations-open #map-note { display: none; }
 @media (min-width: 801px) { #card { max-height: 62dvh; } #photo img { height: 140px; } }
 @media (max-width: 800px) { #card { max-height: 42dvh; } #photo img { height: 90px; } }
 #chapter-nav { position: sticky; bottom: -1px; padding: 6px 0 2px; background: linear-gradient(to top, rgba(7, 16, 24, 0.95) 70%, rgba(7, 16, 24, 0)); }
+
+/* Ligne du temps */
+#timeline-btn { margin: 4px 6px 8px 0; padding: 8px 12px; border: 0; border-radius: 12px; background: #f4c95d; color: #1b1406; font: 700 0.9rem/1.2 "Avenir Next", sans-serif; touch-action: manipulation; }
+#timeline-btn[hidden], #timeline[hidden] { display: none; }
+#timeline {
+  position: fixed; z-index: 7; left: 50%; transform: translateX(-50%);
+  bottom: max(86px, calc(env(safe-area-inset-bottom) + 78px));
+  width: min(720px, 94vw); padding: 12px 16px 10px; border-radius: 16px; background: rgba(7, 16, 24, 0.94);
+}
+#timeline-head { display: flex; justify-content: space-between; align-items: center; }
+#timeline-head h2 { margin: 0; font-size: 1rem; color: #f4c95d; }
+#timeline-close { width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255,255,255,0.12); color: #fff; font-size: 1rem; touch-action: manipulation; }
+#timeline-years { position: relative; display: flex; gap: 10px; overflow-x: auto; padding: 14px 4px 10px; scrollbar-width: thin; }
+#timeline-years::before { content: ""; position: absolute; left: 0; right: 0; top: 22px; height: 3px; background: rgba(244, 201, 93, 0.35); }
+#timeline-years button { position: relative; flex: 0 0 auto; border: 0; background: none; color: #cdd8e2; font: 600 0.8rem/1.2 "Avenir Next", sans-serif; padding: 18px 4px 0; touch-action: manipulation; }
+#timeline-years button::before { content: ""; position: absolute; top: 3px; left: 50%; transform: translateX(-50%); width: 14px; height: 14px; border-radius: 50%; background: #34495e; border: 2px solid #f4c95d; }
+#timeline-years button[aria-selected="true"] { color: #f4c95d; }
+#timeline-years button[aria-selected="true"]::before { background: #f4c95d; width: 18px; height: 18px; top: 1px; }
+#timeline h3 { margin: 4px 0 4px; font-size: 1.2rem; }
+#timeline-texte { margin: 0 0 8px; font-size: 1rem; line-height: 1.5; min-height: 3em; }
+#timeline-nav { display: flex; justify-content: space-between; gap: 8px; }
+#timeline-nav button { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.08); color: #e8eef4; font: 600 0.9rem/1 "Avenir Next", sans-serif; touch-action: manipulation; }
+#timeline-nav button:disabled { opacity: 0.35; }
+#timeline-play { background: #f4c95d !important; color: #1b1406 !important; }
+body.map-open #timeline-btn, body.photo-open #timeline-btn { display: none; }

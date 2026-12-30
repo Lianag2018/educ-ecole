@@ -5,6 +5,7 @@ import { vertexSource, fragmentSource } from "./shaders.js";
 import { sunPosition } from "./sun.js";
 import { createMap } from "./carte.js";
 import { periodes, dessiner, CENTRE } from "./nations.js";
+import { lignes } from "./lignes.js";
 
 const canvas = document.querySelector("#view");
 const dots = document.querySelector("#dots");
@@ -478,9 +479,54 @@ function go(step){
 }
 prevBtn.addEventListener("click", () => go(-1));
 nextBtn.addEventListener("click", () => go(1));
+// ---- Ligne du temps : années importantes du lieu, le globe se tourne vers l'endroit ----
+const tlBtn = document.querySelector("#timeline-btn");
+const tlEl = document.querySelector("#timeline");
+const tlYears = document.querySelector("#timeline-years");
+const tlPrev = document.querySelector("#timeline-prev");
+const tlNext = document.querySelector("#timeline-next");
+const tlPlay = document.querySelector("#timeline-play");
+let tlIndex = 0, tlTimer = 0;
+function tlShow(i){
+  const events = lignes[place.id] || [];
+  if (!events.length) return;
+  tlIndex = Math.max(0, Math.min(events.length - 1, i));
+  const e = events[tlIndex];
+  [...tlYears.children].forEach((b, k) => b.setAttribute("aria-selected", k === tlIndex ? "true" : "false"));
+  const cur = tlYears.children[tlIndex];
+  if (cur) tlYears.scrollTo({ left: Math.max(0, cur.offsetLeft - tlYears.clientWidth / 2 + cur.clientWidth / 2), behavior: "smooth" });
+  document.querySelector("#timeline-titre").textContent = e.an + " · " + e.titre;
+  document.querySelector("#timeline-texte").textContent = e.texte;
+  tlPrev.disabled = tlIndex === 0;
+  tlNext.disabled = tlIndex === events.length - 1;
+  if (typeof e.lat === "number" && !carte.isOpen){ aim({ lat: e.lat, lon: e.lon }, Math.max(tZoom, 2.2)); }
+}
+function tlStop(){ clearInterval(tlTimer); tlTimer = 0; tlPlay.textContent = "▶ Faire défiler"; }
+function tlOpen(){
+  const events = lignes[place.id] || [];
+  if (!events.length) return;
+  document.querySelector("#timeline-lieu").textContent = "Ligne du temps : " + place.name;
+  tlYears.replaceChildren(...events.map((e, k) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.textContent = e.an; b.addEventListener("click", () => { tlStop(); tlShow(k); }); return b; }));
+  tlEl.hidden = false;
+  tlShow(0);
+}
+function tlClose(){ tlStop(); tlEl.hidden = true; }
+tlBtn.addEventListener("click", tlOpen);
+document.querySelector("#timeline-close").addEventListener("click", tlClose);
+tlPrev.addEventListener("click", () => { tlStop(); tlShow(tlIndex - 1); });
+tlNext.addEventListener("click", () => { tlStop(); tlShow(tlIndex + 1); });
+tlPlay.addEventListener("click", () => {
+  if (tlTimer){ tlStop(); return; }
+  const n = (lignes[place.id] || []).length;
+  if (tlIndex >= n - 1) tlShow(0);
+  tlPlay.textContent = "❚❚ Pause";
+  tlTimer = setInterval(() => { if (tlIndex >= n - 1){ tlStop(); return; } tlShow(tlIndex + 1); }, 5500);
+});
 function show(){
   showPhoto();
   nationsBtn.hidden = place.id !== "notrepays";
+  tlBtn.hidden = !(lignes[place.id] && lignes[place.id].length);
+  if (!tlEl.hidden){ tlClose(); }
   where.textContent = place.region;
   title.textContent = place.name;
   renderText(mode === "enfant" ? chapter.kid : chapter.adult);
