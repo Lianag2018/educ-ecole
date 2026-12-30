@@ -108,6 +108,10 @@ export const photos={
    "ouest": {
     "src": "/meridien/photos/pl_ouest.jpg",
     "credit": "Photo : Ross, Best & Co. · domaine public (dernier clou, 1885)"
+   },
+   "vikings": {
+    "src": "/meridien/photos/w_meadows.jpg",
+    "credit": "Photo : Clinton Pierce · CC BY-SA 3.0 (vestiges viking)"
    }
   }
  },
@@ -130,5 +134,87 @@ export const photos={
  "noronha": {
   "src": "/meridien/photos/pl_noronha.jpg",
   "credit": "Photo : Eduardo Muruci · CC BY-SA 3.0 (baie voisine, Fernando de Noronha)"
+ },
+ "niagara": {
+  "src": "/meridien/photos/w_niagara.jpg",
+  "credit": "Photo : Saffron Blaze · CC BY-SA 3.0"
+ },
+ "fuji": {
+  "src": "/meridien/photos/w_fuji.jpg",
+  "credit": "Photo : Suicasmo · CC BY-SA 4.0"
+ },
+ "uluru": {
+  "src": "/meridien/photos/w_uluru.jpg",
+  "credit": "Photo : Ek2030372672 · CC BY-SA 4.0"
+ },
+ "serengeti": {
+  "src": "/meridien/photos/w_serengeti.jpg",
+  "credit": "Photo : Bjørn Christian Tørrissen · CC BY-SA 3.0"
+ },
+ "galapagos": {
+  "src": "/meridien/photos/w_galapagos.jpg",
+  "credit": "Photo : Diego Delso, delso.photo · CC BY-SA (otarie, San Cristóbal)"
+ },
+ "amazonie": {
+  "src": "/meridien/photos/w_amazonie.jpg",
+  "credit": "Photo : CIAT · CC BY-SA 2.0"
+ },
+ "angkor": {
+  "src": "/meridien/photos/w_angkor.jpg",
+  "credit": "Photo : Bjørn Christian Tørrissen · CC BY-SA 4.0"
+ },
+ "venise": {
+  "src": "/meridien/photos/w_venise.jpg",
+  "credit": "Photo : kallerna · CC BY-SA 4.0"
+ },
+ "everest": {
+  "src": "/meridien/photos/w_everest.jpg",
+  "credit": "Photo : Rdevany · CC BY-SA 3.0"
+ },
+ "grandcanyon": {
+  "src": "/meridien/photos/w_grandcanyon.jpg",
+  "credit": "Photo : Lennart Sikkema · CC BY 3.0"
+ },
+ "gaspe": {
+  "src": "/meridien/photos/w_gaspe.jpg",
+  "credit": "Photo : Hayden Soloviev · CC BY 4.0",
+  "chapters": {
+   "nature": {
+    "src": "/meridien/photos/w_gaspe_nature.jpg",
+    "credit": "Photo : Hayden Soloviev · CC BY 4.0 (rocher Percé)"
+   }
+  }
+ },
+ "tadoussac": {
+  "src": "/meridien/photos/w_tadoussac.jpg",
+  "credit": "Photo : Hayden Soloviev · CC BY 4.0"
+ },
+ "grosseile": {
+  "src": "/meridien/photos/w_grosseile.jpg",
+  "credit": "Photo : Sébastien Champoux · domaine public (croix du mémorial)"
+ },
+ "meadows": {
+  "src": "/meridien/photos/w_meadows.jpg",
+  "credit": "Photo : Clinton Pierce · CC BY-SA 3.0 (vestiges viking)"
+ },
+ "madeleine": {
+  "src": "/meridien/photos/w_madeleine.jpg",
+  "credit": "Photo : Nichole Ouellette · CC BY 4.0 (falaises de Cap-aux-Meules)"
+ },
+ "arctique": {
+  "src": "/meridien/photos/w_arctique.jpg",
+  "credit": "Photo : Harrison Keely · CC BY 4.0 (Nunavut, vue aérienne)"
+ },
+ "maldives": {
+  "src": "/meridien/photos/w_maldives.jpg",
+  "credit": "Photo : Frédéric Ducarme · CC BY-SA 4.0 (atoll de Baa)"
+ },
+ "gracebay": {
+  "src": "/meridien/photos/w_gracebay.jpg",
+  "credit": "Photo : Tim Sackton · CC BY-SA 2.0 (plage de Turtle Cove, Providenciales)"
+ },
+ "wendake": {
+  "src": "/meridien/photos/pl_sortes.jpg",
+  "credit": "Photo : Pofortin · CC BY-SA 3.0 (Wendake, place de la nation huronne-wendat)"
  }
 };
