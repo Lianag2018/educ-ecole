@@ -33,6 +33,11 @@ export const sources = {
     PC("l’arrondissement historique du Vieux-Québec", "https://parcs.canada.ca/culture/spm-whs/sites-canada/sec02i"),
     S("Ville de Québec : Vieux-Québec, patrimoine mondial", "https://www.ville.quebec.qc.ca/apropos/portrait/distinctions/vieux-quebec-patrimoine-mondial.aspx"),
     S("Hérodote : 3 juillet 1608", "https://www.herodote.net/3_juillet_1608-evenement-16080703.php"),
+    PC("les fortifications de Québec, une ville forte", "https://pc.gc.ca/lhn-nhs/qc/fortifications/culture/histoire-history/fortificationsqc/forte-strong"),
+    PC("les raisons d’un système de défense", "https://www.pc.gc.ca/en/lhn-nhs/qc/fortifications/culture/histoire-history/fortificationsqc/systeme-system"),
+    PC("la Citadelle de Québec", "https://pc.gc.ca/apps/dfhd/page_fhbro_eng.aspx?id=4628"),
+    EC("la Citadelle de Québec", "en/article/quebec-citadel-national-historic-site-of-canada"),
+    S("Ville de Québec : la Citadelle", "https://www.ville.quebec.qc.ca/en/citoyens/patrimoine/quartiers/vieux_quebec/interet/citadelle_de_quebec.aspx"),
   ],
   gaspe: [
     PC("le premier voyage de Cartier (1534)", "https://parks.canada.ca/lhn-nhs/qc/cartierbrebeuf/culture/histoire-history/evenement-event/cartier/a"),
