@@ -1,5 +1,7 @@
 // Lignes du temps : les années importantes de chaque lieu. { an, titre, texte, lat?, lon? } (lat/lon : on tourne le globe vers l'endroit).
 const E = (an, titre, texte, lat, lon) => ({ an, titre, texte, lat, lon });
+// Texte lu à voix haute pour un événement : « 1608. Champlain fonde Québec. Le 3 juillet… »
+export const texteEvenement = (e) => `${String(e.an).replace(/(\d)-(\d)/g, "$1 à $2")}. ${e.titre}. ${e.texte}`;
 export const lignes = {
   notrepays: [
     E("Il y a plus de 10 000 ans", "Les premiers peuples", "Des peuples vivent déjà sur ce territoire : ancêtres des Premières Nations et des Inuit.", 46.8, -71.2),

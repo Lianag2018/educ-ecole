@@ -4,8 +4,8 @@ import { photos } from "./photos.js";
 import { vertexSource, fragmentSource } from "./shaders.js";
 import { sunPosition } from "./sun.js";
 import { createMap } from "./carte.js";
-import { periodes, dessiner, CENTRE } from "./nations.js";
-import { lignes } from "./lignes.js";
+import { periodes, dessiner, CENTRE, texteEpoque } from "./nations.js";
+import { lignes, texteEvenement } from "./lignes.js";
 import { sources } from "./sources.js";
 
 const canvas = document.querySelector("#view");
@@ -311,12 +311,14 @@ const nationsRange = document.querySelector("#nations-range");
 const nationsPlay = document.querySelector("#nations-play");
 let nationsMode = false, nationsTimer = 0;
 function showNations(){
+  sayStop();
   const p = periodes[Number(nationsRange.value)];
   document.querySelector("#nations-titre").textContent = p.label;
   document.querySelector("#nations-texte").textContent = p.texte;
   carte.setOverlay((ctx, view) => dessiner(ctx, view, p));
 }
-function stopNationsPlay(){ clearInterval(nationsTimer); nationsTimer = 0; nationsPlay.textContent = "▶ Faire défiler le temps"; }
+function stopNationsPlay(){
+  sayStop(); clearInterval(nationsTimer); nationsTimer = 0; nationsPlay.textContent = "▶ Faire défiler le temps"; }
 function openNations(){
   if (carte.isOpen) return;
   nationsMode = true;
@@ -332,6 +334,7 @@ function openNations(){
   showNations();
 }
 nationsBtn.addEventListener("click", openNations);
+document.querySelector("#nations-listen").addEventListener("click", (ev) => say(texteEpoque(periodes[Number(nationsRange.value)]), ev.currentTarget));
 nationsRange.addEventListener("input", () => { stopNationsPlay(); showNations(); });
 nationsPlay.addEventListener("click", () => {
   if (nationsTimer){ stopNationsPlay(); return; }
@@ -514,6 +517,7 @@ const tlNext = document.querySelector("#timeline-next");
 const tlPlay = document.querySelector("#timeline-play");
 let tlIndex = 0, tlTimer = 0;
 function tlShow(i){
+  sayStop();
   const events = lignes[place.id] || [];
   if (!events.length) return;
   tlIndex = Math.max(0, Math.min(events.length - 1, i));
@@ -536,11 +540,12 @@ function tlOpen(){
   tlEl.hidden = false;
   tlShow(0);
 }
-function tlClose(){ tlStop(); tlEl.hidden = true; }
+function tlClose(){ tlStop(); sayStop(); tlEl.hidden = true; }
 tlBtn.addEventListener("click", tlOpen);
 document.querySelector("#timeline-close").addEventListener("click", tlClose);
 tlPrev.addEventListener("click", () => { tlStop(); tlShow(tlIndex - 1); });
 tlNext.addEventListener("click", () => { tlStop(); tlShow(tlIndex + 1); });
+document.querySelector("#timeline-listen").addEventListener("click", (ev) => { const e = (lignes[place.id] || [])[tlIndex]; if (e) say(texteEvenement(e), ev.currentTarget); });
 tlPlay.addEventListener("click", () => {
   if (tlTimer){ tlStop(); return; }
   const n = (lignes[place.id] || []).length;
@@ -632,7 +637,36 @@ function speak(){
   timer = setInterval(() => { if (!synth.speaking) return; synth.pause(); synth.resume(); }, 10000);
 }
 
-listen.addEventListener("click", () => speaking ? stop() : speak());
+let sayBtn = null;
+function sayStop(){
+  player.pause();
+  speechSynthesis.cancel();
+  if (sayBtn){ sayBtn.textContent = sayBtn.dataset.idle; sayBtn = null; }
+}
+function say(text, btn){
+  if (sayBtn === btn){ sayStop(); return; }
+  stop();
+  sayStop();
+  btn.dataset.idle = btn.dataset.idle || btn.textContent;
+  sayBtn = btn;
+  btn.textContent = "■ Stop";
+  const done = () => { if (sayBtn === btn){ btn.textContent = btn.dataset.idle; sayBtn = null; } };
+  const file = clips[text];
+  if (file && /^[a-f0-9]{64}\.mp3$/.test(file)){
+    player.src = "/audio/" + file;
+    player.addEventListener("ended", done, { once: true });
+    player.play().catch(done);
+    return;
+  }
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "fr-CA";
+  const voices = speechSynthesis.getVoices();
+  utter.voice = voices.find((x) => x.lang.toLowerCase() === "fr-ca") || voices.find((x) => x.lang.toLowerCase().startsWith("fr")) || null;
+  utter.rate = 0.92;
+  utter.onend = done;
+  speechSynthesis.speak(utter);
+}
+listen.addEventListener("click", () => { sayStop(); speaking ? stop() : speak(); });
 
 for (const item of places){
   const dot = document.createElement("button");

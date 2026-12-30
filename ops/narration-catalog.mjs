@@ -13,6 +13,8 @@ import {soundStoryNarrationTexts,STORY_TRY_AGAIN} from '../src/sound-stories.js'
 import {ruleNarrationTexts} from '../src/spelling-lab.js';
 import {createHash} from 'node:crypto';
 import {places as globePlaces} from '../meridien/stories.js';
+import {lignes as globeLignes,texteEvenement} from '../meridien/lignes.js';
+import {periodes as globePeriodes,texteEpoque} from '../meridien/nations.js';
 import {bank} from '../src/content.js';
 import {olderReading,mathsFor,socialFor,storyCards} from '../src/learning.js';
 import {oralQuestion,oralFeedback,choiceSpeech,wordLesson,isFrenchWordModel,syllables} from '../src/oral-learning.js';
@@ -34,7 +36,7 @@ export const storyCue=text=>[
 ].join('');
 // Le globe : histoires des lieux lues avec la voix de conteuse des histoires des sons (très douce, veloutée), même débit .92.
 export const GLOBE_INSTRUCTIONS=STORY_INSTRUCTIONS;
-export const globeTexts=globePlaces.flatMap(p=>p.chapters.flatMap(c=>[c.kid,c.adult]));
+export const globeTexts=[...globePlaces.flatMap(p=>p.chapters.flatMap(c=>[c.kid,c.adult])),...Object.values(globeLignes).flat().map(texteEvenement),...globePeriodes.map(texteEpoque)];
 export const NATURAL_INSTRUCTIONS=INSTRUCTIONS.replace('Lis lentement et articule clairement', 'Lis à un rythme naturel et fluide, avec une articulation claire, sans étirer les syllabes');
 export function narrationCatalog(){
  // Alignment uses the activity's source collection, not number/operator words
