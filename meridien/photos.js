@@ -276,5 +276,43 @@ export const photos={
  "wendake": {
   "src": "/meridien/photos/pl_sortes.jpg",
   "credit": "Photo : Pofortin · CC BY-SA 3.0 (Wendake, place de la nation huronne-wendat)"
+ },
+ "evenements": {
+  "hochelaga": {
+   "src": "/meridien/photos/e_hochelaga.jpg",
+   "credit": "Lawrence R. Batchelor, « Jacques Cartier à Hochelaga » · domaine public"
+  },
+  "villemarie": {
+   "src": "/meridien/photos/e_villemarie.jpg",
+   "credit": "Gravure de la première église de Ville-Marie, photographiée par Josée Lambe · CC BY-SA 3.0"
+  },
+  "patriotes": {
+   "src": "/meridien/photos/e_patriotes.jpg",
+   "credit": "Lord Charles Beauclerk, bataille de Saint-Eustache (1837) · domaine public"
+  },
+  "expo67": {
+   "src": "/meridien/photos/e_expo67.jpg",
+   "credit": "Photo : Eberhard von Nellenburg · CC BY-SA 3.0 (Habitat 67, Expo 67)"
+  },
+  "olympique": {
+   "src": "/meridien/photos/e_olympique.jpg",
+   "credit": "Photo : Antoine Mghayar · CC BY-SA 3.0 (Stade olympique de Montréal)"
+  },
+  "koechlin": {
+   "src": "/meridien/photos/e_koechlin.jpg",
+   "credit": "Maurice Koechlin et Émile Nouguier, premier projet de la tour (1884) · domaine public"
+  },
+  "fondations": {
+   "src": "/meridien/photos/e_fondations.jpg",
+   "credit": "Pierre Petit, les fondations de la tour Eiffel (1887) · domaine public"
+  },
+  "expo1889": {
+   "src": "/meridien/photos/e_expo1889.jpg",
+   "credit": "Affiche de l’Exposition universelle de Paris, 1889 · auteur inconnu, domaine public"
+  },
+  "torche": {
+   "src": "/meridien/photos/e_torche.jpg",
+   "credit": "Vue stéréoscopique de la torche à l’Exposition du centenaire, Philadelphie, 1876 · domaine public"
+  }
  }
 };

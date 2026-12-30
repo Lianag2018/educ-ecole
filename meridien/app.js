@@ -515,7 +515,7 @@ const tlYears = document.querySelector("#timeline-years");
 const tlPrev = document.querySelector("#timeline-prev");
 const tlNext = document.querySelector("#timeline-next");
 const tlPlay = document.querySelector("#timeline-play");
-let tlIndex = 0, tlTimer = 0;
+let tlIndex = 0, tlTimer = 0, tlAuto = false;
 function tlShow(i){
   sayStop();
   const events = lignes[place.id] || [];
@@ -527,31 +527,54 @@ function tlShow(i){
   if (cur) tlYears.scrollTo({ left: Math.max(0, cur.offsetLeft - tlYears.clientWidth / 2 + cur.clientWidth / 2), behavior: "smooth" });
   document.querySelector("#timeline-titre").textContent = e.an + " · " + e.titre;
   document.querySelector("#timeline-texte").textContent = e.texte;
+  const fig = document.querySelector("#timeline-fig");
+  fig.hidden = !e.img;
+  if (e.img){
+    document.querySelector("#timeline-img").src = e.img.src;
+    document.querySelector("#timeline-img").alt = e.titre;
+    document.querySelector("#timeline-credit").textContent = e.img.credit;
+  }
   tlPrev.disabled = tlIndex === 0;
   tlNext.disabled = tlIndex === events.length - 1;
   if (typeof e.lat === "number" && !carte.isOpen){ aim({ lat: e.lat, lon: e.lon }, Math.max(tZoom, 2.2)); }
 }
-function tlStop(){ clearInterval(tlTimer); tlTimer = 0; tlPlay.textContent = "▶ Faire défiler"; }
+function tlStop(){ tlAuto = false; clearTimeout(tlTimer); tlTimer = 0; sayStop(); tlPlay.textContent = "▶ Faire défiler"; }
+// Lecture automatique : chaque événement est lu à voix haute, puis on passe au suivant.
+function tlAutoStep(i){
+  if (!tlAuto) return;
+  const events = lignes[place.id] || [];
+  tlShow(i);
+  const e = events[i];
+  sayThen(texteEvenement(e), () => {
+    if (!tlAuto) return;
+    tlTimer = setTimeout(() => {
+      if (!tlAuto) return;
+      if (i + 1 >= events.length){ tlStop(); return; }
+      tlAutoStep(i + 1);
+    }, 1500);
+  });
+}
 function tlOpen(){
   const events = lignes[place.id] || [];
   if (!events.length) return;
   document.querySelector("#timeline-lieu").textContent = "Ligne du temps : " + place.name;
   tlYears.replaceChildren(...events.map((e, k) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.textContent = e.an; b.addEventListener("click", () => { tlStop(); tlShow(k); }); return b; }));
   tlEl.hidden = false;
+  document.body.classList.add("timeline-open");
   tlShow(0);
 }
-function tlClose(){ tlStop(); sayStop(); tlEl.hidden = true; }
+function tlClose(){ tlStop(); sayStop(); tlEl.hidden = true; document.body.classList.remove("timeline-open"); }
 tlBtn.addEventListener("click", tlOpen);
 document.querySelector("#timeline-close").addEventListener("click", tlClose);
 tlPrev.addEventListener("click", () => { tlStop(); tlShow(tlIndex - 1); });
 tlNext.addEventListener("click", () => { tlStop(); tlShow(tlIndex + 1); });
 document.querySelector("#timeline-listen").addEventListener("click", (ev) => { const e = (lignes[place.id] || [])[tlIndex]; if (e) say(texteEvenement(e), ev.currentTarget); });
 tlPlay.addEventListener("click", () => {
-  if (tlTimer){ tlStop(); return; }
+  if (tlAuto){ tlStop(); return; }
   const n = (lignes[place.id] || []).length;
-  if (tlIndex >= n - 1) tlShow(0);
+  tlAuto = true;
   tlPlay.textContent = "❚❚ Pause";
-  tlTimer = setInterval(() => { if (tlIndex >= n - 1){ tlStop(); return; } tlShow(tlIndex + 1); }, 5500);
+  tlAutoStep(tlIndex >= n - 1 ? 0 : tlIndex);
 });
 function show(){
   showPhoto();
@@ -665,6 +688,28 @@ function say(text, btn){
   utter.rate = 0.92;
   utter.onend = done;
   speechSynthesis.speak(utter);
+}
+function sayThen(text, cb){
+  stop();
+  sayStop();
+  let fini = false;
+  const fin = () => { if (fini) return; fini = true; cb(); };
+  const file = clips[text];
+  if (file && /^[a-f0-9]{64}\.mp3$/.test(file)){
+    player.src = "/audio/" + file;
+    player.addEventListener("ended", fin, { once: true });
+    player.play().catch(() => setTimeout(fin, 7000));
+    return;
+  }
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "fr-CA";
+  const voices = speechSynthesis.getVoices();
+  utter.voice = voices.find((x) => x.lang.toLowerCase() === "fr-ca") || voices.find((x) => x.lang.toLowerCase().startsWith("fr")) || null;
+  utter.rate = 0.92;
+  utter.onend = fin;
+  utter.onerror = () => setTimeout(fin, 4000);
+  speechSynthesis.speak(utter);
+  setTimeout(() => { if (!speechSynthesis.speaking) fin(); }, 8000);   // sécurité : voix indisponible
 }
 listen.addEventListener("click", () => { sayStop(); speaking ? stop() : speak(); });
 

@@ -64,3 +64,12 @@ Photos de Wikimedia Commons, recadrées et réduites (800×500) pour l'applicati
 - q_portes_demolition.jpg — L’Opinion publique, 11 septembre 1871 : destruction de la porte Saint-Louis · domaine public — https://commons.wikimedia.org/wiki/File:Destruction_de_la_porte_Saint-Louis_-_L_Opinion_publique_11_septembre_1871.jpg
 - q_citadelle.jpg — Photo : Musée Royal 22e Régiment · domaine public (la Citadelle vue du ciel) — https://commons.wikimedia.org/wiki/File:La_Citadelle_de_Québec,_vue_du_ciel.JPG
 - q_porte_stjean.jpg — Photo : Eric Fortin · CC BY-SA 3.0 (porte Saint-Jean, érigée en 1939) — https://commons.wikimedia.org/wiki/File:La_Porte_St-Jean_-_Vieux_Québec.jpg
+- e_hochelaga.jpg — Lawrence R. Batchelor, « Jacques Cartier à Hochelaga » · domaine public — https://commons.wikimedia.org/wiki/File:Jacques_Cartier_a_Hochelaga.jpg
+- e_villemarie.jpg — Gravure de la première église de Ville-Marie, photographiée par Josée Lambe · CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Premiere_eglise_Ville-Marie.jpg
+- e_patriotes.jpg — Lord Charles Beauclerk, bataille de Saint-Eustache (1837) · domaine public — https://commons.wikimedia.org/wiki/File:Saint-Eustache-Patriotes.jpg
+- e_expo67.jpg — Photo : Eberhard von Nellenburg · CC BY-SA 3.0 (Habitat 67, Expo 67) — https://commons.wikimedia.org/wiki/File:Habitat_67,_Montreal.jpg
+- e_olympique.jpg — Photo : Antoine Mghayar · CC BY-SA 3.0 (Stade olympique de Montréal) — https://commons.wikimedia.org/wiki/File:OlympicStadium.jpg
+- e_koechlin.jpg — Maurice Koechlin et Émile Nouguier, premier projet de la tour (1884) · domaine public — https://commons.wikimedia.org/wiki/File:Maurice_koechlin_pylone.jpg
+- e_fondations.jpg — Pierre Petit, les fondations de la tour Eiffel (1887) · domaine public — https://commons.wikimedia.org/wiki/File:Les_fondations_de_la_Tour_Eiffel,_maçonneries.jpg
+- e_expo1889.jpg — Affiche de l’Exposition universelle de Paris, 1889 · auteur inconnu, domaine public — https://commons.wikimedia.org/wiki/File:Exposition_Universelle_de_Paris_1889_-_Universitäts-_und_Landesbibliothek_Darmstadt.jpg
+- e_torche.jpg — Vue stéréoscopique de la torche à l’Exposition du centenaire, Philadelphie, 1876 · domaine public — https://commons.wikimedia.org/wiki/File:Collossal_hand_and_torch._Bartholdi's_statue_of_"Liberty.",_from_Robert_N._Dennis_collection_of_stereoscopic_views.jpg
