@@ -131,7 +131,7 @@ export const lignes = {
     E("1975", "Restauration", "Un grand chantier de restauration commence.", 37.97, 23.73),
   ],
   mexique: [
-    E("1325", "Tenochtitlan", "Les Mexicas fondent leur ville sur une île, au milieu d’un lac.", 19.43, -99.13),
+    E("1325", "Tenochtitlan", "Selon la tradition, les Mexicas fondent leur ville sur une île, au milieu d’un lac.", 19.43, -99.13),
     E("1519", "Cortés", "Hernán Cortés débarque avec ses soldats.", 19.2, -96.14),
     E("1521", "La chute", "Tenochtitlan tombe; Mexico est bâtie sur ses ruines.", 19.43, -99.13),
     E("1810", "Grito de Dolores", "Le 16 septembre, Hidalgo lance l’appel à la liberté.", 21.16, -100.93),
@@ -160,7 +160,7 @@ export const lignes = {
     E("1492", "La Navidad", "Colomb bâtit le premier fort espagnol des Amériques.", 19.7, -72.2),
     E("1697", "Saint-Domingue", "L’Espagne cède l’ouest de l’île à la France.", 18.59, -72.31),
     E("1791", "La révolte", "Les esclaves se soulèvent.", 19.7, -72.2),
-    E("1804", "Indépendance", "Le 1er janvier, Haïti proclame son indépendance.", 18.59, -72.31),
+    E("1804", "Indépendance", "Le 1er janvier, Haïti proclame son indépendance. En 1825, la France exige 150 millions de francs-or pour la reconnaître.", 18.59, -72.31),
     E("2010", "Le séisme", "Un tremblement de terre frappe durement le pays.", 18.55, -72.34),
     E("2021", "La soupe joumou", "La soupe joumou entre à l’UNESCO.", 18.59, -72.31),
   ],
