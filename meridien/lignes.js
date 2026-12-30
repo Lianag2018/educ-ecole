@@ -1,4 +1,6 @@
 // Lignes du temps : les années importantes de chaque lieu. { an, titre, texte, lat?, lon? } (lat/lon : on tourne le globe vers l'endroit).
+import { photos } from "./photos.js";
+
 const E = (an, titre, texte, lat, lon) => ({ an, titre, texte, lat, lon });
 // Texte lu à voix haute pour un événement : « 1608. Champlain fonde Québec. Le 3 juillet… »
 export const texteEvenement = (e) => `${String(e.an).replace(/(\d)-(\d)/g, "$1 à $2")}. ${e.titre}. ${e.texte}`;
@@ -178,3 +180,31 @@ export const lignes = {
     E("2021", "La soupe joumou", "La soupe joumou entre à l’UNESCO.", 18.59, -72.31),
   ],
 };
+
+// Images des événements : l'image propre à l'événement si on en a une; sinon la photo du lieu (sauf pour « Notre pays », qui couvre trop de sujets).
+const R = (id, chap) => (chap && photos[id] && photos[id].chapters && photos[id].chapters[chap]) || photos[id];
+const EV = (k) => photos.evenements && photos.evenements[k];
+const SPECIFIQUE = {
+  notrepays: [
+    ["Il y a plus de 10 000 ans", R("notrepays", "sortes")], ["1021", R("meadows")], ["1534", R("gaspe")], ["1535", EV("hochelaga")],
+    ["1608", R("notrepays", "cartier")], ["1642", EV("villemarie")], ["1663-1673", R("notrepays", "nouvellefrance")],
+    ["1701", R("notrepays", "paix")], ["1755", R("notrepays", "acadie")], ["1759", R("notrepays", "changement")],
+    ["1837-1838", EV("patriotes")], ["1847", R("grosseile")], ["1867", R("notrepays", "pays")], ["1885", R("notrepays", "ouest")],
+    ["1967", EV("expo67")], ["1976", EV("olympique")], ["1999", R("arctique")],
+  ],
+  quebec: [
+    ["1535", EV("hochelaga")], ["1608", R("notrepays", "cartier")], ["1759", R("notrepays", "changement")],
+    ["1820-1831", R("quebec", "citadelle")], ["1871", R("quebec", "portes")], ["1872", R("quebec", "dufferin"), "Dufferin"],
+    ["1872", R("quebec", "citadelle"), "résidence"], ["1878", R("quebec", "dufferin")], ["1939", R("quebec", "dufferin")],
+  ],
+  liberte: [["1876", EV("torche")]],
+  eiffel: [["1884", EV("koechlin")], ["1887", EV("fondations")], ["1889", EV("expo1889")]],
+  mexique: [["1521", R("mexique", "europeens")]],
+  haiti: [["1791", R("haiti", "liberte")], ["1804", R("haiti", "liberte")]],
+};
+for (const [id, events] of Object.entries(lignes)){
+  for (const e of events){
+    const spec = (SPECIFIQUE[id] || []).find(([an, , mot]) => an === e.an && (!mot || e.titre.includes(mot)));
+    e.img = (spec && spec[1]) || (id === "notrepays" ? null : photos[id] || null);
+  }
+}

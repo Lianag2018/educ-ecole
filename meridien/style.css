@@ -451,3 +451,18 @@ body.map-open #timeline-btn, body.photo-open #timeline-btn { display: none; }
 #sources li { margin: 0 0 4px; }
 #sources a { color: #9fd3ff; word-break: break-word; }
 body.photo-open #sources-btn, body.photo-open #sources, body.map-open #sources-btn, body.map-open #sources { display: none; }
+
+/* Ligne du temps : image de l'événement à côté du texte; la carte du lieu se retire pendant la ligne du temps */
+#timeline { width: min(860px, 94vw); }
+#timeline-body { display: flex; gap: 16px; align-items: flex-start; }
+#timeline-text { flex: 1 1 auto; min-width: 0; }
+#timeline-fig { flex: 0 0 280px; margin: 0; }
+#timeline-fig[hidden] { display: none; }
+#timeline-img { display: block; width: 100%; height: 175px; object-fit: cover; border-radius: 10px; background: rgba(255, 255, 255, 0.06); }
+#timeline-credit { margin-top: 3px; font-size: 0.68rem; line-height: 1.25; opacity: 0.7; }
+body.timeline-open #card { display: none; }
+@media (max-width: 800px) {
+  #timeline-body { flex-direction: column; gap: 8px; }
+  #timeline-fig { flex-basis: auto; width: 100%; }
+  #timeline-img { height: 120px; }
+}
