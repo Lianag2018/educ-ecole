@@ -45,7 +45,17 @@ export const photos={
  },
  "quebec": {
   "src": "/meridien/photos/quebec.jpg",
-  "credit": "Photo : Gabriel Picard · CC BY-SA 4.0"
+  "credit": "Photo : Gabriel Picard · CC BY-SA 4.0",
+  "chapters": {
+   "personnages": {
+    "src": "/meridien/photos/h_champlain.jpg",
+    "credit": "George Agnew Reid, « Champlain arrive à Québec » (1909) · domaine public"
+   },
+   "colonisation": {
+    "src": "/meridien/photos/h_wolfe.jpg",
+    "credit": "Benjamin West, « La mort du général Wolfe » (1770) · domaine public"
+   }
+  }
  },
  "mexique": {
   "src": "/meridien/photos/mexique.jpg",
@@ -58,6 +68,10 @@ export const photos={
    "plages": {
     "src": "/meridien/photos/mexique_plages.jpg",
     "credit": "Photo : Fabienne Tomaschewski · CC BY-SA 4.0 (Tulum)"
+   },
+   "europeens": {
+    "src": "/meridien/photos/h_cortes.jpg",
+    "credit": "Auteur inconnu, « Conquête de Mexico » (XVIIe siècle) · domaine public"
    }
   }
  },
@@ -91,7 +105,13 @@ export const photos={
  },
  "haiti": {
   "src": "/meridien/photos/haiti.jpg",
-  "credit": "Photo : SPC Gibran Torres, armée des États-Unis · domaine public (Citadelle Laferrière)"
+  "credit": "Photo : SPC Gibran Torres, armée des États-Unis · domaine public (Citadelle Laferrière)",
+  "chapters": {
+   "liberte": {
+    "src": "/meridien/photos/h_toussaint.jpg",
+    "credit": "Alexandre-François-Louis, comte de Girardin, portrait de Toussaint Louverture · domaine public"
+   }
+  }
  },
  "notrepays": {
   "src": "/meridien/photos/notrepays.jpg",
@@ -112,6 +132,30 @@ export const photos={
    "vikings": {
     "src": "/meridien/photos/w_meadows.jpg",
     "credit": "Photo : Clinton Pierce · CC BY-SA 3.0 (vestiges viking)"
+   },
+   "cartier": {
+    "src": "/meridien/photos/h_champlain.jpg",
+    "credit": "George Agnew Reid, « Champlain arrive à Québec » (1909) · domaine public"
+   },
+   "nouvellefrance": {
+    "src": "/meridien/photos/h_filles.jpg",
+    "credit": "Charles W. Jefferys, « L’arrivée des filles du roi à Québec, 1667 » · domaine public"
+   },
+   "paix": {
+    "src": "/meridien/photos/h_paix.jpg",
+    "credit": "Traité de la Grande Paix de Montréal, 1701 (signatures des nations par pictogrammes) · domaine public"
+   },
+   "acadie": {
+    "src": "/meridien/photos/h_acadie.jpg",
+    "credit": "George Craig, « La déportation des Acadiens à Grand-Pré » · domaine public"
+   },
+   "changement": {
+    "src": "/meridien/photos/h_wolfe.jpg",
+    "credit": "Benjamin West, « La mort du général Wolfe » (1770) · domaine public"
+   },
+   "pays": {
+    "src": "/meridien/photos/h_peres.jpg",
+    "credit": "Robert Harris, « Les Pères de la Confédération » (1884), photographié par James Ashfield · Bibliothèque et Archives Canada · domaine public"
    }
   }
  },
