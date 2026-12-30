@@ -625,6 +625,21 @@ let clips = {};
 fetch("/audio/manifest.json").then((r) => r.ok ? r.json() : null).then((m) => { if (m && m.clips) clips = m.clips; }).catch(() => {});
 const player = new Audio();
 player.preload = "auto";
+// Vitesse de lecture (sans changer la hauteur de la voix) : choisie une fois, gardée sur cet appareil.
+const VITESSES = [1, 1.2, 1.4, 1.6];
+let vitesse = 1.2;
+try { const g = Number(localStorage.getItem("globe-vitesse")); if (VITESSES.includes(g)) vitesse = g; } catch (e) { /* stockage indisponible */ }
+function appliquerVitesse(){
+  player.defaultPlaybackRate = vitesse;
+  player.playbackRate = vitesse;
+  document.querySelectorAll(".speed-btn").forEach((b) => { b.textContent = "⏩ " + String(vitesse).replace(".", ",") + "×"; });
+}
+document.querySelectorAll(".speed-btn").forEach((b) => b.addEventListener("click", () => {
+  vitesse = VITESSES[(VITESSES.indexOf(vitesse) + 1) % VITESSES.length];
+  try { localStorage.setItem("globe-vitesse", String(vitesse)); } catch (e) { /* stockage indisponible */ }
+  appliquerVitesse();
+}));
+appliquerVitesse();
 player.addEventListener("ended", () => { speaking = false; listen.textContent = "Écouter l'histoire"; });
 function stop(){
   player.pause();
@@ -642,6 +657,7 @@ function speak(){
   if (file && /^[a-f0-9]{64}\.mp3$/.test(file)){
     if (timer){ clearInterval(timer); timer = 0; }
     player.src = "/audio/" + file;
+    player.playbackRate = vitesse;
     speaking = true;
     listen.textContent = "Stop";
     player.play().catch(() => { speaking = false; listen.textContent = "Écouter l'histoire"; });
@@ -651,7 +667,7 @@ function speak(){
   utter.lang = "fr-CA";
   const voices = synth.getVoices();
   utter.voice = voices.find((v) => v.lang.toLowerCase() === "fr-ca") || voices.find((v) => v.lang.toLowerCase().startsWith("fr")) || null;
-  utter.rate = 0.92;
+  utter.rate = Math.min(2, vitesse);
   utter.onend = () => { speaking = false; listen.textContent = "Écouter l'histoire"; if (timer){ clearInterval(timer); timer = 0; } };
   speaking = true;
   listen.textContent = "Stop";
@@ -677,6 +693,7 @@ function say(text, btn){
   const file = clips[text];
   if (file && /^[a-f0-9]{64}\.mp3$/.test(file)){
     player.src = "/audio/" + file;
+    player.playbackRate = vitesse;
     player.addEventListener("ended", done, { once: true });
     player.play().catch(done);
     return;
@@ -685,7 +702,7 @@ function say(text, btn){
   utter.lang = "fr-CA";
   const voices = speechSynthesis.getVoices();
   utter.voice = voices.find((x) => x.lang.toLowerCase() === "fr-ca") || voices.find((x) => x.lang.toLowerCase().startsWith("fr")) || null;
-  utter.rate = 0.92;
+  utter.rate = Math.min(2, vitesse);
   utter.onend = done;
   speechSynthesis.speak(utter);
 }
@@ -697,6 +714,7 @@ function sayThen(text, cb){
   const file = clips[text];
   if (file && /^[a-f0-9]{64}\.mp3$/.test(file)){
     player.src = "/audio/" + file;
+    player.playbackRate = vitesse;
     player.addEventListener("ended", fin, { once: true });
     player.play().catch(() => setTimeout(fin, 7000));
     return;
@@ -705,7 +723,7 @@ function sayThen(text, cb){
   utter.lang = "fr-CA";
   const voices = speechSynthesis.getVoices();
   utter.voice = voices.find((x) => x.lang.toLowerCase() === "fr-ca") || voices.find((x) => x.lang.toLowerCase().startsWith("fr")) || null;
-  utter.rate = 0.92;
+  utter.rate = Math.min(2, vitesse);
   utter.onend = fin;
   utter.onerror = () => setTimeout(fin, 4000);
   speechSynthesis.speak(utter);

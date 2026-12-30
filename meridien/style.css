@@ -466,3 +466,9 @@ body.timeline-open #card { display: none; }
   #timeline-fig { flex-basis: auto; width: 100%; }
   #timeline-img { height: 120px; }
 }
+
+/* Bouton de vitesse de lecture */
+.speed-btn { min-height: 36px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.08); color: #e8eef4; font: 600 0.8rem/1 "Avenir Next", sans-serif; touch-action: manipulation; }
+#timeline-head { gap: 8px; }
+#timeline-head h2 { margin-right: auto; }
+body.photo-open .speed-btn { display: none; }
